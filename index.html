@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>KELLERKERN — Offizielle Weltmarken-Plattform</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body oncontextmenu="return false">
+<header class="top">
+  <div class="t-left"><span class="badge">KELLERKERN OFFICIAL</span><button class="studio-btn" onclick="openStudio()" id="btnStudio">🎬 KELLERKERN STUDIO</button></div>
+  <div class="t-right"><span class="lang-cur" id="curLang">🇩🇪 DE</span><button class="globe-btn" onclick="toggleLang()">🌍▾</button><div class="lang-menu" id="langMenu"></div></div>
+</header>
+<main class="wrap">
+  <div id="emblemBox"></div>
+  <h1>KELLERKERN</h1>
+  <p class="sub" id="subTxt">Weltmarke für KI, Vermögen, Luxus &amp; globale Lösungen</p>
+  <div class="socials" id="socBox"></div>
+  <div class="search-box"><input id="qInput" type="text" placeholder="Wonach suchst du weltweit?" onkeydown="if(event.key==='Enter')runFinder()"><button onclick="runFinder()" id="btnFind">LÖSUNG FINDER</button></div>
+  <section class="grid" id="catGrid"></section>
+  <footer class="foot"><div>© 2026 KELLERKERN · <span id="affNote">Offizielle Partner- &amp; Lösungsplattform (* Affiliate-Links)</span></div><div><a onclick="openLegal('imp')" id="lnkImp">Impressum</a> · <a onclick="openLegal('dsg')" id="lnkDsg">Datenschutz</a> · <a href="mailto:Kellerkern.mail@gmail.com">Kellerkern.mail@gmail.com</a></div></footer>
+</main>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box"><div class="m-head"><div class="m-title" id="mTitle"></div><button class="close-btn" onclick="closeModal()" id="btnClose">Schließen ✕</button></div><div class="m-filter" id="mFilterWrap"><input id="mFilter" type="text" placeholder="Marke suchen..." oninput="filterCat()"></div><div class="m-body" id="mBody"></div></div></div>
+<script src="langs.js"></script>
+<script src="brands.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
