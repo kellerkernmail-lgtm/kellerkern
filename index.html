@@ -1013,6 +1013,16 @@
   finalClone.addEventListener("keydown", function(e) {
     if (e.key === "Enter") { e.preventDefault(); finalClone.blur(); document.getElementById("kk-finder-btn").click(); }
   });
+  document.documentElement.style.scrollBehavior = "auto";
+  const lockBox = document.getElementById("kk-search-input");
+  const lockClone = lockBox.cloneNode(false);
+  lockClone.style.fontSize = "16px";
+  lockBox.parentNode.replaceChild(lockClone, lockBox);
+  window.scrollTo = function() {};
+  Element.prototype.scrollIntoView = function() {};
+  lockClone.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") { e.preventDefault(); lockClone.blur(); document.getElementById("kk-finder-btn").click(); }
+  });
 
 </script>
 </body>
