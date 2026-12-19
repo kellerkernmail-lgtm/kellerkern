@@ -884,6 +884,111 @@
 
   const detectedStart = (navigator.language || "de").slice(0, 2).toUpperCase();
   applyLanguage(KK_LANGUAGES.find(l => l.code === detectedStart) ? detectedStart : "DE");
+  (function() {
+    const oldInput = document.getElementById("kk-search-input");
+    const newInput = oldInput.cloneNode(true);
+    oldInput.parentNode.replaceChild(newInput, oldInput);
+
+    const oldBtn = document.getElementById("kk-finder-btn");
+    const newBtn = oldBtn.cloneNode(true);
+    oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+
+    function renderCardsNoJump(list, titleText) {
+      const section = document.getElementById("kk-results-section");
+      const title = document.getElementById("kk-results-title");
+      const grid = document.getElementById("kk-partner-grid");
+      const ui = KK_UI_TRANS[window.KK_ACTIVE_LANG || "DE"] || KK_UI_TRANS.DE;
+      title.textContent = titleText + " (" + list.length + ")";
+      grid.innerHTML = "";
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "kk-partner-card";
+        card.innerHTML = `<div><div class="kk-partner-tag">${item.cat}</div><h3>${item.name}</h3><p>${item.desc}</p></div><a class="kk-partner-link" href="${item.url}" target="_blank" rel="noopener">${ui.open}</a>`;
+        grid.appendChild(card);
+      });
+      section.style.display = "block";
+    }
+
+    async function smartWorldSearch(q, doScroll) {
+      const ql = q.toLowerCase();
+      const partnerHits = getPartners().filter(p => p.name.toLowerCase().includes(ql) || p.desc.toLowerCase().includes(ql) || p.cat.toLowerCase().includes(ql));
+      const langCode = (window.KK_ACTIVE_LANG || "DE").toLowerCase();
+      const results = new Array(...partnerHits);
+      renderCardsNoJump(results.length ? results : new Array({ cat: "⏳ LIVE-SUCHE", name: q, desc: "Suche weltweite Fakten & Lösungen...", url: "https://google.com" + encodeURIComponent(q) }), '🌍 KELLERKERN™: "' + q + '"');
+
+      try {
+        const res = await fetch("https://" + langCode + ".wikipedia.org/w/api.php?action=query&list=search&srsearch=" + encodeURIComponent(q) + "&utf8=&format=json&origin=*&srlimit=5");
+        const data = await res.json();
+        if (data && data.query && Array.isArray(data.query.search)) {
+          data.query.search.forEach(item => {
+            results.push({ cat: "🌍 WELT-WISSEN & FAKTEN", name: item.title, desc: item.snippet.replace(/<[^>]*>/g, "") + "...", url: "https://" + langCode + ".wikipedia.org/wiki/" + encodeURIComponent(item.title.replace(/ /g, "_")) });
+          });
+        }
+      } catch (e) {}
+
+      results.push({ cat: "🔎 DIREKT-WEB & NEWS", name: q + " — Alle Live-Ergebnisse weltweit", desc: "Aktuelle Nachrichten, Webseiten & Videos zu „" + q + "“ öffnen.", url: "https://google.com" + encodeURIComponent(q) });
+      renderCardsNoJump(results, '🌍 KELLERKERN™: "' + q + '"');
+      if (doScroll) document.getElementById("kk-results-section").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    let tmr = null;
+    newInput.addEventListener("input", () => {
+      clearTimeout(tmr);
+      const q = newInput.value.trim();
+      if (!q) { document.getElementById("kk-results-section").style.display = "none"; return; }
+      tmr = setTimeout(() => smartWorldSearch(q, false), 350);
+    });
+    newInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); newInput.blur(); const q = newInput.value.trim(); if (q) smartWorldSearch(q, true); }
+    });
+    newBtn.addEventListener("click", () => {
+      newInput.blur();
+      const q = newInput.value.trim();
+      if (!q) renderCardsNoJump(getPartners(), "Alle KELLERKERN™ Partner-Systeme");
+      else smartWorldSearch(q, true);
+    });
+
+    const langMenu = document.getElementById("kk-lang-menu");
+    langMenu.innerHTML = "";
+    KK_LANGUAGES.forEach(lang => {
+      const b = document.createElement("button");
+      b.className = "kk-lang-item";
+      b.innerHTML = `<span>${lang.flag}</span><span>${lang.name} (${lang.code})</span>`;
+      b.addEventListener("click", () => applyLanguage(lang.code));
+      langMenu.appendChild(b);
+    });
+
+    const oldSend = document.querySelector(".kk-ai-send");
+    const newSend = oldSend.cloneNode(true);
+    oldSend.parentNode.replaceChild(newSend, oldSend);
+    const aiInput = document.getElementById("kk-ai-input");
+
+    function smartAiReply() {
+      const raw = aiInput.value.trim();
+      if (!raw) return;
+      aiInput.value = "";
+      appendAiMsg(raw, "user", false);
+      const q = raw.toLowerCase();
+      const all = getPartners();
+      let matched = all.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q));
+      if (matched.length === 0) {
+        if (q.includes("geld") || q.includes("verdien") || q.includes("umsatz") || q.includes("kunden")) matched = all.filter(p => p.cat === "Marketing & Reichweite" || p.cat === "Business & Skalierung");
+        else if (q.includes("ki") || q.includes("auto") || q.includes("zeit")) matched = all.filter(p => p.cat === "KI & Automation");
+        else if (q.includes("schutz") || q.includes("finanz") || q.includes("sparen")) matched = all.filter(p => p.cat === "Finanzen & Vermögen");
+        else if (q.includes("recht") || q.includes("vertrag") || q.includes("firma")) matched = all.filter(p => p.cat === "Recht & Recruiting");
+      }
+      if (matched.length > 0) {
+        const topNames = matched.slice(0, 3).map(p => `<strong>${p.name}</strong>`).join(", ");
+        appendAiMsg(`Für dein Ziel „${raw}“ empfehle ich dir speziell ${topNames}. Ich habe dir alle passenden Lösungen direkt unter den Kacheln bereitgestellt. Möchtest du mehr Details zu einem dieser Systeme?`, "ai", false);
+        renderCardsNoJump(matched, "KELLERKERN™ AI Empfehlung");
+      } else {
+        appendAiMsg(`Ich starte sofort eine weltweite Live-Analyse zu <strong>„${raw}“</strong> und lege dir die besten Ergebnisse direkt auf den Bildschirm!`, "ai", false);
+        smartWorldSearch(raw, false);
+      }
+    }
+    newSend.addEventListener("click", smartAiReply);
+    aiInput.addEventListener("keydown", e => { if (e.key === "Enter") smartAiReply(); });
+  })();
 
 </script>
 </body>
