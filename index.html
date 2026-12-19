@@ -6,55 +6,62 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="KELLERKERN">
-<title>KELLERKERN™ — Architektur für vollautomatisches Wachstum</title>
+<title>KELLERKERN™ — Weltmarke & Lösungs-Zentrale</title>
 <style>
-  :root{--bg:#040302;--glass:rgba(16,13,10,.88);--glass2:rgba(30,22,15,.96);--gold:#d99148;--gold2:#ffe5be;--border:rgba(217,145,72,.35);--text:#fcf9f4;--muted:#a89b8c;}
+  :root{--bg:#060504;--card:#110e0b;--card2:#1a1510;--gold:#d99148;--gold2:#ffe5be;--border:rgba(217,145,72,.32);--text:#fcf9f4;--muted:#9e9285;}
   *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;}
-  body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.5;}
+  body{background:radial-gradient(circle at 50% 0%,#1d1309 0%,#060504 55%,#030202 100%);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.45;}
   #universe{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
-  .wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:20px 16px 110px;}
-  .hero{text-align:center;margin-bottom:24px;perspective:1200px;}
-  .emblem{width:90px;height:100px;margin:0 auto 14px;background:linear-gradient(155deg,#382618,#090705 70%,#21160d);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:var(--gold2);box-shadow:inset 0 0 25px rgba(217,145,72,.55);animation:lev 5.5s ease-in-out infinite;}
-  @keyframes lev{0%,100%{transform:translateY(0) rotateY(-8deg);}50%{transform:translateY(-8px) rotateY(8deg);}}
-  .lang-select{background:rgba(217,145,72,.18);border:1.5px solid var(--gold);color:var(--gold2);padding:9px 18px;border-radius:24px;font-size:14px;font-weight:900;cursor:pointer;outline:none;margin-bottom:14px;}
-  h1{font-size:clamp(32px,6.5vw,56px);font-weight:900;letter-spacing:8px;background:linear-gradient(180deg,#fff 0%,var(--gold2) 55%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px;}
-  .sub{font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:18px;}
+  .wrap{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:16px 16px 110px;}
+  .top-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;}
+  .top-badges{display:flex;flex-direction:column;gap:7px;align-items:flex-start;}
+  .t-pill{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:1.2px;padding:6px 12px;border-radius:20px;text-decoration:none;cursor:pointer;}
+  .t-pill.studio{background:linear-gradient(135deg,#b87430,#7a4918);color:#fff;border:none;}
+  .lang-box{background:rgba(18,14,10,.92);border:1px solid var(--border);color:#fff;padding:7px 11px;border-radius:14px;font-size:12px;font-weight:800;cursor:pointer;outline:none;}
+  .hero{text-align:center;margin-bottom:22px;}
+  .kk-hex{width:76px;height:84px;margin:0 auto 14px;background:linear-gradient(145deg,#d99148,#6b4119);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);padding:2.5px;display:flex;align-items:center;justify-content:center;animation:lev 5s ease-in-out infinite;}
+  .kk-hex-in{width:100%;height:100%;background:linear-gradient(160deg,#1c140d,#080604);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--gold2);}
+  @keyframes lev{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+  h1{font-size:clamp(28px,6vw,44px);font-weight:900;letter-spacing:7px;background:linear-gradient(180deg,#fff 0%,var(--gold2) 60%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px;}
+  .sub{font-size:10px;letter-spacing:2.8px;color:var(--muted);font-weight:700;margin-bottom:18px;}
   .socials{display:flex;justify-content:center;gap:14px;margin-bottom:20px;}
-  .soc-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.25s;box-shadow:0 10px 24px rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.12);}
-  .soc-icon:hover{transform:translateY(-4px) scale(1.07);}
-  .yt{background:#ff0000;} .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%);} .tt{background:#0f0f0f;border-color:rgba(255,255,255,.25);} .fb{background:#1877f2;}
-  .ai-bar{display:flex;align-items:center;gap:8px;background:rgba(14,11,8,.94);border:1.5px solid var(--border);border-radius:34px;padding:6px 6px 6px 18px;max-width:660px;margin:0 auto 14px;}
-  .ai-bar input{flex:1;background:none;border:none;color:#fff;font-size:14px;outline:none;}
-  .mic-btn{background:rgba(217,145,72,.16);border:1px solid var(--border);color:var(--gold2);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:15px;}
-  .find-btn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#080502;border:none;padding:11px 20px;border-radius:26px;font-size:11px;font-weight:900;cursor:pointer;}
-  .match-card{display:none;max-width:660px;margin:0 auto 20px;background:rgba(217,145,72,.16);border:1.5px solid var(--gold);border-radius:20px;padding:18px;text-align:left;}
-  .cinema-deck{background:var(--glass);border:1.5px solid var(--border);border-radius:24px;padding:18px;margin-bottom:22px;}
-  .deck-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
-  .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;font-size:10px;font-weight:800;color:var(--gold2);background:rgba(255,255,255,.05);border:1px solid var(--border);cursor:pointer;}
-  .frame-wrap{position:relative;padding-bottom:56.25%;border-radius:14px;overflow:hidden;background:#000;}
+  .soc-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.2s;box-shadow:0 8px 20px rgba(0,0,0,.6);}
+  .soc-icon:hover{transform:translateY(-3px) scale(1.06);}
+  .yt{background:#ff0000;} .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%);} .tt{background:#111;border:1px solid rgba(255,255,255,.18);} .fb{background:#1877f2;}
+  .ai-bar{display:flex;align-items:center;gap:6px;background:rgba(14,11,8,.95);border:1.5px solid var(--border);border-radius:34px;padding:5px 5px 5px 16px;margin-bottom:16px;}
+  .ai-bar input{flex:1;background:none;border:none;color:#fff;font-size:13px;outline:none;min-width:0;}
+  .mic-btn{background:rgba(217,145,72,.15);border:1px solid var(--border);color:var(--gold2);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:14px;flex-shrink:0;}
+  .find-btn{background:linear-gradient(135deg,#e09a52,#b56d28);color:#080502;border:none;padding:11px 16px;border-radius:26px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap;}
+  .match-card{display:none;background:rgba(217,145,72,.15);border:1.5px solid var(--gold);border-radius:18px;padding:16px;text-align:left;margin-bottom:18px;}
+  .cat-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px;}
+  .tile{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px;cursor:pointer;transition:.2s;text-align:left;}
+  .tile:hover,.tile.active{border-color:var(--gold2);background:var(--card2);}
+  .tile-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .tile-badge{background:rgba(217,145,72,.15);border:1px solid var(--border);color:var(--gold2);font-size:10px;font-weight:800;padding:3px 9px;border-radius:12px;}
+  .tile h3{font-size:14px;color:#fff;margin-bottom:4px;}
+  .tile p{font-size:11px;color:var(--muted);}
+  .cinema-deck{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:15px;margin-bottom:22px;}
+  .deck-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .frame-wrap{position:relative;padding-bottom:56.25%;border-radius:12px;overflow:hidden;background:#000;}
   .frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
-  .reel-strip{display:flex;gap:8px;overflow-x:auto;padding-top:12px;}
-  .r-pill{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);padding:8px 13px;border-radius:12px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;}
+  .reel-strip{display:flex;gap:8px;overflow-x:auto;padding-top:10px;}
+  .r-pill{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;}
   .r-pill.active{background:rgba(217,145,72,.28);border-color:var(--gold2);color:var(--gold2);}
-  .cat-bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;margin-bottom:16px;}
-  .cat-btn{background:var(--glass);border:1px solid var(--border);color:var(--muted);padding:9px 15px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;}
-  .cat-btn.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#080502;border:none;}
-  .partner-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:36px;}
-  .p-card{background:var(--glass);border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s;}
-  .p-card:hover{border-color:var(--gold2);background:var(--glass2);transform:translateY(-2px);}
+  .partner-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:32px;}
+  .p-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;}
   .p-card small{color:var(--gold);font-size:10px;font-weight:900;}
-  .p-card h4{font-size:16px;margin:5px 0 7px;color:#fff;}
-  .p-card p{font-size:12px;color:var(--muted);margin-bottom:14px;}
-  .launch-btn{display:block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#080502;text-decoration:none;padding:10px 15px;border-radius:12px;font-size:11px;font-weight:900;text-align:center;}
+  .p-card h4{font-size:15px;margin:4px 0 6px;color:#fff;}
+  .p-card p{font-size:12px;color:var(--muted);margin-bottom:12px;}
+  .launch-btn{display:block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#080502;text-decoration:none;padding:9px 14px;border-radius:11px;font-size:11px;font-weight:900;text-align:center;}
   .ai-orb{position:fixed;bottom:18px;right:18px;z-index:90;background:linear-gradient(145deg,#2e1f13,#090705);border:2px solid var(--gold);border-radius:50px;padding:12px 18px;color:var(--gold2);font-size:12px;font-weight:900;cursor:pointer;}
-  .ai-drawer{display:none;position:fixed;top:14px;left:14px;right:14px;max-width:440px;margin:0 auto;z-index:999;background:rgba(14,11,8,.98);border:1.5px solid var(--gold);border-radius:22px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.9);}
+  .ai-drawer{display:none;position:fixed;top:14px;left:14px;right:14px;max-width:440px;margin:0 auto;z-index:999;background:rgba(14,11,8,.98);border:1.5px solid var(--gold);border-radius:22px;padding:16px;}
   .msg-box{max-height:175px;overflow-y:auto;font-size:13px;margin:10px 0;display:flex;flex-direction:column;gap:8px;}
   .m-ai{background:rgba(217,145,72,.15);padding:9px 12px;border-radius:12px;}
   .m-me{background:rgba(255,255,255,.08);padding:8px 12px;border-radius:12px;align-self:flex-end;color:var(--gold2);}
   .modal{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:16px;}
-  .m-panel{background:#120e0a;border:1.5px solid var(--gold);border-radius:22px;padding:22px;max-width:540px;width:100%;max-height:86vh;overflow-y:auto;}
+  .m-panel{background:#120e0a;border:1.5px solid var(--gold);border-radius:22px;padding:22px;max-width:520px;width:100%;max-height:86vh;overflow-y:auto;}
   .m-panel input,.m-panel textarea{width:100%;background:#050403;border:1px solid var(--border);border-radius:11px;padding:10px;color:#fff;margin:6px 0 12px;font-size:13px;}
-  footer{text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--border);padding-top:20px;}
+  footer{text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--border);padding-top:18px;}
   footer button{background:none;border:none;color:var(--gold2);text-decoration:underline;cursor:pointer;margin:0 6px;font-size:11px;}
 </style>
 </head>
@@ -62,34 +69,39 @@
 <canvas id="universe"></canvas>
 
 <div class="wrap">
-  <div class="hero">
-    <div class="emblem">KK</div>
-    <div>
-      <select id="langSel" class="lang-select" onchange="setLang(this.value)">
-        <option value="de">🌍 🇩🇪 DEUTSCHLAND (DE) ▾</option>
-        <option value="en">🌍 🇺🇸 ENGLISH (US/UK) ▾</option>
-        <option value="tr">🌍 🇹🇷 TÜRKÇE (TR) ▾</option>
-        <option value="fr">🌍 🇫🇷 FRANÇAIS (FR) ▾</option>
-        <option value="es">🌍 🇪🇸 ESPAÑOL (ES) ▾</option>
-        <option value="it">🌍 🇮🇹 ITALIANO (IT) ▾</option>
-        <option value="pt">🌍 🇵🇹 PORTUGUÊS (PT) ▾</option>
-        <option value="nl">🌍 🇳🇱 NEDERLANDS (NL) ▾</option>
-        <option value="pl">🌍 🇵🇱 POLSKI (PL) ▾</option>
-        <option value="ru">🌍 🇷🇺 РУССКИЙ (RU) ▾</option>
-        <option value="uk">🌍 🇺🇦 УКРАЇНСЬКА (UK) ▾</option>
-        <option value="ar">🌍 🇸🇦 العربية (AR) ▾</option>
-        <option value="zh">🌍 🇨🇳 中文 (ZH) ▾</option>
-        <option value="ja">🌍 🇯🇵 日本語 (JA) ▾</option>
-        <option value="ko">🌍 🇰🇷 한국어 (KO) ▾</option>
-        <option value="hi">🌍 🇮🇳 हिन्दी (HI) ▾</option>
-        <option value="sv">🌍 🇸🇪 SVENSKA (SV) ▾</option>
-        <option value="el">🌍 🇬🇷 ΕΛΛΗΝΙΚΑ (EL) ▾</option>
-        <option value="ro">🌍 🇷🇴 ROMÂNĂ (RO) ▾</option>
-        <option value="hr">🌍 🇭🇷 HRVATSKI (HR) ▾</option>
-      </select>
+  <div class="top-row">
+    <div class="top-badges">
+      <span class="t-pill">KELLERKERN OFFICIAL</span>
+      <button class="t-pill studio" onclick="document.getElementById('cinema').scrollIntoView({behavior:'smooth'})">🎬 KELLERKERN STUDIO</button>
     </div>
+    <select id="langSel" class="lang-box" onchange="setLang(this.value)">
+      <option value="de">🌍 🇩🇪 DE ▾</option>
+      <option value="en">🌍 🇺🇸 EN ▾</option>
+      <option value="tr">🌍 🇹🇷 TR ▾</option>
+      <option value="fr">🌍 🇫🇷 FR ▾</option>
+      <option value="es">🌍 🇪🇸 ES ▾</option>
+      <option value="it">🌍 🇮🇹 IT ▾</option>
+      <option value="pt">🌍 🇵🇹 PT ▾</option>
+      <option value="nl">🌍 🇳🇱 NL ▾</option>
+      <option value="pl">🌍 🇵🇱 PL ▾</option>
+      <option value="ru">🌍 🇷🇺 RU ▾</option>
+      <option value="uk">🌍 🇺🇦 UK ▾</option>
+      <option value="ar">🌍 🇸🇦 AR ▾</option>
+      <option value="zh">🌍 🇨🇳 ZH ▾</option>
+      <option value="ja">🌍 🇯🇵 JA ▾</option>
+      <option value="ko">🌍 🇰🇷 KO ▾</option>
+      <option value="hi">🌍 🇮🇳 HI ▾</option>
+      <option value="sv">🌍 🇸🇪 SV ▾</option>
+      <option value="el">🌍 🇬🇷 EL ▾</option>
+      <option value="ro">🌍 🇷🇴 RO ▾</option>
+      <option value="hr">🌍 🇭🇷 HR ▾</option>
+    </select>
+  </div>
+
+  <div class="hero">
+    <div class="kk-hex"><div class="kk-hex-in">KK</div></div>
     <h1>KELLERKERN</h1>
-    <div class="sub" id="subTxt">ARCHITEKTUR FÜR VOLLAUTOMATISCHES WACHSTUM</div>
+    <div class="sub" id="subTxt">WELTMARKE &amp; LÖSUNGS-ZENTRALE</div>
 
     <div class="socials">
       <a href="https://youtube.com" target="_blank" rel="noopener" class="soc-icon yt" aria-label="YouTube"><svg width="24" height="24" fill="#fff" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
@@ -99,27 +111,27 @@
     </div>
 
     <div class="ai-bar">
-      <input id="q" placeholder="Sprich oder suche nach KI, Funnels, Investment..." onkeyup="runFind()">
+      <input id="q" placeholder="Wonach suchst du weltweit?" onkeyup="runFind()">
       <button class="mic-btn" onclick="startMic('q')" title="Sprachsteuerung">🎙️</button>
       <button class="find-btn" id="findBtn" onclick="runFind(true)">LÖSUNG FINDER</button>
     </div>
     <div class="match-card" id="matchBox"></div>
   </div>
 
+  <div class="cat-tiles" id="catTiles"></div>
+  <div class="partner-grid" id="plist"></div>
+
   <div class="cinema-deck" id="cinema">
     <div class="deck-head">
-      <strong style="font-size:12px;color:var(--gold2);letter-spacing:1.5px;">🎬 KELLERKERN™ 24/7 ENDLOS-KINO &amp; REELS</strong>
-      <button class="badge" onclick="nextReel()">⏭️ NÄCHSTES REEL</button>
+      <strong style="font-size:11px;color:var(--gold2);letter-spacing:1.4px;">🎬 KELLERKERN™ STUDIO &amp; 24/7 REELS</strong>
+      <button class="t-pill" onclick="nextReel()">⏭️ NÄCHSTES</button>
     </div>
     <div class="frame-wrap"><iframe id="streamFrame" src="about:blank" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
     <div class="reel-strip" id="reelStrip"></div>
   </div>
 
-  <div class="cat-bar" id="catBar"></div>
-  <div class="partner-grid" id="plist"></div>
-
   <footer>
-    <p>© 2026 KELLERKERN™ • Architektur für vollautomatisches Wachstum • Kontakt: Kellerkern.mail@gmail.com</p>
+    <p>© 2026 KELLERKERN™ • Weltmarke &amp; Lösungs-Zentrale • Kontakt: Kellerkern.mail@gmail.com</p>
     <p style="margin:6px 0;">* Hinweis: Ausgewählte Partnerlinks können eine Provision vergüten.</p>
     <p><button onclick="openInfo('app')">📲 App auf Startbildschirm</button> • <button onclick="openAdmin()">🔒 Command Center</button> • <button onclick="openInfo('imp')">Impressum</button> • <button onclick="openInfo('dsgvo')">Datenschutz</button></p>
   </footer>
@@ -127,34 +139,91 @@
 
 <button class="ai-orb" onclick="toggleChat()">🎙️ KELLERKERN AI</button>
 <div class="ai-drawer" id="chat">
-  <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:var(--gold2);font-size:13px;">🤖 KELLERKERN™ Beratungs-KI</strong><button onclick="toggleChat()" style="background:none;border:none;color:#fff;cursor:pointer;">✕</button></div>
-  <div class="msg-box" id="msgs"><div class="m-ai">Willkommen bei KELLERKERN™. Was ist aktuell dein wichtigstes Ziel: mehr Neukunden, Voll-Automation oder Vermögensaufbau?</div></div>
-  <div style="display:flex;gap:6px;"><input id="cinp" style="flex:1;background:#000;border:1px solid var(--border);border-radius:12px;padding:9px;color:#fff;" placeholder="Antworte oder frag mich..." onkeydown="if(event.key==='Enter')askAI()"><button class="mic-btn" onclick="startMic('cinp')">🎙️</button><button class="find-btn" onclick="askAI()">➤</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:var(--gold2);font-size:13px;">🤖 KELLERKERN™ Lösungs-Concierge</strong><button onclick="toggleChat()" style="background:none;border:none;color:#fff;cursor:pointer;">✕</button></div>
+  <div class="msg-box" id="msgs"><div class="m-ai">Willkommen bei KELLERKERN™. Was ist dein wichtigstes Ziel: KI &amp; Automation, Business &amp; Wachstum, Finanzen oder Online-Kurse?</div></div>
+  <div style="display:flex;gap:6px;"><input id="cinp" style="flex:1;background:#000;border:1px solid var(--border);border-radius:12px;padding:9px;color:#fff;" placeholder="Frag oder antworte..." onkeydown="if(event.key==='Enter')askAI()"><button class="mic-btn" onclick="startMic('cinp')">🎙️</button><button class="find-btn" onclick="askAI()">➤</button></div>
 </div>
 
 <div class="modal" id="modal"><div class="m-panel"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><h3 id="mt" style="color:var(--gold2);"></h3><button onclick="document.getElementById('modal').style.display='none'" style="background:none;border:none;color:#fff;cursor:pointer;">✕</button></div><div id="mb" style="font-size:13px;"></div></div></div>
 <script>
 const cv=document.getElementById('universe'),cx=cv.getContext('2d');let stars=[];
 function rsz(){cv.width=innerWidth;cv.height=innerHeight;}window.onresize=rsz;rsz();
-for(let i=0;i<150;i++)stars.push({x:(Math.random()-.5)*cv.width*2,y:(Math.random()-.5)*cv.height*2,z:Math.random()*cv.width,g:Math.random()>.35});
+for(let i=0;i<130;i++)stars.push({x:(Math.random()-.5)*cv.width*2,y:(Math.random()-.5)*cv.height*2,z:Math.random()*cv.width,g:Math.random()>.35});
 function loop(){
-  cx.fillStyle='rgba(4,3,2,0.38)';cx.fillRect(0,0,cv.width,cv.height);
+  cx.clearRect(0,0,cv.width,cv.height);
   const w=cv.width/2,h=cv.height/2;
-  const neb=cx.createRadialGradient(w,h*.75,10,w,h*.75,cv.width*.8);
-  neb.addColorStop(0,'rgba(217,145,72,0.13)');neb.addColorStop(.5,'rgba(110,60,18,0.04)');neb.addColorStop(1,'transparent');
-  cx.fillStyle=neb;cx.fillRect(0,0,cv.width,cv.height);
   stars.forEach(s=>{
-    s.z-=1.3;if(s.z<=1){s.x=(Math.random()-.5)*cv.width*2;s.y=(Math.random()-.5)*cv.height*2;s.z=cv.width;}
-    const sx=(s.x/s.z)*w+w,sy=(s.y/s.z)*h+h,r=Math.max(.4,(1-s.z/cv.width)*2.8);
+    s.z-=1.1;if(s.z<=1){s.x=(Math.random()-.5)*cv.width*2;s.y=(Math.random()-.5)*cv.height*2;s.z=cv.width;}
+    const sx=(s.x/s.z)*w+w,sy=(s.y/s.z)*h+h,r=Math.max(.4,(1-s.z/cv.width)*2.5);
     if(sx>0&&sx<cv.width&&sy>0&&sy<cv.height){
       cx.beginPath();cx.arc(sx,sy,r,0,Math.PI*2);
-      cx.fillStyle=s.g?"rgba(255,225,180,"+(1-s.z/cv.width)+")":"rgba(255,255,255,"+((1-s.z/cv.width)*0.8)+")";
+      cx.fillStyle=s.g?"rgba(255,225,180,"+(1-s.z/cv.width)+")":"rgba(255,255,255,"+((1-s.z/cv.width)*.7)+")";
       cx.fill();
     }
   });
   requestAnimationFrame(loop);
 }loop();
 
+const KK_LANG={
+  de:{s:"WELTMARKE & LÖSUNGS-ZENTRALE",p:"Wonach suchst du weltweit?",b:"LÖSUNG FINDER",v:"de-DE"},
+  en:{s:"GLOBAL BRAND & SOLUTION HUB",p:"What are you looking for worldwide?",b:"SOLUTION FINDER",v:"en-US"},
+  tr:{s:"DÜNYA MARKASI & ÇÖZÜM MERKEZİ",p:"Dünya çapında ne arıyorsunuz?",b:"ÇÖZÜM BULUCU",v:"tr-TR"},
+  fr:{s:"MARQUE MONDIALE & CENTRE DE SOLUTIONS",p:"Que recherchez-vous dans le monde ?",b:"TROUVER",v:"fr-FR"},
+  es:{s:"MARCA MUNDIAL Y CENTRO DE SOLUCIONES",p:"¿Qué buscas en todo el mundo?",b:"BUSCADOR IA",v:"es-ES"},
+  it:{s:"MARCHIO GLOBALE E CENTRO SOLUZIONI",p:"Cosa cerchi in tutto il mondo?",b:"TROVA",v:"it-IT"},
+  pt:{s:"MARCA GLOBAL E CENTRAL DE SOLUÇÕES",p:"O que você procura no mundo todo?",b:"BUSCAR",v:"pt-PT"},
+  nl:{s:"WERELDMERK & OPLOSSINGSCENTRUM",p:"Waar zoek je wereldwijd naar?",b:"ZOEKER",v:"nl-NL"},
+  pl:{s:"MARKA GLOBALNA I CENTRUM ROZWIĄZAŃ",p:"Czego szukasz na całym świecie?",b:"SZUKAJ",v:"pl-PL"},
+  ru:{s:"МИРОВОЙ БРЕНД И ЦЕНТР РЕШЕНИЙ",p:"Что вы ищете по всему миру?",b:"НАЙТИ",v:"ru-RU"},
+  uk:{s:"СВІТОВИЙ БРЕНД ТА ЦЕНТР РІШЕНЬ",p:"Що ви шукаєте по всьому світу?",b:"ЗНАЙТИ",v:"uk-UA"},
+  ar:{s:"علامة تجارية عالمية ومركز حلول",p:"عم تبحث حول العالم؟",b:"مكتشف الحلول",v:"ar-SA"},
+  zh:{s:"全球品牌与解决方案中心",p:"您在全球寻找什么？",b:"查找方案",v:"zh-CN"},
+  ja:{s:"グローバルブランド＆ソリューションハブ",p:"世界中で何をお探しですか？",b:"検索",v:"ja-JP"},
+  ko:{s:"글로벌 브랜드 및 솔루션 허브",p:"전 세계에서 무엇을 찾고 계신가요?",b:"솔루션 찾기",v:"ko-KR"},
+  hi:{s:"वैश्विक ब्रांड और समाधान केंद्र",p:"आप दुनिया भर में क्या खोज रहे हैं?",b:"खोजें",v:"hi-IN"},
+  sv:{s:"VÄRLDSVARUMÄRKE & LÖSNINGSCENTER",p:"Vad letar du efter världen över?",b:"HITTA",v:"sv-SE"},
+  el:{s:"ΠΑΓΚΟΣΜΙΟ BRAND & ΚΕΝΤΡΟ ΛΥΣΕΩΝ",p:"Τι αναζητάτε παγκοσμίως;",b:"ΕΥΡΕΣΗ",v:"el-GR"},
+  ro:{s:"BRAND GLOBAL & CENTRU DE SOLUȚII",p:"Ce cauți în întreaga lume?",b:"CAUTĂ",v:"ro-RO"},
+  hr:{s:"SVJETSKI BREND I CENTAR RJEŠENJA",p:"Što tražite diljem svijeta?",b:"PRONAĐI",v:"hr-HR"}
+};
+let curLang=(navigator.language||'de').slice(0,2).toLowerCase();
+if(!KK_LANG[curLang])curLang='de';
+function setLang(l){
+  curLang=KK_LANG[l]?l:'de';
+  document.getElementById('langSel').value=curLang;
+  document.getElementById('subTxt').innerText=KK_LANG[curLang].s;
+  document.getElementById('q').placeholder=KK_LANG[curLang].p;
+  document.getElementById('findBtn').innerText=KK_LANG[curLang].b;
+}
+
+const TILES=[
+  {id:"all",icon:"🌐",name:"Alle Systeme",sub:"Gesamte Lösungs-Zentrale im Überblick"},
+  {id:"KI & Automation",icon:"⚡",name:"KI & Automation",sub:"KellerKern KI-Agenten, Workflows & Systeme"},
+  {id:"Business & Wachstum",icon:"👑",name:"Business & Wachstum",sub:"KellerKern Wachstum, Skalierung & Funnels"},
+  {id:"Kurse & Community",icon:"🎓",name:"Kurse & Community",sub:"Mitgliederbereiche & digitale Akademien"}
+];
+let PARTNERS=JSON.parse(localStorage.getItem('kk_p21'))||[
+  {c:"Business & Wachstum",t:"Systeme.io",d:"Kostenloses All-in-One Business-System für Funnels & E-Mail.",u:"https://systeme.io"},
+  {c:"Business & Wachstum",t:"FunnelCockpit",d:"KI-PageBuilder, CRM und E-Mail-Marketing in einem System.",u:"https://funnelcockpit.com"},
+  {c:"KI & Automation",t:"GoHighLevel",d:"Zentrales Agentur- & Kunden-Betriebssystem mit Automation.",u:"https://gohighlevel.com"},
+  {c:"KI & Automation",t:"KlickTipp",d:"Vollautomatisiertes E-Mail- & SMS-Marketing.",u:"https://klicktipp.com"},
+  {c:"Kurse & Community",t:"Skool",d:"All-in-One Community-, Kurs- & Mitglieder-Plattform.",u:"https://skool.com"},
+  {c:"Kurse & Community",t:"Coachy",d:"DSGVO-konforme Kurs- & Mitglieder-Plattform.",u:"https://coachy.net"}
+];
+let curCat='all';
+function renderTiles(){
+  document.getElementById('catTiles').innerHTML=TILES.map(t=>{
+    const cnt=t.id==='all'?PARTNERS.length:PARTNERS.filter(p=>p.c===t.id).length;
+    return '<div class="tile '+(curCat===t.id?'active':'')+'" onclick="setCat(\''+t.id+'\')"><div class="tile-top"><span style="font-size:20px;">'+t.icon+'</span><span class="tile-badge">'+cnt+' Top</span></div><h3>'+t.name+'</h3><p>'+t.sub+'</p></div>';
+  }).join('');
+}
+function setCat(c){curCat=c;renderTiles();renderPartners();}
+function renderPartners(){
+  const q=document.getElementById('q').value.toLowerCase();
+  const list=PARTNERS.filter(p=>(curCat==='all'||p.c===curCat)&&(p.t.toLowerCase().includes(q)||p.d.toLowerCase().includes(q)||p.c.toLowerCase().includes(q)));
+  document.getElementById('plist').innerHTML=list.map(p=>'<div class="p-card"><div><small>'+p.c.toUpperCase()+'</small><h4>'+p.t+'</h4><p>'+p.d+'</p></div><a href="'+p.u+'" target="_blank" rel="noopener" class="launch-btn">SYSTEM STARTEN →</a></div>').join('');
+  return list;
+}
 let REELS=JSON.parse(localStorage.getItem('kk_reels'))||[
   {t:"🎬 4K Sci-Fi & VFX Trailer",id:"R6MlUcmOul8"},
   {t:"⚡ 3D Animation & Sound Reel",id:"WhWc3b3KhnY"},
@@ -172,62 +241,6 @@ function playReel(i){
 function nextReel(){playReel(rIdx+1);}
 setInterval(nextReel,45000);
 
-const KK_LANG={
-  de:{s:"ARCHITEKTUR FÜR VOLLAUTOMATISCHES WACHSTUM",p:"Sprich oder suche nach KI, Funnels, Investment...",b:"LÖSUNG FINDER",v:"de-DE"},
-  en:{s:"ARCHITECTURE FOR FULLY AUTOMATED GROWTH",p:"Speak or search for AI, Funnels, Investment...",b:"SOLUTION FINDER",v:"en-US"},
-  tr:{s:"TAM OTOMATİK BÜYÜME MİMARİSİ",p:"Yapay Zeka, Funnel veya Yatırım ara...",b:"ÇÖZÜM BULUCU",v:"tr-TR"},
-  fr:{s:"ARCHITECTURE POUR UNE CROISSANCE AUTOMATISÉE",p:"Parlez ou recherchez IA, Funnels, Investissement...",b:"TROUVER",v:"fr-FR"},
-  es:{s:"ARQUITECTURA PARA EL CRECIMIENTO AUTOMÁTICO",p:"Habla o busca IA, Embudos, Inversión...",b:"BUSCADOR IA",v:"es-ES"},
-  it:{s:"ARCHITETTURA PER LA CRESCITA AUTOMATIZZATA",p:"Parla o cerca IA, Funnel, Investimenti...",b:"TROVA",v:"it-IT"},
-  pt:{s:"ARQUITETURA PARA CRESCIMENTO AUTOMATIZADO",p:"Fale ou pesquise IA, Funis, Investimentos...",b:"BUSCAR",v:"pt-PT"},
-  nl:{s:"ARCHITECTUUR VOOR VOLAUTOMATISCHE GROEI",p:"Spreek of zoek naar AI, Funnels, Investeren...",b:"ZOEKER",v:"nl-NL"},
-  pl:{s:"ARCHITEKTURA W PEŁNI AUTOMATYCZNEGO WZROSTU",p:"Mów lub szukaj AI, Lejki, Inwestycje...",b:"SZUKAJ",v:"pl-PL"},
-  ru:{s:"АРХИТЕКТУРА ПОЛНОСТЬЮ АВТОМАТИЧЕСКОГО РОСТА",p:"Говорите или ищите ИИ, Воронки, Инвестиции...",b:"НАЙТИ",v:"ru-RU"},
-  uk:{s:"АРХІТЕКТУРА ПОВНІСТЮ АВТОМАТИЧНОГО ЗРОСТАННЯ",p:"Говоріть або шукайте ШІ, Воронки, Інвестиції...",b:"ЗНАЙТИ",v:"uk-UA"},
-  ar:{s:"هندسة النمو الآلي الكامل",p:"تحدث أو ابحث عن الذكاء الاصطناعي...",b:"مكتشف الحلول",v:"ar-SA"},
-  zh:{s:"全自动增长架构",p:"语音或搜索人工智能、漏斗、投资...",b:"查找方案",v:"zh-CN"},
-  ja:{s:"完全自動成長アーキテクチャ",p:"AI、ファネル、投資を音声または検索...",b:"検索",v:"ja-JP"},
-  ko:{s:"완전 자동화 성장 아키텍처",p:"AI, 퍼널, 투자 음성 또는 검색...",b:"솔루션 찾기",v:"ko-KR"},
-  hi:{s:"पूर्ण स्वचालित विकास वास्तुकला",p:"एआई, फ़नल, निवेश बोलें या खोजें...",b:"खोजें",v:"hi-IN"},
-  sv:{s:"ARKITEKTUR FÖR HELAUTOMATISERAD TILLVÄXT",p:"Tala eller sök efter AI, Trattar, Investeringar...",b:"HITTA",v:"sv-SE"},
-  el:{s:"ΑΡΧΙΤΕΚΤΟΝΙΚΗ ΠΛΗΡΩΣ ΑΥΤΟΜΑΤΟΠΟΙΗΜΕΝΗΣ ΑΝΑΠΤΥΞΗΣ",p:"Μιλήστε ή αναζητήστε AI, Funnels, Επενδύσεις...",b:"ΕΥΡΕΣΗ",v:"el-GR"},
-  ro:{s:"ARHITECTURĂ PENTRU CREȘTERE COMPLET AUTOMATIZATĂ",p:"Vorbește sau caută AI, Funnel-uri, Investiții...",b:"CAUTĂ",v:"ro-RO"},
-  hr:{s:"ARHITEKTURA ZA POTPUNO AUTOMATIZIRANI RAST",p:"Govorite ili pretražite AI, Lijevke, Ulaganja...",b:"PRONAĐI",v:"hr-HR"}
-};
-let curLang=(navigator.language||'de').slice(0,2).toLowerCase();
-if(!KK_LANG[curLang])curLang='de';
-function setLang(l){
-  curLang=KK_LANG[l]?l:'de';
-  document.getElementById('langSel').value=curLang;
-  document.getElementById('subTxt').innerText=KK_LANG[curLang].s;
-  document.getElementById('q').placeholder=KK_LANG[curLang].p;
-  document.getElementById('findBtn').innerText=KK_LANG[curLang].b;
-}
-let PARTNERS=JSON.parse(localStorage.getItem('kk_p21'))||[
-  {c:"01 Fundament",t:"Systeme.io",d:"All-in-One Business-System.",u:"https://systeme.io"},
-  {c:"01 Fundament",t:"FunnelCockpit",d:"Webseiten- und Funnel-Suite.",u:"https://funnelcockpit.com"},
-  {c:"02 Automation",t:"GoHighLevel",d:"Agentur- und Kunden-System.",u:"https://gohighlevel.com"},
-  {c:"02 Automation",t:"KlickTipp",d:"E-Mail- und SMS-Automation.",u:"https://klicktipp.com"},
-  {c:"04 B2B",t:"Skool",d:"Community- und Kurs-Plattform.",u:"https://skool.com"},
-  {c:"08 Kurse",t:"Coachy",d:"Mitgliederbereich-Plattform.",u:"https://coachy.net"}
-];
-let curCat='all';
-function renderCats(){
-  const cats=['all',...new Set(PARTNERS.map(p=>p.c))];
-  document.getElementById('catBar').innerHTML=cats.map(c=>'<button class="cat-btn '+(curCat===c?'active':'')+'" onclick="setCat(\''+c+'\')">'+(c==='all'?'ALLE ('+PARTNERS.length+')':c)+'</button>').join('');
-}
-function setCat(c){curCat=c;renderCats();renderPartners();}
-function renderPartners(){
-  const q=document.getElementById('q').value.toLowerCase();
-  const list=PARTNERS.filter(p=>(curCat==='all'||p.c===curCat)&&(p.t.toLowerCase().includes(q)||p.d.toLowerCase().includes(q)||p.c.toLowerCase().includes(q)));
-  document.getElementById('plist').innerHTML=list.map(p=>'<div class="p-card"><div><small>'+p.c+'</small><h4>'+p.t+'</h4><p>'+p.d+'</p></div><a href="'+p.u+'" target="_blank" rel="noopener" class="launch-btn">STARTEN →</a></div>').join('');
-  return list;
-}
-function playReel(i){
-  rIdx=i%REELS.length;renderReels();
-  const id=REELS[rIdx].id;
-  document.getElementById('streamFrame').src="https://youtube.com"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&rel=0";
-}
 function speak(t){
   if(!('speechSynthesis'in window))return;
   speechSynthesis.cancel();
@@ -247,13 +260,13 @@ function runFind(voice){
   if(!q){mb.style.display='none';return;}
   if(res.length){
     mb.style.display='block';
-    mb.innerHTML='<small style="color:var(--gold);font-weight:900;">✨ KELLERKERN AI-MATCHING</small><h3 style="margin:4px 0;">'+res[0].t+'</h3><p style="font-size:12px;color:var(--muted);margin-bottom:10px;">'+res[0].d+'</p><a href="'+res[0].u+'" target="_blank" rel="noopener" class="launch-btn">JETZT STARTEN →</a>';
+    mb.innerHTML='<small style="color:var(--gold);font-weight:900;">✨ KELLERKERN AI-MATCHING</small><h3 style="margin:4px 0;">'+res[0].t+'</h3><p style="font-size:12px;color:var(--muted);margin-bottom:10px;">'+res[0].d+'</p><a href="'+res[0].u+'" target="_blank" rel="noopener" class="launch-btn">SYSTEM STARTEN →</a>';
     if(voice)speak("Beste Lösung gefunden: "+res[0].t+". "+res[0].d);
   }else{mb.style.display='none';}
 }
 function toggleChat(){
   const c=document.getElementById('chat');c.style.display=c.style.display==='block'?'none':'block';
-  if(c.style.display==='block')speak("Willkommen bei Kellerkern. Was ist dein wichtigstes Ziel: mehr Neukunden, Automation oder Investment?");
+  if(c.style.display==='block')speak("Willkommen bei Kellerkern. Was ist dein wichtigstes Ziel: KI und Automation, Business und Wachstum, oder eigene Online-Kurse?");
 }
 let aiStep=0;
 function askAI(){
@@ -262,18 +275,18 @@ function askAI(){
   document.getElementById('q').value=t;const res=renderPartners();
   let ans="";
   const tl=t.toLowerCase();
-  if(tl.includes("kunde")||tl.includes("verkauf")||tl.includes("funnel")){
-    ans="Verstanden! Willst du lieber eine fertige All-in-One Plattform wie Systeme.io oder eine komplette Agentur-Lösung wie GoHighLevel? Sag mir kurz, ob du schon eine Webseite hast.";
+  if(tl.includes("kunde")||tl.includes("verkauf")||tl.includes("funnel")||tl.includes("business")){
+    ans="Verstanden! Möchtest du lieber ein kostenloses All-in-One System wie Systeme.io oder eine komplette Funnel- und CRM-Suite wie FunnelCockpit? Sag mir kurz, ob du schon eine Webseite hast.";
   }else if(tl.includes("automat")||tl.includes("mail")||tl.includes("ki")){
-    ans="Für maximale Automation empfehle ich dir KlickTipp oder GoHighLevel. Sollen wir zuerst deine E-Mail-Prozesse oder deine Kundengewinnung automatisieren?";
-  }else if(tl.includes("kurs")||tl.includes("community")){
-    ans="Dafür sind Skool und Coachy unschlagbar. Planst du eher eine aktive Community mit Austausch oder einen geschützten Videokurs?";
+    ans="Für maximale Automation empfehle ich dir GoHighLevel oder KlickTipp. Willst du zuerst deine E-Mail-Prozesse oder deine komplette Kunden-Automation einrichten?";
+  }else if(tl.includes("kurs")||tl.includes("community")||tl.includes("mitglied")){
+    ans="Dafür sind Skool und Coachy ideal. Planst du eher eine aktive Community mit Austausch oder einen geschützten Videokurs?";
   }else if(res.length){
-    ans="Ich habe "+res[0].t+" für dich gefunden: "+res[0].d+" Möchtest du das System direkt testen oder soll ich dir eine Alternative zeigen?";
+    ans="Ich habe "+res[0].t+" für dich gefunden: "+res[0].d+" Willst du das System direkt starten oder soll ich dir noch eine Alternative vorschlagen?";
   }else if(aiStep===0){
-    aiStep=1;ans="Spannend! Damit ich dir exakt das richtige System heraussuche: Geht es dir aktuell eher um Kundengewinnung, Zeitersparnis durch KI oder Vermögensaufbau?";
+    aiStep=1;ans="Spannend! Damit ich dir exakt die passende Lösung heraussuche: Geht es dir aktuell eher um Neukunden, Voll-Automation oder den Aufbau einer eigenen Community?";
   }else{
-    aiStep=0;ans="Alles klar! Ich habe unsere Top-Systeme oben für dich gefiltert. Klicke einfach auf eines der empfohlenen Systeme oder nenne mir deine Branche.";
+    aiStep=0;ans="Alles klar! Ich habe unsere Top-Systeme oben für dich gefiltert. Tippe einfach auf eine der Kacheln oder nenne mir deine Branche.";
   }
   m.innerHTML+='<div class="m-ai">'+ans+'</div>';m.scrollTop=m.scrollHeight;speak(ans);
 }
@@ -284,15 +297,15 @@ function openInfo(k){
 function openAdmin(){
   if(prompt("COMMAND CENTER PIN:")!=="2026")return;
   document.getElementById('mt').innerText="🔒 KELLERKERN™ Command Center";
-  document.getElementById('mb').innerHTML='<strong>Massen-Import (bis 252+ Partner):</strong><p style="font-size:11px;color:var(--muted);">Format: Kategorie | Name | Beschreibung | Dein-Affiliate-Link</p><textarea id="bulk" rows="6" placeholder="01 Fundament | Name | Beschreibung | https://dein-link.de"></textarea><button class="find-btn" style="width:100%;" onclick="importBulk()">ALLE FREISCHALTEN</button>';
+  document.getElementById('mb').innerHTML='<strong>Massen-Import (bis 252+ Partner):</strong><p style="font-size:11px;color:var(--muted);">Format pro Zeile: Kategorie | Name | Beschreibung | Dein-Affiliate-Link</p><textarea id="bulk" rows="6" placeholder="KI & Automation | Name | Beschreibung | https://dein-link.de"></textarea><button class="find-btn" style="width:100%;" onclick="importBulk()">ALLE FREISCHALTEN</button>';
   document.getElementById('modal').style.display='flex';
 }
 function importBulk(){
   const lines=document.getElementById('bulk').value.split('\n');let added=0;
   lines.forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length>=4){PARTNERS.unshift({c:p[0],t:p[1],d:p[2],u:p[3]});added++;}});
-  localStorage.setItem('kk_p21',JSON.stringify(PARTNERS));renderCats();renderPartners();alert(added+" Partner freigeschaltet!");document.getElementById('modal').style.display='none';
+  localStorage.setItem('kk_p21',JSON.stringify(PARTNERS));renderTiles();renderPartners();alert(added+" Partner freigeschaltet!");document.getElementById('modal').style.display='none';
 }
-setLang(curLang);playReel(0);renderCats();renderPartners();
+setLang(curLang);playReel(0);renderTiles();renderPartners();
 </script>
 </body>
 </html>
