@@ -1003,6 +1003,16 @@
   cleanCopy.addEventListener("keydown", e => {
     if (e.key === "Enter") { e.preventDefault(); cleanCopy.blur(); document.getElementById("kk-finder-btn").click(); }
   });
+  const finalInp = document.getElementById("kk-search-input");
+  const finalClone = finalInp.cloneNode(false);
+  finalClone.removeAttribute("oninput");
+  finalClone.removeAttribute("onfocus");
+  finalClone.style.fontSize = "16px";
+  finalInp.parentNode.replaceChild(finalClone, finalInp);
+  handleSearchInput = function() {};
+  finalClone.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") { e.preventDefault(); finalClone.blur(); document.getElementById("kk-finder-btn").click(); }
+  });
 
 </script>
 </body>
