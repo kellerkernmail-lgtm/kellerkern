@@ -1,13 +1,9 @@
-<!-- ==================== BLOCK 1 VON 4 ==================== -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>KELLERKERN™ — Weltmarke & Lösungs-Zentrale</title>
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #070709;
@@ -20,17 +16,11 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
-      width: 100%;
-      min-height: 100vh;
-      background-color: var(--bg-deep);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
-      position: relative;
+      width: 100%; min-height: 100vh; background-color: var(--bg-deep); color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden; position: relative;
     }
     #cosmos-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-
-    /* TOP BAR */
     .kk-topbar {
       position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: flex-start;
       padding: 16px 18px 8px; max-width: 680px; margin: 0 auto;
@@ -42,8 +32,7 @@
     }
     .kk-badge-studio {
       background: linear-gradient(135deg, #f3cd7a, #cc8a2e); border: none; color: #120d05;
-      font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; padding: 7px 14px; border-radius: 999px;
-      cursor: pointer; box-shadow: 0 4px 16px rgba(216, 155, 60, 0.3); display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; padding: 7px 14px; border-radius: 999px; cursor: pointer;
     }
     .kk-lang-right { display: flex; align-items: center; gap: 10px; position: relative; }
     .kk-circle-badge {
@@ -51,20 +40,16 @@
       border: 1px solid rgba(255, 255, 255, 0.14); display: flex; flex-direction: column;
       align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; line-height: 1.15; cursor: pointer;
     }
-    .kk-circle-badge span.flag { font-size: 14px; }
     .kk-lang-menu {
-      display: none; position: absolute; right: 0; top: 52px; width: 210px; max-height: 300px; overflow-y: auto;
-      background: rgba(14, 14, 18, 0.98); border: 1px solid var(--border-gold); border-radius: 16px;
-      padding: 6px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.9); z-index: 100;
+      display: none; position: absolute; right: 0; top: 52px; width: 210px; max-height: 290px; overflow-y: auto;
+      background: #0e0e12; border: 1px solid var(--border-gold); border-radius: 16px; padding: 6px; z-index: 100;
     }
     .kk-lang-menu.open { display: block; }
     .kk-lang-item {
       width: 100%; background: transparent; border: none; color: var(--text-main); text-align: left;
       padding: 9px 12px; font-size: 13px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 8px;
     }
-    .kk-lang-item:hover { background: rgba(216, 155, 60, 0.2); color: var(--gold-light); }
-
-    /* MAIN & HERO */
+    .kk-lang-item:hover { background: rgba(216, 155, 60, 0.22); color: var(--gold-light); }
     .kk-main { position: relative; z-index: 10; max-width: 680px; margin: 0 auto; padding: 8px 18px 90px; text-align: center; }
     .kk-hero { display: flex; flex-direction: column; align-items: center; }
     .kk-hexagon-wrap { margin: 8px 0 16px; animation: kkFloat 4.5s ease-in-out infinite; }
@@ -85,122 +70,113 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
     }
     .kk-subtitle { font-size: 11.5px; font-weight: 600; letter-spacing: 2.8px; color: #a39fa8; text-transform: uppercase; margin-bottom: 22px; }
-
-    /* SOCIAL ICONS */
     .kk-socials { display: flex; gap: 14px; margin-bottom: 24px; }
-    .kk-social-btn {
-      width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-      transition: transform 0.2s; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-    }
+    .kk-social-btn { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
     .kk-social-btn.yt { background: #FF0000; }
     .kk-social-btn.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
     .kk-social-btn.tt { background: #141417; border: 1px solid rgba(255, 255, 255, 0.14); }
     .kk-social-btn.fb { background: #1877F2; }
     .kk-social-btn svg { width: 22px; height: 22px; fill: #ffffff; }
-    .kk-social-btn:hover { transform: translateY(-2px) scale(1.05); }
-
-    /* SUCHLEISTE */
     .kk-search-box {
       width: 100%; display: flex; align-items: center; background: rgba(18, 17, 21, 0.96);
       border: 1px solid rgba(216, 155, 60, 0.45); border-radius: 999px; padding: 6px 6px 6px 18px; margin-bottom: 24px; gap: 6px;
     }
     .kk-search-box input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #fff; font-size: 13.5px; }
-    .kk-search-box input::placeholder { color: #8f8c96; }
-    .kk-mic-btn { background: transparent; border: none; color: var(--gold-light); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 15px; flex-shrink: 0; }
+    .kk-mic-btn { background: transparent; border: none; color: var(--gold-light); width: 32px; height: 32px; cursor: pointer; font-size: 15px; }
     .kk-finder-btn {
       background: linear-gradient(135deg, #f3cd7a, #cc8a2e); color: #120d05; border: none; border-radius: 999px;
-      padding: 11px 16px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.6px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      padding: 11px 16px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
-
-    /* 8 KACHELN (2ER GRID) */
     .kk-categories-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; width: 100%; text-align: left; }
     .kk-cat-card {
       background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 20px;
       padding: 16px 15px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
     }
-    .kk-cat-card:hover, .kk-cat-card.active { transform: translateY(-2px); border-color: var(--gold-main); }
+    .kk-cat-card.active { border-color: var(--gold-main); }
     .kk-cat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .kk-cat-icon { font-size: 21px; }
     .kk-cat-badge {
       background: rgba(216, 155, 60, 0.16); border: 1px solid rgba(216, 155, 60, 0.35);
       color: var(--gold-light); font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
     }
-    .kk-cat-name { font-size: 14.5px; font-weight: 800; color: #ffffff; line-height: 1.25; margin-bottom: 5px; }
+    .kk-cat-name { font-size: 14.5px; font-weight: 800; color: #fff; margin-bottom: 5px; }
     .kk-cat-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.38; }
-
-    /* PARTNER ERGEBNISSE */
     .kk-results-section {
       margin-top: 18px; text-align: left; background: rgba(14, 13, 17, 0.96);
       border: 1px solid var(--border-gold); border-radius: 20px; padding: 16px;
     }
-    .kk-results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+    .kk-results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .kk-results-header h2 { font-size: 15px; color: var(--gold-light); }
-    .kk-close-results {
-      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-gold); color: #fff;
-      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; cursor: pointer;
-    }
+    .kk-close-results { background: rgba(255,255,255,0.08); border: 1px solid var(--border-gold); color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 11.5px; cursor: pointer; }
     .kk-partner-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
     .kk-partner-card {
       background: rgba(22, 21, 26, 0.98); border: 1px solid rgba(216, 155, 60, 0.28); border-radius: 16px;
       padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
-    .kk-partner-tag { font-size: 10px; font-weight: 700; color: var(--gold-main); text-transform: uppercase; letter-spacing: 0.8px; }
+    .kk-partner-tag { font-size: 10px; font-weight: 700; color: var(--gold-main); text-transform: uppercase; }
     .kk-partner-card h3 { font-size: 15px; color: #fff; margin: 4px 0; }
     .kk-partner-card p { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
     .kk-partner-link {
       display: inline-block; text-align: center; background: linear-gradient(135deg, #f3cd7a, #cc8a2e);
       color: #120d05; text-decoration: none; font-weight: 800; font-size: 12px; padding: 9px 14px; border-radius: 10px;
     }
-
-    /* 24/7 KINO BOX */
-    .kk-cinema-section {
-      margin-top: 20px; background: var(--card-bg); border: 1px solid var(--border-gold);
-      border-radius: 20px; padding: 16px; text-align: left;
-    }
+    .kk-cinema-section { margin-top: 20px; background: var(--card-bg); border: 1px solid var(--border-gold); border-radius: 20px; padding: 16px; text-align: left; }
     .kk-cinema-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-    .kk-cinema-title { font-size: 12px; font-weight: 800; letter-spacing: 1px; color: var(--gold-light); }
-    .kk-next-reel-btn {
-      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-gold); color: #fff;
-      font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer;
-    }
-<!-- ==================== BLOCK 2 VON 4 ==================== -->
+    .kk-cinema-title { font-size: 12px; font-weight: 800; color: var(--gold-light); }
+    .kk-next-reel-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--border-gold); color: #fff; font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .kk-video-frame { position: relative; width: 100%; padding-top: 56.25%; background: #000; border-radius: 14px; overflow: hidden; }
+    .kk-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .kk-cinema-btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .kk-cinema-btns button { flex: 1; background: rgba(216,155,60,0.14); border: 1px solid var(--border-gold); color: var(--gold-light); font-size: 11.5px; font-weight: 700; padding: 9px 10px; border-radius: 12px; cursor: pointer; }
+    .kk-footer { position: relative; z-index: 10; text-align: center; padding: 18px 16px 88px; color: var(--text-muted); font-size: 12px; }
+    .kk-footer-links { margin-top: 8px; display: flex; justify-content: center; gap: 10px; }
+    .kk-footer-links button { background: none; border: none; color: var(--text-muted); font-size: 12px; cursor: pointer; }
+    .kk-ai-fab { position: fixed; right: 16px; bottom: 16px; z-index: 40; background: #121115; border: 1px solid var(--gold-main); color: var(--gold-light); font-weight: 700; font-size: 12.5px; padding: 11px 16px; border-radius: 999px; cursor: pointer; }
+    .kk-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(4,4,6,0.9); z-index: 100; align-items: center; justify-content: center; padding: 14px; }
+    .kk-modal-backdrop.open { display: flex; }
+    .kk-modal-box { width: 100%; max-width: 540px; background: #111014; border: 1px solid var(--gold-main); border-radius: 20px; overflow: hidden; }
+    .kk-modal-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(216,155,60,0.12); border-bottom: 1px solid var(--border-gold); font-size: 13px; font-weight: 700; color: var(--gold-light); }
+    .kk-modal-top button { background: rgba(255,255,255,0.08); border: none; color: #fff; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; margin-left: 6px; }
+    .kk-ai-chat { height: 280px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+    .kk-msg-ai { align-self: flex-start; background: rgba(216,155,60,0.14); border: 1px solid var(--border-gold); color: #fff; padding: 10px 13px; border-radius: 14px; max-width: 86%; }
+    .kk-msg-user { align-self: flex-end; background: rgba(255,255,255,0.1); color: #fff; padding: 10px 13px; border-radius: 14px; max-width: 86%; }
+    .kk-ai-input-row { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border-gold); }
+    .kk-ai-input-row input { flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 999px; padding: 9px 14px; color: #fff; outline: none; font-size: 13px; }
+    .kk-ai-mic, .kk-ai-send { width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--gold-main); color: #120d05; font-weight: 700; cursor: pointer; }
+    #kk-admin-body, .kk-legal-content { padding: 16px; max-height: 70vh; overflow-y: auto; font-size: 13px; line-height: 1.5; }
+    .kk-admin-input, .kk-admin-textarea { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-gold); color: #fff; border-radius: 10px; padding: 10px; margin: 8px 0 12px; font-size: 13px; }
+    .kk-admin-btn { background: linear-gradient(135deg, #f3cd7a, #cc8a2e); color: #120d05; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; margin-right: 8px; margin-bottom: 6px; }
+  </style>
+</head>
 <body>
   <canvas id="cosmos-canvas"></canvas>
 
-  <!-- TOP BAR -->
   <header class="kk-topbar">
     <div class="kk-badges-left">
       <div class="kk-badge-official">KELLERKERN OFFICIAL</div>
       <button class="kk-badge-studio" onclick="openCinemaModal()">🎬 KELLERKERN STUDIO</button>
     </div>
-
     <div class="kk-lang-right">
       <div class="kk-circle-badge" id="current-flag-badge">
-        <span class="flag">🇩🇪</span>
+        <span style="font-size:14px;">🇩🇪</span>
         <span>DE</span>
       </div>
       <div class="kk-circle-badge" onclick="toggleLangMenu()" aria-label="Sprache wählen">
-        <span class="flag">🌍</span>
+        <span style="font-size:14px;">🌍</span>
         <span>▾</span>
       </div>
       <div class="kk-lang-menu" id="kk-lang-menu"></div>
     </div>
   </header>
 
-  <!-- HERO ZENTRUM -->
   <main class="kk-main">
     <section class="kk-hero">
       <div class="kk-hexagon-wrap">
-        <div class="kk-hexagon">
-          <span>KK</span>
-        </div>
+        <div class="kk-hexagon"><span>KK</span></div>
       </div>
-
       <h1 class="kk-title">KELLERKERN</h1>
       <p class="kk-subtitle" data-i18n="subtitle">WELTMARKE &amp; LÖSUNGS-ZENTRALE</p>
 
-      <!-- 4 ORIGINALE BUNTE SOCIAL ICONS -->
       <div class="kk-socials">
         <a href="https://youtube.com" target="_blank" rel="noopener" class="kk-social-btn yt" title="YouTube">
           <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
@@ -216,114 +192,78 @@
         </a>
       </div>
 
-      <!-- SUCHLEISTE & LÖSUNG FINDER -->
       <div class="kk-search-box">
         <input type="text" id="kk-search-input" placeholder="Wonach suchst du weltweit?" oninput="handleSearchInput()" />
-        <button class="kk-mic-btn" onclick="openAiConcierge(true)" title="Sprachsuche & KI-Berater">🎙️</button>
+        <button class="kk-mic-btn" onclick="openAiConcierge(true)" title="Sprachsuche">🎙️</button>
         <button class="kk-finder-btn" onclick="triggerSolutionFinder()" data-i18n="finderBtn">LÖSUNG FINDER</button>
       </div>
     </section>
 
-    <!-- 8 ÜBERSICHTLICHE 2ER-KACHELN GANZ OBEN -->
     <section class="kk-categories-grid" id="kk-categories-grid">
-      <div class="kk-cat-card" data-cat="KI & Automation" onclick="selectCategory('KI & Automation', this)">
-        <div class="kk-cat-top">
-          <span class="kk-cat-icon">⚡</span>
-          <span class="kk-cat-badge" id="badge-cat-1">0 Top</span>
-        </div>
+      <div class="kk-cat-card" onclick="selectCategory('KI & Automation', this)">
+        <div class="kk-cat-top"><span class="kk-cat-icon">⚡</span><span class="kk-cat-badge" id="badge-cat-1">0 Top</span></div>
         <div class="kk-cat-name">KI &amp; Automation</div>
         <div class="kk-cat-desc">Funnels, KI-Agenten, Avatare &amp; CRM</div>
       </div>
-
-      <div class="kk-cat-card" data-cat="Business & Skalierung" onclick="selectCategory('Business & Skalierung', this)">
-        <div class="kk-cat-top">
-          <span class="kk-cat-icon">👑</span>
-          <span class="kk-cat-badge" id="badge-cat-2">0 Top</span>
-        </div>
+      <div class="kk-cat-card" onclick="selectCategory('Business & Skalierung', this)">
+        <div class="kk-cat-top"><span class="kk-cat-icon">👑</span><span class="kk-cat-badge" id="badge-cat-2">0 Top</span></div>
         <div class="kk-cat-name">Business &amp; Skalierung</div>
         <div class="kk-cat-desc">Plattformen, Web-Systeme &amp; Wachstum</div>
       </div>
-
-      <div class="kk-cat-card" data-cat="Marketing & Reichweite" onclick="selectCategory('Marketing & Reichweite', this)">
-        <div class="kk-cat-top">
-          <span class="kk-cat-icon">📣</span>
-          <span class="kk-cat-badge" id="badge-cat-3">0 Top</span>
-        </div>
+      <div class="kk-cat-card" onclick="selectCategory('Marketing & Reichweite', this)">
+        <div class="kk-cat-top"><span class="kk-cat-icon">📣</span><span class="kk-cat-badge" id="badge-cat-3">0 Top</span></div>
         <div class="kk-cat-name">Marketing &amp; Reichweite</div>
         <div class="kk-cat-desc">E-Mail, YouTube, Instagram &amp; Traffic</div>
       </div>
-
-      <div class="kk-cat-card" data-cat="Finanzen & Vermögen" onclick="selectCategory('Finanzen & Vermögen', this)">
-        <div class="kk-cat-top">
-          <span class="kk-cat-icon">💳</span>
-          <span class="kk-cat-badge" id="badge-cat-4">0 Top</span>
-        </div>
+      <div class="kk-cat-card" onclick="selectCategory('Finanzen & Vermögen', this)">
+        <div class="kk-cat-top"><span class="kk-cat-icon">💳</span><span class="kk-cat-badge" id="badge-cat-4">0 Top</span></div>
         <div class="kk-cat-name">Finanzen &amp; Vermögen</div>
         <div class="kk-cat-desc">Geldwertschutz, AssetKI &amp; Zukunft</div>
       </div>
-
-      <div class="kk-cat-card" data-cat="Recht & Recruiting" onclick="selectCategory('Recht & Recruiting', this)">
-        <div class="kk-cat-top">
-          <span class="kk-cat-icon">⚖️</span>
-          <span class="kk-cat-badge" id="badge-cat-5">0 Top</span>
-        </div>
+      <div class="kk-cat-card" onclick="selectCategory('Recht & Recruiting', this)">
+        <div class="kk-cat-top"><span class="kk-cat-icon">⚖️</span><span class="kk-cat-badge" id="badge-cat-5">0 Top</span></div>
         <div class="kk-cat-name">Recht &amp; Recruiting</div>
         <div class="kk-cat-desc">Verträge, AGB &amp; Mitarbeiter-Gewinnung</div>
       </div>
-
-      <div class="kk-cat-card" data-cat="Kurse & Elite-Clubs" onclick="selectCategory('Kurse & Elite-Clubs', this)">
-        <div class="kk-cat-top">
-          <span class="kk-cat-icon">🛍️</span>
-          <span class="kk-cat-badge" id="badge-cat-6">0 Top</span>
-        </div>
+      <div class="kk-cat-card" onclick="selectCategory('Kurse & Elite-Clubs', this)">
+        <div class="kk-cat-top"><span class="kk-cat-icon">🛍️</span><span class="kk-cat-badge" id="badge-cat-6">0 Top</span></div>
         <div class="kk-cat-name">Kurse &amp; Elite-Clubs</div>
         <div class="kk-cat-desc">Mitgliederbereiche, Mentoring &amp; Netzwerke</div>
       </div>
-
-      <div class="kk-cat-card" data-cat="Web, Cloud & Hosting" onclick="selectCategory('Web, Cloud & Hosting', this)">
-        <div class="kk-cat-top">
-          <span class="kk-cat-icon">🌐</span>
-          <span class="kk-cat-badge" id="badge-cat-7">0 Top</span>
-        </div>
+      <div class="kk-cat-card" onclick="selectCategory('Web, Cloud & Hosting', this)">
+        <div class="kk-cat-top"><span class="kk-cat-icon">🌐</span><span class="kk-cat-badge" id="badge-cat-7">0 Top</span></div>
         <div class="kk-cat-name">Web, Cloud &amp; Hosting</div>
         <div class="kk-cat-desc">Server, Domains, Sicherheit &amp; Tools</div>
       </div>
-
-      <div class="kk-cat-card" data-cat="Deals, Energie & Alltag" onclick="selectCategory('Deals, Energie & Alltag', this)">
-        <div class="kk-cat-top">
-          <span class="kk-cat-icon">💎</span>
-          <span class="kk-cat-badge" id="badge-cat-8">0 Top</span>
-        </div>
+      <div class="kk-cat-card" onclick="selectCategory('Deals, Energie & Alltag', this)">
+        <div class="kk-cat-top"><span class="kk-cat-icon">💎</span><span class="kk-cat-badge" id="badge-cat-8">0 Top</span></div>
         <div class="kk-cat-name">Deals, Energie &amp; Alltag</div>
         <div class="kk-cat-desc">Vergleiche, Shopping, Tarife &amp; Vorteile</div>
       </div>
     </section>
 
-    <!-- AUFKLAPPBARE PARTNER-FIRMEN (DIREKT UNTER DEN 8 KACHELN) -->
     <section class="kk-results-section" id="kk-results-section" style="display:none;">
       <div class="kk-results-header">
-        <h2 id="kk-results-title">Ausgewählte Partner-Systeme</h2>
+        <h2 id="kk-results-title">Partner-Systeme</h2>
         <button class="kk-close-results" onclick="resetResults()">✕ Schließen</button>
       </div>
       <div class="kk-partner-grid" id="kk-partner-grid"></div>
     </section>
 
-    <!-- 24/7 ENDLOS-KINO & REELS (UNTER DEN KACHELN & PARTNER-FIRMEN) -->
-    <section class="kk-cinema-section" id="kk-inline-cinema-section">
+    <section class="kk-cinema-section">
       <div class="kk-cinema-top">
         <span class="kk-cinema-title">🎬 KELLERKERN™ 24/7 ENDLOS-KINO &amp; REELS</span>
         <button class="kk-next-reel-btn" onclick="nextInlineReel()">⏭️ NÄCHSTES REEL</button>
       </div>
       <div class="kk-video-frame" id="kk-inline-video-container"></div>
       <div class="kk-cinema-btns">
-        <button onclick="switchCinemaChannel(0)">🎬 4K Sci-Fi &amp; VFX Trailer</button>
-        <button onclick="switchCinemaChannel(1)">⚡ 3D Animation &amp; Sound</button>
+        <button onclick="switchCinemaChannel(0)">🎬 4K Sci-Fi &amp; VFX</button>
+        <button onclick="switchCinemaChannel(1)">⚡ 3D Animation</button>
         <button onclick="switchCinemaChannel(2)">💎 Wealth &amp; Future</button>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer class="kk-footer">
     <div>KELLERKERN™ • Kontakt: Kellerkern.mail@gmail.com</div>
     <div class="kk-footer-links">
@@ -335,20 +275,43 @@
     </div>
   </footer>
 
-  <!-- FLOATING AI BUTTON -->
   <button class="kk-ai-fab" onclick="openAiConcierge(false)">🎙️ KELLERKERN AI</button>
 
-  <!-- MODAL 1: STUDIO GROSSANSICHT -->
   <div class="kk-modal-backdrop" id="kk-cinema-modal">
     <div class="kk-modal-box">
+      <div class="kk-modal-top"><span>🎬 KELLERKERN™ STUDIO</span><button onclick="closeModal('kk-cinema-modal')">✕</button></div>
+      <div class="kk-video-frame" id="kk-video-container"></div>
+    </div>
+  </div>
+
+  <div class="kk-modal-backdrop" id="kk-ai-modal">
+    <div class="kk-modal-box">
       <div class="kk-modal-top">
-        <span>🎬 KELLERKERN™ 24/7 STUDIO PREMIERE</span>
-        <button onclick="closeModal('kk-cinema-modal')">✕</button>
+        <span>🎙️ KELLERKERN™ AI BERATER</span>
+        <div><button id="kk-voice-toggle" onclick="toggleVoiceOutput()">🔊</button><button onclick="closeModal('kk-ai-modal')">✕</button></div>
       </div>
-      <div style="display:flex;gap:6px;padding:10px 14px;flex-wrap:wrap;">
-        <button style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(216,155,60,0.36);color:#fff;font-size:11px;padding:8px;border-radius:10px;cursor:pointer;" onclick="switchCinemaChannel(0)">Premiere 01</button>
-        <button style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(216,155,60,0.36);color:#fff;font-size:11px;padding:8px;border-radius:10px;cursor:pointer;" onclick="switchCinemaChannel(1)">Premiere 02</button>
-<!-- ==================== BLOCK 3 VON 4 ==================== -->
+      <div class="kk-ai-chat" id="kk-ai-chat"></div>
+      <div class="kk-ai-input-row">
+        <button class="kk-ai-mic" id="kk-ai-mic-btn" onclick="startVoiceRecognition()">🎙️</button>
+        <input type="text" id="kk-ai-input" placeholder="Beschreibe dein Ziel..." onkeydown="if(event.key==='Enter') sendAiMessage()" />
+        <button class="kk-ai-send" onclick="sendAiMessage()">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kk-modal-backdrop" id="kk-admin-modal">
+    <div class="kk-modal-box">
+      <div class="kk-modal-top"><span>🔒 COMMAND CENTER</span><button onclick="closeModal('kk-admin-modal')">✕</button></div>
+      <div id="kk-admin-body"></div>
+    </div>
+  </div>
+
+  <div class="kk-modal-backdrop" id="kk-legal-modal">
+    <div class="kk-modal-box">
+      <div class="kk-modal-top"><span id="kk-legal-title">Rechtliches</span><button onclick="closeModal('kk-legal-modal')">✕</button></div>
+      <div class="kk-legal-content" id="kk-legal-content"></div>
+    </div>
+  </div>
 <script>
   const KK_DEFAULT_PARTNERS = [
     { cat: "KI & Automation", name: "Systeme.io", desc: "All-in-One Funnel-, E-Mail-Marketing- & Kurs-Plattform auf Autopilot.", url: "https://systeme.io" },
@@ -407,7 +370,7 @@
 
   function getPartners() {
     try {
-      const saved = localStorage.getItem("kk_partners_v2");
+      const saved = localStorage.getItem("kk_partners_v3");
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -417,21 +380,15 @@
   }
 
   function savePartners(list) {
-    localStorage.setItem("kk_partners_v2", JSON.stringify(list));
+    localStorage.setItem("kk_partners_v3", JSON.stringify(list));
     updateCategoryCounts();
   }
 
   function updateCategoryCounts() {
     const all = getPartners();
     const cats = [
-      "KI & Automation",
-      "Business & Skalierung",
-      "Marketing & Reichweite",
-      "Finanzen & Vermögen",
-      "Recht & Recruiting",
-      "Kurse & Elite-Clubs",
-      "Web, Cloud & Hosting",
-      "Deals, Energie & Alltag"
+      "KI & Automation", "Business & Skalierung", "Marketing & Reichweite", "Finanzen & Vermögen",
+      "Recht & Recruiting", "Kurse & Elite-Clubs", "Web, Cloud & Hosting", "Deals, Energie & Alltag"
     ];
     cats.forEach((c, idx) => {
       const count = all.filter(p => p.cat.toLowerCase() === c.toLowerCase()).length;
@@ -453,11 +410,7 @@
         const card = document.createElement("div");
         card.className = "kk-partner-card";
         card.innerHTML = `
-          <div>
-            <div class="kk-partner-tag">${item.cat}</div>
-            <h3>${item.name}</h3>
-            <p>${item.desc}</p>
-          </div>
+          <div><div class="kk-partner-tag">${item.cat}</div><h3>${item.name}</h3><p>${item.desc}</p></div>
           <a class="kk-partner-link" href="${item.url}" target="_blank" rel="noopener">JETZT ÖFFNEN →</a>
         `;
         grid.appendChild(card);
@@ -469,20 +422,18 @@
 
   function selectCategory(catName, cardEl) {
     document.querySelectorAll(".kk-cat-card").forEach(c => c.classList.remove("active"));
-    if (activeCategory === catName) {
-      resetResults();
-      return;
-    }
+    if (activeCategory === catName) { resetResults(); return; }
     activeCategory = catName;
     if (cardEl) cardEl.classList.add("active");
-    const all = getPartners();
-    const filtered = all.filter(p => p.cat.toLowerCase() === catName.toLowerCase());
+    const filtered = getPartners().filter(p => p.cat.toLowerCase() === catName.toLowerCase());
     renderPartners(filtered, catName);
   }
 
   function handleSearchInput() {
     const q = document.getElementById("kk-search-input").value.trim().toLowerCase();
-<!-- ==================== BLOCK 4 VON 4 ==================== -->
+    document.querySelectorAll(".kk-cat-card").forEach(c => c.classList.remove("active"));
+    activeCategory = "";
+    if (!q) { document.getElementById("kk-results-section").style.display = "none"; return; }
   const KK_CINEMA_VIDEOS = [
     { title: "Premiere 01 • 4K Sci-Fi & VFX Trailer", id: "LXb3EKWsInQ" },
     { title: "Premiere 02 • 3D Animation & Sound Showcase", id: "aqz-KE-bpKQ" },
@@ -524,7 +475,6 @@
     }
   }
 
-  /* ==================== SPRECHENDE BERATUNGS-KI ==================== */
   let voiceEnabled = true;
   let aiStep = 0;
   let aiContext = { category: "" };
@@ -590,9 +540,7 @@
     }
 
     const directHits = all.filter(p =>
-      p.name.toLowerCase().includes(q) ||
-      p.desc.toLowerCase().includes(q) ||
-      (aiContext.category && p.cat === aiContext.category)
+      p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || (aiContext.category && p.cat === aiContext.category)
     );
 
     if (aiStep === 1) {
@@ -618,15 +566,13 @@
     const btn = document.getElementById("kk-ai-mic-btn");
     btn.style.background = "#ff3b30";
     rec.onresult = (e) => {
-      const transcript = e.results[0][0].transcript;
-      document.getElementById("kk-ai-input").value = transcript;
+      document.getElementById("kk-ai-input").value = e.results[0][0].transcript;
       sendAiMessage();
     };
     rec.onend = () => { btn.style.background = ""; };
     rec.start();
   }
 
-  /* ==================== COMMAND CENTER (PIN: 2026) ==================== */
   function openAdminGate() {
     document.getElementById("kk-admin-modal").classList.add("open");
     document.getElementById("kk-admin-body").innerHTML = `
@@ -637,8 +583,7 @@
   }
 
   function verifyAdminPin() {
-    const pin = document.getElementById("kk-admin-pin").value.trim();
-    if (pin !== "2026") {
+    if (document.getElementById("kk-admin-pin").value.trim() !== "2026") {
       alert("Falscher PIN!");
       return;
     }
@@ -650,12 +595,12 @@
     document.getElementById("kk-admin-body").innerHTML = `
       <p style="color:#f6d58e;font-weight:700;margin-bottom:6px;">Aktive Partner-Systeme: ${current.length} (Kapazität: 252+)</p>
       <p style="font-size:12px;color:#98959e;margin-bottom:8px;">Massen-Importer (1 Zeile pro Partner):<br><code>Kategorie | Name | Beschreibung | Affiliate-Link</code></p>
-      <textarea id="kk-bulk-import" class="kk-admin-textarea" rows="6" placeholder="KI & Automation | Systeme.io | Meine Beschreibung | https://dein-affiliate-link.de"></textarea>
+      <textarea id="kk-bulk-import" class="kk-admin-textarea" rows="5" placeholder="KI & Automation | Systeme.io | Meine Beschreibung | https://dein-link.de"></textarea>
       <div style="margin-bottom:14px;">
         <button class="kk-admin-btn" onclick="runBulkImport()">+ PARTNER IMPORTIEREN</button>
-        <button class="kk-admin-btn" style="background:#2a2830;color:#fff;" onclick="resetDefaultPartners()">STANDARD (21) WIEDERHERSTELLEN</button>
+        <button class="kk-admin-btn" style="background:#2a2830;color:#fff;" onclick="resetDefaultPartners()">STANDARD (21) RESET</button>
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;max-height:200px;overflow-y:auto;">
+      <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;max-height:190px;overflow-y:auto;">
         ${current.map((p, i) => `
           <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:12px;gap:6px;">
             <span><strong>${p.name}</strong> <span style="color:#98959e;">(${p.cat})</span></span>
@@ -707,7 +652,7 @@
   }
 
   function resetDefaultPartners() {
-    localStorage.removeItem("kk_partners_v2");
+    localStorage.removeItem("kk_partners_v3");
     updateCategoryCounts();
     renderAdminDashboard();
   }
@@ -717,20 +662,3 @@
     const title = document.getElementById("kk-legal-title");
     const body = document.getElementById("kk-legal-content");
     if (type === "impressum") {
-      title.textContent = "Impressum • KELLERKERN™";
-      body.innerHTML = "<p><strong>KELLERKERN™ — Weltmarke &amp; Lösungs-Zentrale</strong><br>Kontakt: Kellerkern.mail@gmail.com<br><br>Hinweis: Ausgewählte Systemlösungen werden über geprüfte Partner-Infrastrukturen bereitgestellt (Affiliate-Links).</p>";
-    } else {
-      title.textContent = "Datenschutz • KELLERKERN™";
-      body.innerHTML = "<p><strong>Datenschutzerklärung</strong><br>KELLERKERN™ arbeitet ohne externe Tracking-Widgets. Einstellungen und Partner-Listen werden lokal im Browser gespeichert. Kontakt: Kellerkern.mail@gmail.com</p>";
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    initCosmos();
-    initLanguages();
-    updateCategoryCounts();
-    switchCinemaChannel(0);
-  });
-</script>
-</body>
-</html>
