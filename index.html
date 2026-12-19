@@ -72,6 +72,24 @@
     .kk-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(4,4,6,0.9); z-index: 100; align-items: center; justify-content: center; padding: 14px; }
     .kk-modal-backdrop.open { display: flex; }
     .kk-modal-box { width: 100%; max-width: 540px; background: #111014; border: 1px solid var(--gold-main); border-radius: 20px; overflow: hidden; }
+     .kk-main { perspective: 1300px; }
+    .kk-hexagon-wrap { filter: drop-shadow(0 20px 30px rgba(216, 155, 60, 0.42)); transform-style: preserve-3d; transition: transform 0.15s ease-out; }
+    .kk-hexagon { box-shadow: 0 24px 48px rgba(0, 0, 0, 0.95), inset 0 2px 16px rgba(255, 245, 210, 0.55); transform-style: preserve-3d; }
+    .kk-cat-card, .kk-partner-card, .kk-cinema-section { position: relative; overflow: hidden; background: linear-gradient(155deg, rgba(32, 30, 39, 0.96), rgba(10, 9, 13, 0.99)); border-top: 1px solid rgba(255, 235, 185, 0.38); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.92); transform-style: preserve-3d; transition: transform 0.16s ease-out, box-shadow 0.22s ease; }
+    .kk-cat-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(246, 213, 142, 0.22), transparent 62%); opacity: 0; transition: opacity 0.25s ease; }
+    .kk-cat-card:active::after, .kk-cat-card:hover::after { opacity: 1; }
+    .kk-modal-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(216,155,60,0.14); border-bottom: 1px solid var(--border-gold); font-size: 13px; font-weight: 700; color: var(--gold-light); }
+    .kk-modal-top button { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; margin-left: 6px; }
+    .kk-ai-chat { height: 280px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+    .kk-msg-ai { align-self: flex-start; background: rgba(216,155,60,0.16); border: 1px solid var(--border-gold); color: #fff; padding: 10px 13px; border-radius: 14px; max-width: 86%; line-height: 1.45; }
+    .kk-msg-user { align-self: flex-end; background: rgba(255,255,255,0.12); color: #fff; padding: 10px 13px; border-radius: 14px; max-width: 86%; line-height: 1.45; }
+    .kk-ai-input-row { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border-gold); }
+    .kk-ai-input-row input { flex: 1; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 9px 14px; color: #fff; outline: none; font-size: 13px; }
+    .kk-ai-mic, .kk-ai-send { width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--gold-main); color: #120d05; font-weight: 700; cursor: pointer; }
+    #kk-admin-body, .kk-legal-content { padding: 16px; max-height: 70vh; overflow-y: auto; font-size: 13px; line-height: 1.5; }
+    .kk-admin-input, .kk-admin-textarea { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-gold); color: #fff; border-radius: 10px; padding: 10px; margin: 8px 0 12px; font-size: 13px; }
+    .kk-admin-btn { background: linear-gradient(135deg, #f3cd7a, #cc8a2e); color: #120d05; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; margin-right: 8px; margin-bottom: 6px; }
+
   </style>
 </head>
     <body>
@@ -669,6 +687,204 @@
     updateCategoryCounts();
     switchCinemaChannel(0);
   });
+  const KK_UI_TRANS = {
+    DE: { c1t: "KI & Automation", c1d: "Funnels, KI-Agenten, Avatare & CRM", c2t: "Business & Skalierung", c2d: "Plattformen, Web-Systeme & Wachstum", c3t: "Marketing & Reichweite", c3d: "E-Mail, YouTube, Instagram & Traffic", c4t: "Finanzen & Vermögen", c4d: "Geldwertschutz, AssetKI & Zukunft", c5t: "Recht & Recruiting", c5d: "Verträge, AGB & Mitarbeiter-Gewinnung", c6t: "Kurse & Elite-Clubs", c6d: "Mitgliederbereiche, Mentoring & Netzwerke", c7t: "Web, Cloud & Hosting", c7d: "Server, Domains, Sicherheit & Tools", c8t: "Deals, Energie & Alltag", c8d: "Vergleiche, Shopping, Tarife & Vorteile", cinema: "🎬 KELLERKERN™ 24/7 ENDLOS-KINO & REELS", next: "⏭️ NÄCHSTES REEL", ready: "bereit", open: "JETZT ÖFFNEN →" },
+    EN: { c1t: "AI & Automation", c1d: "Funnels, AI Agents, Avatars & CRM", c2t: "Business & Scaling", c2d: "Platforms, Web Systems & Growth", c3t: "Marketing & Reach", c3d: "Email, YouTube, Instagram & Traffic", c4t: "Finance & Wealth", c4d: "Purchasing Power Protection & AssetAI", c5t: "Legal & Recruiting", c5d: "Contracts, Terms & Talent Acquisition", c6t: "Courses & Elite Clubs", c6d: "Member Areas, Mentoring & Networks", c7t: "Web, Cloud & Hosting", c7d: "Servers, Domains, Security & Tools", c8t: "Deals, Energy & Everyday", c8d: "Comparisons, Shopping, Tariffs & Perks", cinema: "🎬 KELLERKERN™ 24/7 ENDLESS CINEMA & REELS", next: "⏭️ NEXT REEL", ready: "ready", open: "OPEN NOW →" },
+    ES: { c1t: "IA y Automatización", c1d: "Embudos, Agentes IA, Avatares y CRM", c2t: "Negocios y Escalado", c2d: "Plataformas, Sistemas Web y Crecimiento", c3t: "Marketing y Alcance", c3d: "Email, YouTube, Instagram y Tráfico", c4t: "Finanzas y Patrimonio", c4d: "Protección de Capital y AssetIA", c5t: "Legal y Reclutamiento", c5d: "Contratos, Términos y Selección", c6t: "Cursos y Clubes Élite", c6d: "Áreas de Miembros y Mentorías", c7t: "Web, Nube y Hosting", c7d: "Servidores, Dominios y Seguridad", c8t: "Ofertas, Energía y Día a Día", c8d: "Comparativas, Compras y Tarifas", cinema: "🎬 KELLERKERN™ CINE 24/7 Y REELS", next: "⏭️ SIGUIENTE REEL", ready: "listos", open: "ABRIR AHORA →" },
+    FR: { c1t: "IA & Automatisation", c1d: "Tunnels, Agents IA, Avatars & CRM", c2t: "Business & Croissance", c2d: "Plateformes, Systèmes Web & Expansion", c3t: "Marketing & Audience", c3d: "Email, YouTube, Instagram & Trafic", c4t: "Finances & Patrimoine", c4d: "Protection du Capital & AssetIA", c5t: "Juridique & Recrutement", c5d: "Contrats, CGV & Recrutement", c6t: "Cours & Clubs Élite", c6d: "Espaces Membres, Mentorat & Réseaux", c7t: "Web, Cloud & Hébergement", c7d: "Serveurs, Domaines & Sécurité", c8t: "Bons Plans, Énergie & Quotidien", c8d: "Comparatifs, Shopping & Tarifs", cinema: "🎬 KELLERKERN™ CINÉMA 24/7 & REELS", next: "⏭️ REEL SUIVANT", ready: "prêts", open: "OUVRIR →" },
+    IT: { c1t: "IA & Automazione", c1d: "Funnel, Agenti IA, Avatar & CRM", c2t: "Business & Scalabilità", c2d: "Piattaforme, Sistemi Web & Crescita", c3t: "Marketing & Visibilità", c3d: "Email, YouTube, Instagram & Traffico", c4t: "Finanza & Patrimonio", c4d: "Protezione Capitale & AssetIA", c5t: "Legale & Recruiting", c5d: "Contratti, Termini & Selezione", c6t: "Corsi & Club Élite", c6d: "Aree Membri, Mentoring & Network", c7t: "Web, Cloud & Hosting", c7d: "Server, Domini, Sicurezza & Tool", c8t: "Offerte, Energia & Quotidiano", c8d: "Confronti, Shopping & Tariffe", cinema: "🎬 KELLERKERN™ CINEMA 24/7 & REELS", next: "⏭️ PROSSIMO REEL", ready: "pronti", open: "APRI ORA →" },
+    PT: { c1t: "IA & Automação", c1d: "Funis, Agentes IA, Avatares & CRM", c2t: "Negócios & Escala", c2d: "Plataformas, Sistemas Web & Crescimento", c3t: "Marketing & Alcance", c3d: "Email, YouTube, Instagram & Tráfego", c4t: "Finanças & Patrimônio", c4d: "Proteção Financeira & AssetIA", c5t: "Jurídico & Recrutamento", c5d: "Contratos, Termos & Talentos", c6t: "Cursos & Clubes Elite", c6d: "Áreas de Membros & Mentoria", c7t: "Web, Cloud & Hospedagem", c7d: "Servidores, Domínios & Segurança", c8t: "Ofertas, Energia & Dia a Dia", c8d: "Comparações, Compras & Tarifas", cinema: "🎬 KELLERKERN™ CINEMA 24/7 & REELS", next: "⏭️ PRÓXIMO REEL", ready: "prontos", open: "ABRIR AGORA →" },
+    NL: { c1t: "AI & Automatisering", c1d: "Funnels, AI-Agents, Avatars & CRM", c2t: "Business & Schalen", c2d: "Platformen, Websystemen & Groei", c3t: "Marketing & Bereik", c3d: "E-mail, YouTube, Instagram & Traffic", c4t: "Financiën & Vermogen", c4d: "Koopkrachtbescherming & AssetAI", c5t: "Juridisch & Recruiting", c5d: "Contracten, Voorwaarden & Werving", c6t: "Cursussen & Elite-Clubs", c6d: "Ledenomgevingen & Mentoring", c7t: "Web, Cloud & Hosting", c7d: "Servers, Domeinen & Beveiliging", c8t: "Deals, Energie & Dagelijks", c8d: "Vergelijkingen, Shopping & Tarieven", cinema: "🎬 KELLERKERN™ 24/7 BIOSCOOP & REELS", next: "⏭️ VOLGENDE REEL", ready: "klaar", open: "NU OPENEN →" },
+    PL: { c1t: "AI i Automatyzacja", c1d: "Lejki, Agenci AI, Awatary i CRM", c2t: "Biznes i Skalowanie", c2d: "Platformy, Systemy Web i Wzrost", c3t: "Marketing i Zasięg", c3d: "E-mail, YouTube, Instagram i Ruch", c4t: "Finanse i Majątek", c4d: "Ochrona Kapitału i AssetAI", c5t: "Prawo i Rekrutacja", c5d: "Umowy, Regulaminy i Rekrutacja", c6t: "Kursy i Kluby Elitarne", c6d: "Strefy Członkowskie i Mentoring", c7t: "Web, Chmura i Hosting", c7d: "Serwery, Domeny i Bezpieczeństwo", c8t: "Okazje, Energia i Codzienność", c8d: "Porównania, Zakupy i Taryfy", cinema: "🎬 KELLERKERN™ KINO 24/7 I REELS", next: "⏭️ NASTĘPNY REEL", ready: "gotowe", open: "OTWÓRZ →" },
+    TR: { c1t: "Yapay Zeka & Otomasyon", c1d: "Huniler, YZ Ajanları, Avatarlar & CRM", c2t: "İş & Ölçekleme", c2d: "Platformlar, Web Sistemleri & Büyüme", c3t: "Pazarlama & Erişim", c3d: "E-posta, YouTube, Instagram & Trafik", c4t: "Finans & Servet", c4d: "Varlık Koruma & AssetAI", c5t: "Hukuk & İşe Alım", c5d: "Sözleşmeler & Ekip Kurma", c6t: "Kurslar & Elit Kulüpler", c6d: "Üyelik Alanları & Mentorluk", c7t: "Web, Bulut & Hosting", c7d: "Sunucular, Alan Adları & Güvenlik", c8t: "Fırsatlar, Enerji & Günlük", c8d: "Karşılaştırmalar, Alışveriş & Tarifeler", cinema: "🎬 KELLERKERN™ 24/7 SİNEMA & REELS", next: "⏭️ SONRAKİ REEL", ready: "hazır", open: "ŞİMDİ AÇ →" },
+    RU: { c1t: "ИИ и Автоматизация", c1d: "Воронки, ИИ-агенты, Аватары и CRM", c2t: "Бизнес и Масштаб", c2d: "Платформы, Веб-системы и Рост", c3t: "Маркетинг и Охват", c3d: "Email, YouTube, Instagram и Трафик", c4t: "Финансы и Капитал", c4d: "Защита капитала и AssetAI", c5t: "Право и Рекрутинг", c5d: "Договоры и Подбор персонала", c6t: "Курсы и Элит-Клубы", c6d: "Закрытые клубы и Менторство", c7t: "Веб, Облако и Хостинг", c7d: "Сервери, Домени та Безпека", c8t: "Скидки, Энергия и Быт", c8d: "Сравнения, Покупки и Тарифи", cinema: "🎬 KELLERKERN™ 24/7 КИНО И REELS", next: "⏭️ СЛЕДУЮЩИЙ REEL", ready: "готово", open: "ОТКРЫТЬ →" },
+    AR: { c1t: "الذكاء الاصطناعي والأتمتة", c1d: "مسارات المبيعات والوكلاء الأذكياء", c2t: "الأعمال والتوسع", c2d: "المنصات وأنظمة الويب والنمو", c3t: "التسويق والانتشار", c3d: "البريد ويوتيوب وإنستغرام", c4t: "المال والثروة", c4d: "حماية القوة الشرائية و AssetAI", c5t: "القانون والتوظيف", c5d: "العقود واستقطاب المواهب", c6t: "الدورات ونوادي النخبة", c6d: "مجتمعات الأعضاء والتوجيه", c7t: "الويب والسحابة والاستضافة", c7d: "الخوادم والنطاقات والأمان", c8t: "العروض والطاقة والحياة", c8d: "المقارنات والتسوق والتعريفات", cinema: "🎬 سينما KELLERKERN™ 24/7", next: "⏭️ المقطع التالي", ready: "جاهز", open: "افتح الآن →" },
+    ZH: { c1t: "人工智能与自动化", c1d: "营销漏斗、AI代理、数字人与CRM", c2t: "商业与规模化", c2d: "平台架构、网络系统与增长", c3t: "营销与全球流量", c3d: "邮件、YouTube、Instagram与流量", c4t: "金融与财富管理", c4d: "购买力保护与AssetAI顾问", c5t: "法律与人才招聘", c5d: "商业合同、条款与团队招聘", c6t: "课程与精英俱乐部", c6d: "会员专区、导师指导与人脉", c7t: "网站、云计算与托管", c7d: "服务器、域名与安全工具", c8t: "优惠、能源与日常生活", c8d: "比价、购物与实用套餐", cinema: "🎬 KELLERKERN™ 24/7 无休影院", next: "⏭️ 下一个视频", ready: "就绪", open: "立即打开 →" },
+    JA: { c1t: "AI・自動化", c1d: "ファネル・AIエージェント・CRM", c2t: "ビジネス拡大", c2d: "プラットフォーム・Webシステム構築", c3t: "マーケティング・集客", c3d: "メール・YouTube・Instagram集客", c4t: "金融・資産防衛", c4d: "購買力保護・AssetAIアドバイザー", c5t: "法務・採用支援", c5d: "契約書作成・人材採用システム", c6t: "講座・エリートクラブ", c6d: "会員サイト・メンタリング", c7t: "Web・クラウド・サーバー", c7d: "サーバー・ドメイン・セキュリティ", c8t: "お得情報・エネルギー・生活", c8d: "比較・ショッピング・料金プラン", cinema: "🎬 KELLERKERN™ 24/7 シネマ", next: "⏭️ 次のリール", ready: "準備完了", open: "今すぐ開く →" },
+    KO: { c1t: "AI 및 자동화", c1d: "퍼널, AI 에이전트, 아바타 및 CRM", c2t: "비즈니스 확장", c2d: "플랫폼, 웹 시스템 및 성장", c3t: "마케팅 및 도달", c3d: "이메일, 유튜브, 인스타그램 트래픽", c4t: "금융 및 자산", c4d: "구매력 보호 및 AssetAI", c5t: "법률 및 채용", c5d: "계약서, 약관 및 인재 채용", c6t: "강의 및 엘리트 클럽", c6d: "멤버십, 멘토링 및 네트워크", c7t: "웹, 클라우드 및 호스팅", c7d: "서버, 도메인 및 보안 도구", c8t: "할인, 에너지 및 일상", c8d: "비교, 쇼핑 및 요금제 혜택", cinema: "🎬 KELLERKERN™ 24/7 시네마", next: "⏭️ 다음 릴스", ready: "준비됨", open: "지금 열기 →" },
+    HI: { c1t: "AI और ऑटोमेशन", c1d: "फ़नल, AI एजेंट, अवतार और CRM", c2t: "बिज़नेस और स्केलिंग", c2d: "प्लेटफ़ॉर्म, वेब सिस्टम और ग्रोथ", c3t: "मार्केटिंग और रीच", c3d: "ईमेल, YouTube, Instagram ट्रैफ़िक", c4t: "वित्त और संपत्ति", c4d: "क्रय शक्ति सुरक्षा और AssetAI", c5t: "कानून और भर्ती", c5d: "अनुबंध, नियम और टीम भर्ती", c6t: "कोर्स और एलीट क्लब", c6d: "मेंबरशिप, मेंटरिंग और नेटवर्क", c7t: "वेब, क्लाउड और होस्टिंग", c7d: "सर्वर, डोमेन और सुरक्षा टूल्स", c8t: "डील्स, ऊर्जा और रोज़मर्रा", c8d: "तुलना, शॉपिंग और टैरिफ़", cinema: "🎬 KELLERKERN™ 24/7 सिनेमा", next: "⏭️ अगला रील", ready: "तैयार", open: "अभी खोलें →" },
+    SV: { c1t: "AI & Automation", c1d: "Funnels, AI-agenter, Avatarer & CRM", c2t: "Business & Skalning", c2d: "Plattformar, Webbsystem & Tillväxt", c3t: "Marknadsföring & Räckvidd", c3d: "E-post, YouTube, Instagram & Trafik", c4t: "Finans & Förmögenhet", c4d: "Köpkraftsskydd, AssetAI & Framtid", c5t: "Juridik & Rekrytering", c5d: "Avtal, Villkor & Personalrekrytering", c6t: "Kurser & Elitklubbar", c6d: "Medlemsområden, Mentorskap & Nätverk", c7t: "Webb, Moln & Hosting", c7d: "Servrar, Domäner, Säkerhet & Verktyg", c8t: "Deals, Energi & Vardag", c8d: "Jämförelser, Shopping & Förmåner", cinema: "🎬 KELLERKERN™ 24/7 BIO & REELS", next: "⏭️ NÄSTA REEL", ready: "redo", open: "ÖPPNA NU →" },
+    NO: { c1t: "AI & Automatisering", c1d: "Funnels, AI-agenter, Avatarer & CRM", c2t: "Business & Skalering", c2d: "Plattformer, Websystemer & Vekst", c3t: "Markedsføring & Rekkevidde", c3d: "E-post, YouTube, Instagram & Trafikk", c4t: "Finans & Formue", c4d: "Kjøpekraftbeskyttelse & AssetAI", c5t: "Jus & Rekruttering", c5d: "Kontrakter, Vilkår & Rekruttering", c6t: "Kurs & Eliteklubber", c6d: "Medlemsområder & Mentorskap", c7t: "Web, Sky & Hosting", c7d: "Servere, Domener & Sikkerhet", c8t: "Tilbud, Energi & Hverdag", c8d: "Sammenligninger, Shopping & Fordeler", cinema: "🎬 KELLERKERN™ 24/7 KINO & REELS", next: "⏭️ NESTE REEL", ready: "klar", open: "ÅPNE NÅ →" },
+    DA: { c1t: "AI & Automatisering", c1d: "Funnels, AI-agenter, Avatarer & CRM", c2t: "Business & Skalering", c2d: "Platforme, Websystemer & Vækst", c3t: "Marketing & Rækkevidde", c3d: "E-mail, YouTube, Instagram & Trafik", c4t: "Finans & Formue", c4d: "Købekraftbeskyttelse & AssetAI", c5t: "Jura & Rekruttering", c5d: "Kontrakter, Vilkår & Rekruttering", c6t: "Kurser & Eliteklubber", c6d: "Medlemsområder & Mentorforløb", c7t: "Web, Cloud & Hosting", c7d: "Servere, Domæner & Sikkerhed", c8t: "Tilbud, Energi & Hverdag", c8d: "Sammenligninger, Shopping & Fordele", cinema: "🎬 KELLERKERN™ 24/7 BIOGRAF & REELS", next: "⏭️ NÆSTE REEL", ready: "klar", open: "ÅBN NU →" },
+    EL: { c1t: "AI & Αυτοματισμός", c1d: "Funnels, AI Agents, Avatars & CRM", c2t: "Επιχειρήσεις & Ανάπτυξη", c2d: "Πλατφόρμες, Web Συστήματα & Άνοδος", c3t: "Μάρκετινγκ & Εμβέλεια", c3d: "Email, YouTube, Instagram & Κίνηση", c4t: "Οικονομικά & Περιουσία", c4d: "Προστασία Κεφαλαίου & AssetAI", c5t: "Νομικά & Προσλήψεις", c5d: "Συμβόλαια, Όροι & Στελέχωση", c6t: "Μαθήματα & Elite Clubs", c6d: "Περιοχές Μελών & Mentoring", c7t: "Web, Cloud & Hosting", c7d: "Servers, Domains & Ασφάλεια", c8t: "Προσφορές, Ενέργεια & Καθημερινότητα", c8d: "Συγκρίσεις, Αγορές & Τιμολόγια", cinema: "🎬 KELLERKERN™ 24/7 ΣΙΝΕΜΑ & REELS", next: "⏭️ ΕΠΟΜΕΝΟ REEL", ready: "έτοιμο", open: "ΑΝΟΙΓΜΑ →" },
+    RO: { c1t: "AI & Automatizare", c1d: "Funnel-uri, Agenți AI, Avatare & CRM", c2t: "Business & Scalare", c2d: "Platforme, Sisteme Web & Creștere", c3t: "Marketing & Vizibilitate", c3d: "Email, YouTube, Instagram & Trafic", c4t: "Finanțe & Patrimoniu", c4d: "Protecția Capitalului & AssetAI", c5t: "Juridic & Recrutare", c5d: "Contracte, Termeni & Recrutare", c6t: "Cursuri & Cluburi de Elită", c6d: "Zone de Membri & Mentorat", c7t: "Web, Cloud & Hosting", c7d: "Servere, Domenii & Securitate", c8t: "Oferte, Energie & Zilnic", c8d: "Comparații, Shopping & Tarife", cinema: "🎬 KELLERKERN™ CINEMA 24/7 & REELS", next: "⏭️ URMĂTORUL REEL", ready: "gata", open: "DESCHIDE →" },
+    UK: { c1t: "ШІ та Автоматизація", c1d: "Воронки, ШІ-агенти, Аватари та CRM", c2t: "Бізнес та Масштаб", c2d: "Платформи, Веб-системи та Ріст", c3t: "Маркетинг та Охоплення", c3d: "Email, YouTube, Instagram та Трафік", c4t: "Фінанси та Капітал", c4d: "Захист капіталу та AssetAI", c5t: "Право та Рекрутинг", c5d: "Договори та Підбір персоналу", c6t: "Курси та Еліт-Клуби", c6d: "Закриті клуби та Менторство", c7t: "Веб, Хмара та Хостинг", c7d: "Сервери, Домени та Безпека", c8t: "Знижки, Енергія та Побут", c8d: "Порівняння, Покупки та Тарифи", cinema: "🎬 KELLERKERN™ 24/7 КІНО ТА REELS", next: "⏭️ НАСТУПНИЙ REEL", ready: "готово", open: "ВІДКРИТИ →" }
+  };
+
+  applyLanguage = function(code) {
+    const lang = KK_LANGUAGES.find(l => l.code === code) || KK_LANGUAGES.at(0);
+    const ui = KK_UI_TRANS[lang.code] || KK_UI_TRANS.DE;
+    window.KK_ACTIVE_LANG = lang.code;
+    document.getElementById("current-flag-badge").innerHTML = `<span style="font-size:14px;">${lang.flag}</span><span>${lang.code}</span>`;
+    document.getElementById("kk-subtitle").textContent = lang.subtitle;
+    document.getElementById("kk-search-input").placeholder = lang.placeholder;
+    document.getElementById("kk-finder-btn").textContent = lang.finder;
+    const names = document.querySelectorAll(".kk-cat-name");
+    const descs = document.querySelectorAll(".kk-cat-desc");
+    if (names.length >= 8 && descs.length >= 8) {
+      names.item(0).textContent = ui.c1t; descs.item(0).textContent = ui.c1d;
+      names.item(1).textContent = ui.c2t; descs.item(1).textContent = ui.c2d;
+      names.item(2).textContent = ui.c3t; descs.item(2).textContent = ui.c3d;
+      names.item(3).textContent = ui.c4t; descs.item(3).textContent = ui.c4d;
+      names.item(4).textContent = ui.c5t; descs.item(4).textContent = ui.c5d;
+      names.item(5).textContent = ui.c6t; descs.item(5).textContent = ui.c6d;
+      names.item(6).textContent = ui.c7t; descs.item(6).textContent = ui.c7d;
+      names.item(7).textContent = ui.c8t; descs.item(7).textContent = ui.c8d;
+    }
+    const cinTitle = document.querySelector(".kk-cinema-title");
+    const nextBtn = document.querySelector(".kk-next-reel-btn");
+    if (cinTitle) cinTitle.textContent = ui.cinema;
+    if (nextBtn) nextBtn.textContent = ui.next;
+    document.querySelectorAll(".kk-cat-badge").forEach(b => { if (b.textContent.includes("252+")) b.textContent = "252+ " + ui.ready; });
+    document.querySelectorAll(".kk-partner-link").forEach(a => { a.textContent = ui.open; });
+    const chatBox = document.getElementById("kk-ai-chat");
+    if (chatBox) chatBox.innerHTML = "";
+    document.getElementById("kk-lang-menu").classList.remove("open");
+  };
+  let kkSearchTimer = null;
+  handleSearchInput = function() {
+    clearTimeout(kkSearchTimer);
+    const q = document.getElementById("kk-search-input").value.trim();
+    if (!q) { resetResults(); return; }
+    kkSearchTimer = setTimeout(() => runGlobalSuperSearch(q), 320);
+  };
+
+  triggerSolutionFinder = function() {
+    const q = document.getElementById("kk-search-input").value.trim();
+    if (!q) {
+      renderPartners(getPartners(), "Alle KELLERKERN™ Partner-Systeme");
+    } else {
+      runGlobalSuperSearch(q);
+    }
+  };
+
+  async function runGlobalSuperSearch(q) {
+    const ql = q.toLowerCase();
+    const partnerHits = getPartners().filter(p =>
+      p.name.toLowerCase().includes(ql) || p.desc.toLowerCase().includes(ql) || p.cat.toLowerCase().includes(ql)
+    );
+    const section = document.getElementById("kk-results-section");
+    const title = document.getElementById("kk-results-title");
+    section.style.display = "block";
+    title.textContent = '🌍 KELLERKERN™ Welt-Suche: "' + q + '" ...';
+
+    const langCode = (window.KK_ACTIVE_LANG || "DE").toLowerCase();
+    const results = new Array(...partnerHits);
+
+    try {
+      const res = await fetch("https://" + langCode + ".wikipedia.org/w/api.php?action=query&list=search&srsearch=" + encodeURIComponent(q) + "&utf8=&format=json&origin=*&srlimit=6");
+      const data = await res.json();
+      if (data && data.query && Array.isArray(data.query.search)) {
+        data.query.search.forEach(item => {
+          results.push({
+            cat: "🌍 WELT-WISSEN & FAKTEN",
+            name: item.title,
+            desc: item.snippet.replace(/<[^>]*>/g, "") + "...",
+            url: "https://" + langCode + ".wikipedia.org/wiki/" + encodeURIComponent(item.title.replace(/ /g, "_"))
+          });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      const res2 = await fetch("https://duckduckgo.com" + encodeURIComponent(q) + "&format=json&no_html=1&skip_disambig=1");
+      const d2 = await res2.json();
+      if (d2 && d2.AbstractText) {
+        results.unshift({
+          cat: "⚡ TOP-ANTWORT",
+          name: d2.Heading || q,
+          desc: d2.AbstractText,
+          url: d2.AbstractURL || ("https://google.com" + encodeURIComponent(q))
+        });
+      }
+    } catch (e) {}
+
+    results.push({
+      cat: "🔎 ALLE WEB-ERGEBNISSE",
+      name: q + " — Komplette Web- & News-Suche",
+      desc: "Alle aktuellen Webseiten, Live-Ergebnisse, Bilder und Videos weltweit zu „" + q + "“ öffnen.",
+      url: "https://google.com" + encodeURIComponent(q)
+    });
+
+    renderPartners(results, '🌍 KELLERKERN™ Welt-Suche: "' + q + '"');
+  }
+  speakText = function(text, autoNextListen) {
+    if (!voiceEnabled || !("speechSynthesis" in window)) { if (autoNextListen) startVoiceRecognition(); return; }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text.replace(/<[^>]*>/g, ""));
+    const mapLang = { DE: "de-DE", EN: "en-US", ES: "es-ES", FR: "fr-FR", IT: "it-IT", TR: "tr-TR", RU: "ru-RU", AR: "ar-SA", ZH: "zh-CN", JA: "ja-JP", SV: "sv-SE" };
+    utter.lang = mapLang.hasOwnProperty(window.KK_ACTIVE_LANG) ? mapLang.DE : "de-DE";
+    if (window.KK_ACTIVE_LANG === "EN") utter.lang = "en-US";
+    if (window.KK_ACTIVE_LANG === "TR") utter.lang = "tr-TR";
+    if (window.KK_ACTIVE_LANG === "ES") utter.lang = "es-ES";
+    if (window.KK_ACTIVE_LANG === "FR") utter.lang = "fr-FR";
+    if (window.KK_ACTIVE_LANG === "SV") utter.lang = "sv-SE";
+    utter.rate = 1.03;
+    utter.onend = () => { if (autoNextListen) startVoiceRecognition(); };
+    window.speechSynthesis.speak(utter);
+  };
+
+  appendAiMsg = function(text, sender, autoListenAfter) {
+    const chat = document.getElementById("kk-ai-chat");
+    const div = document.createElement("div");
+    div.className = sender === "ai" ? "kk-msg-ai" : "kk-msg-user";
+    div.innerHTML = text;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+    if (sender === "ai") speakText(text, autoListenAfter);
+  };
+
+  openAiConcierge = function(autoListen) {
+    document.getElementById("kk-ai-modal").classList.add("open");
+    const chat = document.getElementById("kk-ai-chat");
+    if (chat.children.length === 0) {
+      aiStep = 1;
+      appendAiMsg("Hallo! Ich bin dein <strong>KELLERKERN™ AI Berater</strong>. Sag mir einfach, was du vorhast – zum Beispiel <strong>Marketing</strong>, <strong>KI &amp; Automation</strong>, <strong>Business aufbauen</strong> oder <strong>Geld schützen</strong>.", "ai", true);
+    } else if (autoListen) { startVoiceRecognition(); }
+  };
+
+  startVoiceRecognition = function() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const btn = document.getElementById("kk-ai-mic-btn");
+    if (!SpeechRec) {
+      appendAiMsg("Hinweis: In Chrome auf dem iPhone blockiert Apple das Web-Mikrofon. Öffne die Seite in <strong>Safari</strong> für echtes Freisprechen – oder tippe unten auf das <strong>Tastatur-Mikrofon</strong>!", "ai", false);
+      return;
+    }
+    try {
+      const rec = new SpeechRec();
+      rec.lang = "de-DE";
+      if (window.KK_ACTIVE_LANG === "EN") rec.lang = "en-US";
+      if (window.KK_ACTIVE_LANG === "TR") rec.lang = "tr-TR";
+      if (window.KK_ACTIVE_LANG === "ES") rec.lang = "es-ES";
+      if (window.KK_ACTIVE_LANG === "FR") rec.lang = "fr-FR";
+      if (window.KK_ACTIVE_LANG === "SV") rec.lang = "sv-SE";
+      rec.interimResults = false;
+      btn.style.background = "#ff3b30"; btn.textContent = "🔴";
+      rec.onresult = (e) => { document.getElementById("kk-ai-input").value = e.results.item(0).item(0).transcript; sendAiMessage(); };
+      rec.onerror = () => { btn.style.background = ""; btn.textContent = "🎙️"; };
+      rec.onend = () => { btn.style.background = ""; btn.textContent = "🎙️"; };
+      rec.start();
+    } catch (err) { btn.style.background = ""; btn.textContent = "🎙️"; }
+  };
+
+  document.querySelectorAll(".kk-cat-card").forEach(card => {
+    const updateTilt = (clientX, clientY) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", ((clientX - r.left) / r.width) * 100 + "%");
+      card.style.setProperty("--my", ((clientY - r.top) / r.height) * 100 + "%");
+      const rx = ((clientY - r.top) / r.height - 0.5) * -16;
+      const ry = ((clientX - r.left) / r.width - 0.5) * 16;
+      card.style.transform = `perspective(750px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px) scale(1.03)`;
+    };
+    card.addEventListener("touchmove", e => { const t = e.touches.item(0); if (t) updateTilt(t.clientX, t.clientY); }, { passive: true });
+    card.addEventListener("mousemove", e => updateTilt(e.clientX, e.clientY));
+    card.addEventListener("touchend", () => { card.style.transform = ""; });
+    card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+  });
+
+  const detectedStart = (navigator.language || "de").slice(0, 2).toUpperCase();
+  applyLanguage(KK_LANGUAGES.find(l => l.code === detectedStart) ? detectedStart : "DE");
+
 </script>
 </body>
 </html>
