@@ -166,3 +166,37 @@ function renderPartners(){
   document.getElementById('plist').innerHTML=list.map(p=>'<div class="p-card"><div><small>'+p.c+'</small><h4>'+p.t+'</h4><p>'+p.d+'</p></div><a href="'+p.u+'" target="_blank" rel="noopener" class="launch-btn">STARTEN →</a></div>').join('');
   return list;
 }
+function speak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';speechSynthesis.speak(u);}
+function startMic(id){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Bitte Safari oder Chrome nutzen.");return;}const r=new SR();r.lang='de-DE';r.onresult=e=>{document.getElementById(id).value=e.results[0][0].transcript;id==='q'?runFind(true):askAI();};r.start();}
+function runFind(voice){
+  const q=document.getElementById('q').value.trim(),res=renderPartners(),mb=document.getElementById('matchBox');
+  if(!q){mb.style.display='none';return;}
+  if(res.length){mb.style.display='block';mb.innerHTML='<small style="color:var(--gold);font-weight:900;">✨ AI-MATCHING</small><h3 style="margin:4px 0;">'+res[0].t+'</h3><p style="font-size:12px;color:var(--muted);margin-bottom:10px;">'+res[0].d+'</p><a href="'+res[0].u+'" target="_blank" rel="noopener" class="launch-btn">JETZT STARTEN →</a>';if(voice)speak("Beste Lösung: "+res[0].t);}else{mb.style.display='none';}
+}
+function toggleChat(){const c=document.getElementById('chat');c.style.display=c.style.display==='block'?'none':'block';}
+function askAI(){
+  const i=document.getElementById('cinp'),t=i.value.trim();if(!t)return;
+  const m=document.getElementById('msgs');m.innerHTML+='<div class="m-me">'+t+'</div>';i.value='';
+  document.getElementById('q').value=t;const res=renderPartners();
+  const ans=res.length?"Empfehlung: "+res[0].t:"Anfrage geladen.";
+  m.innerHTML+='<div class="m-ai">'+ans+'</div>';m.scrollTop=m.scrollHeight;speak(ans);
+}
+function openInfo(k){
+  const d={app:{t:"📲 App speichern",b:"Tippe auf <strong>Teilen (⬆️)</strong> -> <strong>Zum Home-Bildschirm</strong>."},imp:{t:"Impressum",b:"KELLERKERN™ • Kontakt: Kellerkern.mail@gmail.com"},dsgvo:{t:"Datenschutz",b:"Partnerlinks-Hinweis • Kontakt: Kellerkern.mail@gmail.com"}}[k];
+  document.getElementById('mt').innerText=d.t;document.getElementById('mb').innerHTML=d.b;document.getElementById('modal').style.display='flex';
+}
+function openAdmin(){
+  if(prompt("PIN:")!=="2026")return;
+  document.getElementById('mt').innerText="🔒 Command Center";
+  document.getElementById('mb').innerHTML='<strong>Massen-Import (bis 252+ Partner):</strong><p style="font-size:11px;color:var(--muted);">Format: Kategorie | Name | Beschreibung | Affiliate-Link</p><textarea id="bulk" rows="6" placeholder="01 Fundament | Name | Beschreibung | https://dein-link.de"></textarea><button class="find-btn" style="width:100%;" onclick="importBulk()">ALLE FREISCHALTEN</button>';
+  document.getElementById('modal').style.display='flex';
+}
+function importBulk(){
+  const lines=document.getElementById('bulk').value.split('\n');let added=0;
+  lines.forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length>=4){PARTNERS.unshift({c:p[0],t:p[1],d:p[2],u:p[3]});added++;}});
+  localStorage.setItem('kk_p21',JSON.stringify(PARTNERS));renderCats();renderPartners();alert(added+" Partner freigeschaltet!");document.getElementById('modal').style.display='none';
+}
+playReel(0);renderCats();renderPartners();
+</script>
+</body>
+</html>
