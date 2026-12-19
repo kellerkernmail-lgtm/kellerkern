@@ -996,6 +996,13 @@
       document.querySelector(".kk-search-box").scrollIntoView({ behavior: "smooth", block: "center" });
     }, 150);
   });
+  const cleanSearch = document.getElementById("kk-search-input");
+  const cleanCopy = cleanSearch.cloneNode(true);
+  cleanCopy.style.fontSize = "16px";
+  cleanSearch.parentNode.replaceChild(cleanCopy, cleanSearch);
+  cleanCopy.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); cleanCopy.blur(); document.getElementById("kk-finder-btn").click(); }
+  });
 
 </script>
 </body>
