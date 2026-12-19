@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="KELLERKERN">
 <title>KELLERKERN™ — Architektur für vollautomatisches Wachstum</title>
 <style>
-  :root{--bg:#040302;--glass:rgba(16,13,10,.86);--glass2:rgba(30,22,15,.96);--gold:#d99148;--gold2:#ffe5be;--border:rgba(217,145,72,.35);--text:#fcf9f4;--muted:#a89b8c;}
+  :root{--bg:#040302;--glass:rgba(16,13,10,.88);--glass2:rgba(30,22,15,.96);--gold:#d99148;--gold2:#ffe5be;--border:rgba(217,145,72,.35);--text:#fcf9f4;--muted:#a89b8c;}
   *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;}
   body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.5;}
   #universe{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
@@ -109,7 +109,6 @@
 
 <div class="modal" id="modal"><div class="m-panel"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><h3 id="mt" style="color:var(--gold2);"></h3><button onclick="document.getElementById('modal').style.display='none'" style="background:none;border:none;color:#fff;cursor:pointer;">✕</button></div><div id="mb" style="font-size:13px;"></div></div></div>
 <script>
-// 1. 3D KOSMOS-UNIVERSUM & STERNENFLUG (OHNE LINIEN)
 const cv=document.getElementById('universe'),cx=cv.getContext('2d');let stars=[];
 function rsz(){cv.width=innerWidth;cv.height=innerHeight;}window.onresize=rsz;rsz();
 for(let i=0;i<150;i++)stars.push({x:(Math.random()-.5)*cv.width*2,y:(Math.random()-.5)*cv.height*2,z:Math.random()*cv.width,g:Math.random()>.35});
@@ -124,121 +123,46 @@ function loop(){
     const sx=(s.x/s.z)*w+w,sy=(s.y/s.z)*h+h,r=Math.max(.4,(1-s.z/cv.width)*2.8);
     if(sx>0&&sx<cv.width&&sy>0&&sy<cv.height){
       cx.beginPath();cx.arc(sx,sy,r,0,Math.PI*2);
-      cx.fillStyle=s.g?`rgba(255,225,180,${1-s.z/cv.width})`:`rgba(255,255,255,${(1-s.z/cv.width)*.8})`;
+      cx.fillStyle=s.g?"rgba(255,225,180,"+(1-s.z/cv.width)+")":"rgba(255,255,255,"+((1-s.z/cv.width)*0.8)+")";
       cx.fill();
     }
   });
   requestAnimationFrame(loop);
 }loop();
 
-// 2. 24/7 ENDLOS-KINO & REELS
 let REELS=JSON.parse(localStorage.getItem('kk_reels'))||[
-  {t:"🎬 4K Sci-Fi & VFX Trailer",id:"R6MlUcmOul8"},
-  {t:"⚡ 3D Animation & Sound Reel",id:"WhWc3b3KhnY"},
-  {t:"👑 Epic Cinema Showcase",id:"eRsGyueVLvQ"}
+  {t:"4K Sci-Fi & VFX Trailer",id:"R6MlUcmOul8"},
+  {t:"3D Animation & Sound Reel",id:"WhWc3b3KhnY"},
+  {t:"Epic Cinema Showcase",id:"eRsGyueVLvQ"}
 ];
 let rIdx=0;
 function renderReels(){
-  document.getElementById('reelStrip').innerHTML=REELS.map((r,i)=>`<button class="r-pill ${i===rIdx?'active':''}" onclick="playReel(${i})">${r.t}</button>`).join('');
+  document.getElementById('reelStrip').innerHTML=REELS.map((r,i)=>'<button class="r-pill '+(i===rIdx?'active':'')+'" onclick="playReel('+i+')">'+r.t+'</button>').join('');
 }
 function playReel(i){
   rIdx=i%REELS.length;renderReels();
   const id=REELS[rIdx].id;
-  document.getElementById('streamFrame').src=`https://youtube.com{id}?autoplay=1&mute=1&loop=1&playlist=${id}&rel=0`;
+  document.getElementById('streamFrame').src="https://youtube.com"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&rel=0";
 }
 function nextReel(){playReel(rIdx+1);}
 setInterval(nextReel,45000);
-
-// 3. ALLE DEINE 21 ECHTEN PARTNER (KOMPLETT OHNE LINKTREE)
 let PARTNERS=JSON.parse(localStorage.getItem('kk_p21'))||[
-  {c:"01 Gründer-Fundament",t:"SYSTEME.IO // All-in-One Business",d:"Kostenloses All-in-One Business-System für Funnels, E-Mail & Kurse.",u:"https://systeme.io"},
-  {c:"01 Gründer-Fundament",t:"WORDPRESS PROFI-WEBSITES",d:"Fertiges Unternehmens-Webdesign für moderne Betriebe.",u:"https://wordpress.org"},
-  {c:"01 Gründer-Fundament",t:"FUNNELCOCKPIT // Funnel-Suite",d:"KI-PageBuilder, CRM und E-Mail Marketing in einem System.",u:"https://funnelcockpit.com"},
-  {c:"02 Automation & E-Mail",t:"GOHIGHLEVEL // Agentur-OS",d:"Zentrales Agentur- & Kunden-Betriebssystem mit White-Label.",u:"https://gohighlevel.com"},
-  {c:"02 Automation & E-Mail",t:"AWEBER // E-Mail-Marketing",d:"Newsletter-Automatisierung für nachhaltiges Wachstum.",u:"https://aweber.com"},
-  {c:"02 Automation & E-Mail",t:"KLICKTIPP // E-Mail & SMS",d:"Vollautomatisiertes E-Mail- & SMS-Marketing.",u:"https://klicktipp.com"},
-  {c:"03 KI & Workflows",t:"KI-AVATAR AKADEMIE",d:"Eigene Highend KI-Avatare erstellen & einsetzen.",u:"https://digistore24.com"},
-  {c:"03 KI & Workflows",t:"KI-CONTENT GENERATOR",d:"Vollautomatische Posts & Reels auf Autopilot.",u:"https://digistore24.com"},
-  {c:"04 B2B-Vertrieb",t:"SKOOL // Community-Plattform",d:"All-in-One Community-, Kurs- & Mitglieder-Plattform.",u:"https://skool.com"},
-  {c:"04 B2B-Vertrieb",t:"VIFUGO // Video-Verkaufs-Funnel",d:"Automatisierter Marketing-Funnel für neue Leads & Kunden.",u:"https://vifugo.com"},
-  {c:"05 Social-Systeme",t:"IG AUTOMATION",d:"Automatisierte Instagram-Kundengewinnung.",u:"https://digistore24.com"},
-  {c:"05 Social-Systeme",t:"YOUTUBE WACHSTUMS-SYSTEM",d:"Kanalaufbau & Reichweite mit System.",u:"https://digistore24.com"},
-  {c:"07 E-Commerce & Tools",t:"TRAFFIC & PARTNER-CLUB",d:"Skalierungs- & Reichweiten-System für Affiliate-Marketing.",u:"https://digistore24.com"},
-  {c:"08 Online-Kurse",t:"COACHY // Mitgliederbereich",d:"DSGVO-konforme Kurs- & Mitglieder-Plattform.",u:"https://coachy.net"},
-  {c:"09 Recht & Schutz",t:"EASYCONTRACTS // Rechtssicherheit",d:"Rechtssichere Verträge & AGB für Unternehmer.",u:"https://easycontracts.de"},
-  {c:"10 Team & Skalierung",t:"SOCIAL RECRUITING PRO",d:"Mitarbeiter-Gewinnung für Handwerks- & Fachbetriebe.",u:"https://digistore24.com"},
-  {c:"11 High-Ticket",t:"COACHING24 // Consulting",d:"Planbare Kundengewinnung & High-Ticket-Abschlüsse.",u:"https://coaching24.com"},
-  {c:"11 High-Ticket",t:"SVEN GABOR JANSZKY",d:"Zukunfts- & Strategie-Membership.",u:"https://2b-ahead.com"},
-  {c:"12 Vermögen & Invest",t:"GELDWERT-PROTEKTOR",d:"Vermögensschutz & Krisenschutz.",u:"https://digistore24.com"},
-  {c:"12 Vermögen & Invest",t:"NO LIMIT CLUB // Immobilien",d:"Deutschlands aktivster Immobilienclub mit 650+ Investoren.",u:"https://digistore24.com"},
-  {c:"12 Vermögen & Invest",t:"ASSETKI ADVISOR",d:"KI-Vermögens- & Finanz-Software.",u:"https://digistore24.com"}
+  {c:"01 Fundament",t:"Systeme.io",d:"All-in-One Business-System.",u:"https://systeme.io"},
+  {c:"01 Fundament",t:"FunnelCockpit",d:"Webseiten- und Funnel-Suite.",u:"https://funnelcockpit.com"},
+  {c:"02 Automation",t:"GoHighLevel",d:"Agentur- und Kunden-System.",u:"https://gohighlevel.com"},
+  {c:"02 Automation",t:"KlickTipp",d:"E-Mail- und SMS-Automation.",u:"https://klicktipp.com"},
+  {c:"04 B2B",t:"Skool",d:"Community- und Kurs-Plattform.",u:"https://skool.com"},
+  {c:"08 Kurse",t:"Coachy",d:"Mitgliederbereich-Plattform.",u:"https://coachy.net"}
 ];
-
 let curCat='all';
 function renderCats(){
   const cats=['all',...new Set(PARTNERS.map(p=>p.c))];
-  document.getElementById('catBar').innerHTML=cats.map(c=>`<button class="cat-btn ${curCat===c?'active':''}" onclick="setCat('${c}')">${c==='all'?'ALLE ('+PARTNERS.length+')':c}</button>`).join('');
+  document.getElementById('catBar').innerHTML=cats.map(c=>'<button class="cat-btn '+(curCat===c?'active':'')+'" onclick="setCat(\''+c+'\')">'+(c==='all'?'ALLE ('+PARTNERS.length+')':c)+'</button>').join('');
 }
 function setCat(c){curCat=c;renderCats();renderPartners();}
 function renderPartners(){
   const q=document.getElementById('q').value.toLowerCase();
-  const list=PARTNERS.filter(p=>(curCat==='all'||p.c===curCat)&&(p.t.toLowerCase().includes(q)||p.d.toLowerCase().includes(q)||p.c.toLowerCase().includes(q)));
-  document.getElementById('plist').innerHTML=list.map(p=>`<div class="p-card"><div><small>${p.c.toUpperCase()}</small><h4>${p.t}</h4><p>${p.d}</p></div><a href="${p.u}" target="_blank" rel="noopener" class="launch-btn">SYSTEM STARTEN →</a></div>`).join('');
+  const list=PARTNERS.filter(p=>(curCat==='all'||p.c===curCat)&&(p.t.toLowerCase().includes(q)||p.d.toLowerCase().includes(q)));
+  document.getElementById('plist').innerHTML=list.map(p=>'<div class="p-card"><div><small>'+p.c+'</small><h4>'+p.t+'</h4><p>'+p.d+'</p></div><a href="'+p.u+'" target="_blank" rel="noopener" class="launch-btn">STARTEN →</a></div>').join('');
   return list;
 }
-
-// 4. SPRACHSTEUERUNG & SPRECHENDE KI
-function speak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';speechSynthesis.speak(u);}
-function startMic(id){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Bitte nutze Safari oder Chrome für die Sprachsteuerung.");return;}const r=new SR();r.lang='de-DE';r.onresult=e=>{document.getElementById(id).value=e.results[0][0].transcript;id==='q'?runFind(true):askAI();};r.start();}
-function runFind(voice){
-  const q=document.getElementById('q').value.trim(),res=renderPartners(),mb=document.getElementById('matchBox');
-  if(!q){mb.style.display='none';return;}
-  if(res.length){
-    mb.style.display='block';
-    mb.innerHTML=`<small style="color:var(--gold);font-weight:900;">✨ AI-MATCHING ERGEBNIS</small><h3 style="margin:4px 0;">${res[0].t}</h3><p style="font-size:12px;color:var(--muted);margin-bottom:10px;">${res[0].d}</p><a href="${res[0].u}" target="_blank" rel="noopener" class="launch-btn">JETZT STARTEN →</a>`;
-    if(voice)speak(`Beste Lösung gefunden: ${res[0].t}. ${res[0].d}`);
-  }else{mb.style.display='none';}
-}
-function toggleChat(){const c=document.getElementById('chat');c.style.display=c.style.display==='block'?'none':'block';if(c.style.display==='block')speak("Willkommen bei Kellerkern. Wie darf ich dir helfen?");}
-function askAI(){
-  const i=document.getElementById('cinp'),t=i.value.trim();if(!t)return;
-  const m=document.getElementById('msgs');m.innerHTML+=`<div class="m-me">${t}</div>`;i.value='';
-  document.getElementById('q').value=t;const res=renderPartners();
-  const ans=res.length?`Ich empfehle dir ${res[0].t}: ${res[0].d}`:"Ich habe deine Anfrage in unsere Lösungs-Zentrale geladen.";
-  m.innerHTML+=`<div class="m-ai">${ans}</div>`;m.scrollTop=m.scrollHeight;speak(ans);
-}
-
-// 5. INFO & COMMAND CENTER (PIN: 2026) FÜR BIS ZU 252+ PARTNER
-function openInfo(k){
-  const d={
-    app:{t:"📲 KELLERKERN App speichern",b:"Tippe oben/unten in deinem Browser auf das <strong>Teilen-Symbol (⬆️)</strong> und wähle <strong>„Zum Home-Bildschirm“</strong>."},
-    imp:{t:"Impressum (§ 5 DDG)",b:"<strong>KELLERKERN™</strong><br>Inhaber: [Dein Name]<br>Anschrift: [Deine Straße, PLZ Ort]<br>E-Mail: Kellerkern.mail@gmail.com"},
-    dsgvo:{t:"Datenschutz",b:"Diese Seite nutzt geprüfte Partnerlinks. Kontakt: Kellerkern.mail@gmail.com"}
-  }[k];
-  document.getElementById('mt').innerText=d.t;document.getElementById('mb').innerHTML=d.b;document.getElementById('modal').style.display='flex';
-}
-function openAdmin(){
-  if(prompt("COMMAND CENTER PIN:")!=="2026")return;
-  document.getElementById('mt').innerText="🔒 KELLERKERN™ Command Center";
-  document.getElementById('mb').innerHTML=`
-    <strong>1. Neues 24/7 Reel / Video (YouTube Video-ID):</strong>
-    <input id="rt" placeholder="Titel"><input id="rid" placeholder="YouTube Video-ID (z.B. R6MlUcmOul8)"><button class="find-btn" style="width:100%;margin-bottom:14px;" onclick="addReel()">REEL SPEICHERN</button>
-    <strong>2. Massen-Import (bis 252+ Partner / eigene Affiliate-Links):</strong>
-    <p style="font-size:11px;color:var(--muted);">Format pro Zeile: <code>Kategorie | Name | Beschreibung | Dein-Affiliate-Link</code></p>
-    <textarea id="bulk" rows="5" placeholder="01 Gründer-Fundament | Systeme.io | All-in-One | https://dein-affiliate-link.de"></textarea>
-    <button class="find-btn" style="width:100%;" onclick="importBulk()">PARTNER FREISCHALTEN</button>`;
-  document.getElementById('modal').style.display='flex';
-}
-function addReel(){
-  const t=document.getElementById('rt').value,id=document.getElementById('rid').value.trim();if(!id)return;
-  REELS.unshift({t:t||"🎬 KELLERKERN Reel",id});localStorage.setItem('kk_reels',JSON.stringify(REELS));playReel(0);document.getElementById('modal').style.display='none';
-}
-function importBulk(){
-  const lines=document.getElementById('bulk').value.split('\n');let added=0;
-  lines.forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length>=4){PARTNERS.unshift({c:p[0],t:p[1],d:p[2],u:p[3]});added++;}});
-  localStorage.setItem('kk_p21',JSON.stringify(PARTNERS));renderCats();renderPartners();alert(added+" Partner freigeschaltet!");document.getElementById('modal').style.display='none';
-}
-playReel(0);renderCats();renderPartners();
-</script>
-</body>
-</html>
