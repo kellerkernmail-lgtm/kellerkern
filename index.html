@@ -2,186 +2,262 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="KELLERKERN">
-<title>KELLERKERN™ — Weltmarke &amp; Lösungs-Zentrale</title>
+<meta name="theme-color" content="#040302">
+<link id="pwaManifest" rel="manifest">
+<title>KELLERKERN™ — Global Luxury &amp; 24/7 AI Enterprise Architecture</title>
 <style>
-  :root{--bg:#050403;--card:rgba(20,16,13,.88);--gold:#d99148;--gold2:#ffe2b8;--border:rgba(217,145,72,.3);--text:#fbf8f3;--muted:#a3978a;}
-  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
-  body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.5;}
-  #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
-  .wrap{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:16px 16px 100px;}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
-  .pill{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--gold2);padding:6px 12px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer;text-decoration:none;}
-  .pill.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#080604;border:none;}
-  .hero{text-align:center;margin-bottom:26px;}
-  .hex{width:88px;height:96px;margin:0 auto 16px;background:linear-gradient(145deg,#2b1e14,#090705);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:var(--gold2);border:2px solid var(--gold);animation:fl 4.5s ease-in-out infinite;box-shadow:0 0 40px rgba(217,145,72,.35);}
-  @keyframes fl{0%,100%{transform:translateY(0) rotateY(0);}50%{transform:translateY(-7px) rotateY(12deg);}}
-  h1{font-size:clamp(30px,6vw,50px);font-weight:900;letter-spacing:7px;background:linear-gradient(to right,#fff,var(--gold2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px;}
-  .sub{font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:20px;}
-  .soc{display:flex;justify-content:center;gap:14px;margin-bottom:24px;}
-  .sbtn{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.2s;box-shadow:0 6px 18px rgba(0,0,0,.5);}
-  .sbtn:hover{transform:translateY(-3px) scale(1.06);}
-  .yt{background:#ff0000;} .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%);} .tt{background:#111;border:1px solid rgba(255,255,255,.2);} .fb{background:#1877f2;}
-  .finder{display:flex;align-items:center;gap:8px;background:rgba(15,12,10,.92);border:1.5px solid var(--border);border-radius:30px;padding:6px 6px 6px 16px;max-width:640px;margin:0 auto 14px;box-shadow:0 8px 30px rgba(0,0,0,.7);}
-  .finder input{flex:1;background:none;border:none;color:#fff;font-size:14px;outline:none;}
-  .mic{background:rgba(217,145,72,.18);border:1px solid var(--border);color:var(--gold2);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px;}
-  .fbtn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#080604;border:none;padding:10px 18px;border-radius:24px;font-size:11px;font-weight:900;cursor:pointer;letter-spacing:.5px;}
-  .match{display:none;max-width:640px;margin:0 auto 22px;background:rgba(217,145,72,.14);border:1px solid var(--gold);border-radius:18px;padding:16px;text-align:left;}
-  .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:26px;}
-  @media(max-width:560px){.g2{grid-template-columns:1fr;}}
-  .box{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;cursor:pointer;transition:.2s;position:relative;}
-  .box:hover{border-color:var(--gold2);transform:translateY(-2px);}
-  .btop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
-  .tag{background:rgba(217,145,72,.16);border:1px solid var(--border);color:var(--gold2);font-size:10px;font-weight:800;padding:3px 9px;border-radius:12px;}
-  .box h3{font-size:16px;color:#fff;margin-bottom:4px;}
-  .box p{font-size:12px;color:var(--muted);}
-  .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:32px;}
-  .pitem{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;}
-  .pitem small{color:var(--gold);font-size:10px;font-weight:800;}
-  .pitem h4{font-size:16px;margin:4px 0 6px;}
-  .pitem p{font-size:12px;color:var(--muted);margin-bottom:12px;}
-  .go{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#080604;text-decoration:none;padding:8px 14px;border-radius:10px;font-size:11px;font-weight:900;text-align:center;}
-  .studio{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:30px;}
-  .vid{position:relative;padding-bottom:56.25%;border-radius:12px;overflow:hidden;background:#000;margin-top:12px;}
-  .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
-  .orb{position:fixed;bottom:18px;right:18px;z-index:90;background:linear-gradient(135deg,#2b1d12,#090705);border:2px solid var(--gold);border-radius:40px;padding:11px 16px;color:var(--gold2);font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 0 25px rgba(217,145,72,.4);}
-  .chat{display:none;position:fixed;bottom:74px;right:18px;z-index:95;width:min(340px,calc(100vw - 32px));background:#120e0b;border:1.5px solid var(--gold);border-radius:20px;padding:16px;}
-  .msgs{max-height:190px;overflow-y:auto;font-size:12px;margin:10px 0;display:flex;flex-direction:column;gap:8px;}
-  .mb{background:rgba(217,145,72,.15);padding:9px 11px;border-radius:12px;}
-  .mu{background:rgba(255,255,255,.08);padding:8px 11px;border-radius:12px;align-self:flex-end;color:var(--gold2);}
-  .modal{display:none;position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.9);align-items:center;justify-content:center;padding:16px;}
-  .mbox{background:#140f0b;border:1.5px solid var(--gold);border-radius:20px;padding:22px;max-width:500px;width:100%;}
-  .mbox input{width:100%;background:#000;border:1px solid var(--border);border-radius:10px;padding:10px;color:#fff;margin:6px 0 12px;}
-  footer{text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--border);padding-top:20px;}
-  footer button{background:none;border:none;color:var(--gold2);text-decoration:underline;cursor:pointer;margin:0 6px;font-size:11px;}
+  :root{--bg:#040302;--glass:rgba(16,13,10,.78);--glass2:rgba(28,21,15,.92);--gold:#d99148;--gold2:#ffe5be;--border:rgba(217,145,72,.35);--text:#fcf9f4;--muted:#a89b8c;--red:#ff3b30;}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;}
+  body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.55;user-select:none;-webkit-user-select:none;}
+  input,textarea{user-select:text;-webkit-user-select:text;}
+  #universe{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+  .aurora{position:fixed;top:-20%;left:50%;transform:translateX(-50%);width:140vw;height:65vh;background:radial-gradient(ellipse at center,rgba(217,145,72,.16) 0%,transparent 75%);z-index:1;pointer-events:none;filter:blur(40px);}
+  .wrap{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:18px 18px 120px;}
+  .hud{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-radius:24px;background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--border);margin-bottom:32px;flex-wrap:wrap;}
+  .hud-l,.hud-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--gold2);background:rgba(255,255,255,.04);border:1px solid var(--border);cursor:pointer;text-decoration:none;}
+  .badge.lux{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#090603;border:none;box-shadow:0 0 22px rgba(217,145,72,.4);}
+  .pulse-r{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:pr 1.3s infinite;}
+  @keyframes pr{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(.6);opacity:.3;}}
+  .hero{text-align:center;margin-bottom:34px;perspective:1200px;}
+  .emblem-wrap{width:104px;height:114px;margin:0 auto 20px;animation:levitate 6s ease-in-out infinite;}
+  @keyframes levitate{0%,100%{transform:translateY(0) rotateY(-8deg);}50%{transform:translateY(-10px) rotateY(8deg);}}
+  .emblem{width:100%;height:100%;background:linear-gradient(155deg,#362517,#0a0705 70%,#1f150c);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:var(--gold2);box-shadow:inset 0 0 25px rgba(217,145,72,.5);}
+  h1{font-size:clamp(34px,6.5vw,60px);font-weight:900;letter-spacing:9px;background:linear-gradient(180deg,#fff 0%,var(--gold2) 55%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;}
+  .sub{font-size:11px;letter-spacing:4px;color:var(--muted);font-weight:700;margin-bottom:24px;}
+  .socials{display:flex;justify-content:center;gap:16px;margin-bottom:28px;}
+  .soc-icon{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.25s;box-shadow:0 10px 25px rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.12);}
+  .soc-icon:hover{transform:translateY(-5px) scale(1.08);}
+  .yt{background:#ff0000;} .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%);} .tt{background:#0f0f0f;border-color:rgba(255,255,255,.25);} .fb{background:#1877f2;}
+  .ai-bar{display:flex;align-items:center;gap:10px;background:rgba(14,11,8,.92);border:1.5px solid var(--border);border-radius:34px;padding:7px 7px 7px 20px;max-width:680px;margin:0 auto 16px;}
+  .ai-bar input{flex:1;background:none;border:none;color:#fff;font-size:15px;outline:none;}
+  .mic-btn{background:rgba(217,145,72,.16);border:1px solid var(--border);color:var(--gold2);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:16px;}
+  .find-btn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#080502;border:none;padding:12px 22px;border-radius:26px;font-size:11px;font-weight:900;cursor:pointer;}
+  .match-card{display:none;max-width:680px;margin:0 auto 26px;background:rgba(217,145,72,.16);border:1.5px solid var(--gold);border-radius:22px;padding:20px;text-align:left;}
+  .cinema-deck{background:var(--glass);border:1.5px solid var(--border);border-radius:26px;padding:22px;margin-bottom:30px;}
+  .deck-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
+  .frame-wrap{position:relative;padding-bottom:56.25%;border-radius:16px;overflow:hidden;background:#000;}
+  .frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .reel-strip{display:flex;gap:10px;overflow-x:auto;padding-top:14px;}
+  .r-pill{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);padding:10px 15px;border-radius:14px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;}
+  .r-pill.active{background:rgba(217,145,72,.28);border-color:var(--gold2);color:var(--gold2);}
+  .cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:28px;}
+  @media(max-width:600px){.cat-grid{grid-template-columns:1fr;}}
+  .tilt-card{background:var(--glass);border:1px solid var(--border);border-radius:22px;padding:22px;cursor:pointer;transition:.2s;}
+  .tilt-card:hover{border-color:var(--gold2);background:var(--glass2);}
+  .c-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .c-count{background:rgba(217,145,72,.16);border:1px solid var(--border);color:var(--gold2);font-size:10px;font-weight:900;padding:4px 10px;border-radius:14px;}
+  .partner-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-bottom:38px;}
+  .p-card{background:var(--glass);border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;}
+  .p-card small{color:var(--gold);font-size:10px;font-weight:900;}
+  .p-card h4{font-size:16px;margin:5px 0 7px;}
+  .p-card p{font-size:12px;color:var(--muted);margin-bottom:14px;}
+  .launch-btn{display:block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#080502;text-decoration:none;padding:10px 16px;border-radius:12px;font-size:11px;font-weight:900;text-align:center;}
+  .ai-orb{position:fixed;bottom:22px;right:22px;z-index:90;background:linear-gradient(145deg,#2e1f13,#090705);border:2px solid var(--gold);border-radius:50px;padding:13px 20px;color:var(--gold2);font-size:12px;font-weight:900;cursor:pointer;}
+  .ai-drawer{display:none;position:fixed;bottom:84px;right:22px;z-index:95;width:min(360px,calc(100vw - 36px));background:rgba(14,11,8,.97);border:1.5px solid var(--gold);border-radius:24px;padding:18px;}
+  .msg-box{max-height:200px;overflow-y:auto;font-size:13px;margin:12px 0;display:flex;flex-direction:column;gap:8px;}
+  .m-ai{background:rgba(217,145,72,.15);padding:10px 13px;border-radius:14px;}
+  .m-me{background:rgba(255,255,255,.08);padding:9px 13px;border-radius:14px;align-self:flex-end;color:var(--gold2);}
+  .modal{display:none;position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:16px;}
+  .m-panel{background:#120e0a;border:1.5px solid var(--gold);border-radius:24px;padding:24px;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;}
+  .m-panel input,.m-panel textarea{width:100%;background:#050403;border:1px solid var(--border);border-radius:12px;padding:11px;color:#fff;margin:6px 0 12px;font-size:13px;}
+  footer{text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--border);padding-top:24px;}
+  footer button{background:none;border:none;color:var(--gold2);text-decoration:underline;cursor:pointer;margin:0 8px;font-size:11px;}
 </style>
 </head>
-<body>
-<canvas id="bg"></canvas>
+<body oncontextmenu="return false;">
+<canvas id="universe"></canvas>
+<div class="aurora"></div>
+
 <div class="wrap">
-  <div class="top">
-    <div style="display:flex;gap:6px;"><span class="pill">KELLERKERN OFFICIAL</span><a href="#studio" class="pill gold">🎬 STUDIO</a></div>
-    <div style="display:flex;gap:6px;"><button class="pill" onclick="openM('app')">📱 APP</button><button class="pill" onclick="openAdm()">🔒 ADMIN</button></div>
+  <div class="hud">
+    <div class="hud-l">
+      <span class="badge"><span class="pulse-r"></span> 24/7 LIVE STREAM</span>
+      <a href="#cinema" class="badge lux">🎬 KINO &amp; REELS</a>
+    </div>
+    <div class="hud-r">
+      <button class="badge lux" id="installBtn" onclick="installApp()">📲 APP DOWNLOADEN</button>
+      <button class="badge" onclick="openAdmin()">🔒 COMMAND CENTER</button>
+    </div>
   </div>
 
   <div class="hero">
-    <div class="hex">KK</div>
+    <div class="emblem-wrap"><div class="emblem">KK</div></div>
     <h1>KELLERKERN</h1>
-    <div class="sub">WELTMARKE &amp; LÖSUNGS-ZENTRALE</div>
+    <div class="sub">GLOBAL LUXURY • 24/7 REELS &amp; AI LÖSUNGS-ZENTRALE</div>
 
-    <div class="soc">
-      <a href="https://youtube.com" target="_blank" rel="noopener" class="sbtn yt" aria-label="YouTube"><svg width="22" height="22" fill="#fff" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
-      <a href="https://instagram.com" target="_blank" rel="noopener" class="sbtn ig" aria-label="Instagram"><svg width="22" height="22" fill="#fff" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg></a>
-      <a href="https://tiktok.com" target="_blank" rel="noopener" class="sbtn tt" aria-label="TikTok"><svg width="20" height="20" fill="#fff" viewBox="0 0 24 24"><path d="M19.6 6.7A4.8 4.8 0 0 1 15 2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.3V8.8a8.2 8.2 0 0 0 4.6 1.4V6.7z"/></svg></a>
-      <a href="https://facebook.com" target="_blank" rel="noopener" class="sbtn fb" aria-label="Facebook"><svg width="22" height="22" fill="#fff" viewBox="0 0 24 24"><path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.4c0 .7.6 1.3 1.3 1.3h11.5v-9.3H9.7v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1v3.3h-1.9c-1.5 0-1.8.7-1.8 1.8v2.3h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3c0-.7-.6-1.3-1.3-1.3z"/></svg></a>
+    <div class="socials">
+      <a href="https://youtube.com" target="_blank" rel="noopener" class="soc-icon yt" aria-label="YouTube"><svg width="24" height="24" fill="#fff" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="soc-icon ig" aria-label="Instagram"><svg width="24" height="24" fill="#fff" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg></a>
+      <a href="https://tiktok.com" target="_blank" rel="noopener" class="soc-icon tt" aria-label="TikTok"><svg width="22" height="22" fill="#fff" viewBox="0 0 24 24"><path d="M19.6 6.7A4.8 4.8 0 0 1 15 2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.3V8.8a8.2 8.2 0 0 0 4.6 1.4V6.7z"/></svg></a>
+      <a href="https://facebook.com" target="_blank" rel="noopener" class="soc-icon fb" aria-label="Facebook"><svg width="24" height="24" fill="#fff" viewBox="0 0 24 24"><path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.4c0 .7.6 1.3 1.3 1.3h11.5v-9.3H9.7v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1v3.3h-1.9c-1.5 0-1.8.7-1.8 1.8v2.3h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3c0-.7-.6-1.3-1.3-1.3z"/></svg></a>
     </div>
 
-    <div class="finder">
-      <input id="q" placeholder="Wonach suchst du weltweit?" onkeyup="runFind()">
-      <button class="mic" onclick="startMic('q')" title="Sprechen">🎙️</button>
-      <button class="fbtn" onclick="runFind(true)">LÖSUNG FINDER</button>
+    <div class="ai-bar">
+      <input id="q" placeholder="Sprich oder suche weltweit nach Lösungen..." onkeyup="runFind()">
+      <button class="mic-btn" onclick="startMic('q')" title="Sprachsteuerung">🎙️</button>
+      <button class="find-btn" onclick="runFind(true)">LÖSUNG FINDER</button>
     </div>
-    <div class="match" id="matchBox"></div>
+    <div class="match-card" id="matchBox"></div>
   </div>
 
-  <div class="g2">
-    <div class="box" onclick="filt('KI')"><div class="btop"><span>⚡</span><span class="tag">6 Top</span></div><h3>KI &amp; Automation</h3><p>KellerKern KI-Agenten, Workflows &amp; Systeme</p></div>
-    <div class="box" onclick="filt('Business')"><div class="btop"><span>👑</span><span class="tag">6 Top</span></div><h3>Business &amp; Vermögen</h3><p>KellerKern Wachstum, Skalierung &amp; Schutz</p></div>
-    <div class="box" onclick="filt('Finanzen')"><div class="btop"><span>💳</span><span class="tag">8 Top</span></div><h3>Finanzen &amp; Sparen</h3><p>CHECK24, Verivox, Trade Republic, ING...</p></div>
-    <div class="box" onclick="filt('Shopping')"><div class="btop"><span>🛍️</span><span class="tag">10 Top</span></div><h3>Shopping &amp; Marken</h3><p>Amazon, MediaMarkt, Zalando, Apple, IKEA...</p></div>
+  <div class="cinema-deck" id="cinema">
+    <div class="deck-head">
+      <strong style="font-size:12px;color:var(--gold2);letter-spacing:1.5px;">🎬 KELLERKERN™ 24/7 ENDLOS-KINO &amp; REELS STREAM</strong>
+      <div style="display:flex;gap:6px;"><button class="badge" onclick="nextReel()">⏭️ NÄCHSTES REEL</button><button class="badge lux" onclick="filterCat('all')">ALLE PARTNER</button></div>
+    </div>
+    <div class="frame-wrap"><iframe id="streamFrame" src="https://youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+    <div class="reel-strip" id="reelStrip"></div>
   </div>
 
-  <div class="plist" id="plist"></div>
-
-  <div class="studio" id="studio">
-    <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:12px;color:var(--gold2);letter-spacing:1px;">🎬 KELLERKERN™ 4K STUDIO SHOWCASE</strong><button class="pill" onclick="filt('all')">ALLE PARTNER</button></div>
-    <div class="vid"><iframe src="https://youtube.com" allowfullscreen></iframe></div>
+  <div class="cat-grid">
+    <div class="tilt-card" onclick="filterCat('KI')"><div class="c-head"><span>⚡</span><span class="c-count">KI &amp; SYSTEME</span></div><h3>KI &amp; Automation</h3><p style="font-size:12px;color:var(--muted);">Autopilot-Funnels, KI-Agenten &amp; 4-Kanal Reels-Workflows</p></div>
+    <div class="tilt-card" onclick="filterCat('Business')"><div class="c-head"><span>👑</span><span class="c-count">ENTERPRISE</span></div><h3>Business &amp; Vermögen</h3><p style="font-size:12px;color:var(--muted);">Skalierung, High-Ticket CRM, Hosting &amp; Cyber-Schutz</p></div>
+    <div class="tilt-card" onclick="filterCat('Finanzen')"><div class="c-head"><span>💳</span><span class="c-count">KAPITAL</span></div><h3>Finanzen &amp; Sparen</h3><p style="font-size:12px;color:var(--muted);">CHECK24, Verivox, Trade Republic, ING, N26 &amp; Depots</p></div>
+    <div class="tilt-card" onclick="filterCat('Shopping')"><div class="c-head"><span>🛍️</span><span class="c-count">LUXURY &amp; BRANDS</span></div><h3>Shopping &amp; Marken</h3><p style="font-size:12px;color:var(--muted);">Amazon, Apple, MediaMarkt, Zalando, Booking &amp; Reisen</p></div>
   </div>
+
+  <div class="partner-grid" id="plist"></div>
 
   <footer>
-    <p>© 2026 KELLERKERN™ • Kontakt: Kellerkern.mail@gmail.com</p>
+    <p>© 2026 KELLERKERN™ • Global Luxury Architecture • Kontakt: Kellerkern.mail@gmail.com</p>
     <p style="margin:6px 0;">* Hinweis: Ausgewählte Partnerlinks können eine Provision vergüten.</p>
-    <p><button onclick="openM('imp')">Impressum</button> • <button onclick="openM('dsgvo')">Datenschutz</button></p>
+    <p><button onclick="openInfo('imp')">Impressum</button> • <button onclick="openInfo('dsgvo')">Datenschutz</button></p>
   </footer>
 </div>
 
-<button class="orb" onclick="togChat()">🎙️ KELLERKERN AI</button>
-<div class="chat" id="chat">
-  <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:var(--gold2);font-size:13px;">🤖 KELLERKERN Sprach-KI</strong><button onclick="togChat()" style="background:none;border:none;color:#fff;cursor:pointer;">✕</button></div>
-  <div class="msgs" id="msgs"><div class="mb">Hallo! Sag mir per Mikrofon oder Text, wonach du suchst.</div></div>
-  <div style="display:flex;gap:6px;"><input id="cinp" style="flex:1;background:#000;border:1px solid var(--border);border-radius:10px;padding:8px;color:#fff;" placeholder="Frag mich..." onkeydown="if(event.key==='Enter')ask()"><button class="mic" onclick="startMic('cinp')">🎙️</button><button class="fbtn" onclick="ask()">➤</button></div>
+<button class="ai-orb" onclick="toggleChat()">🎙️ KELLERKERN AI</button>
+<div class="ai-drawer" id="chat">
+  <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:var(--gold2);font-size:13px;">🤖 KELLERKERN™ Sprach-Concierge</strong><button onclick="toggleChat()" style="background:none;border:none;color:#fff;cursor:pointer;">✕</button></div>
+  <div class="msg-box" id="msgs"><div class="m-ai">Willkommen bei KELLERKERN™. Sprich oder schreib mir, welche Lösung du suchst.</div></div>
+  <div style="display:flex;gap:6px;"><input id="cinp" style="flex:1;background:#000;border:1px solid var(--border);border-radius:12px;padding:9px;color:#fff;" placeholder="Frag mich..." onkeydown="if(event.key==='Enter')askAI()"><button class="mic-btn" onclick="startMic('cinp')">🎙️</button><button class="find-btn" onclick="askAI()">➤</button></div>
 </div>
 
-<div class="modal" id="modal"><div class="mbox"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><h3 id="mt" style="color:var(--gold2);"></h3><button onclick="document.getElementById('modal').style.display='none'" style="background:none;border:none;color:#fff;cursor:pointer;">✕</button></div><div id="mb" style="font-size:13px;"></div></div></div>
+<div class="modal" id="modal"><div class="m-panel"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><h3 id="mt" style="color:var(--gold2);"></h3><button onclick="document.getElementById('modal').style.display='none'" style="background:none;border:none;color:#fff;cursor:pointer;">✕</button></div><div id="mb" style="font-size:13px;"></div></div></div>
 <script>
-const cv=document.getElementById('bg'),cx=cv.getContext('2d');let pts=[];
-function rsz(){cv.width=innerWidth;cv.height=innerHeight;}window.onresize=rsz;rsz();
-for(let i=0;i<45;i++)pts.push({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5});
-function anim(){cx.clearRect(0,0,cv.width,cv.height);const g=cx.createRadialGradient(cv.width*.5,0,20,cv.width*.5,0,cv.height*.8);g.addColorStop(0,'rgba(217,145,72,.2)');g.addColorStop(1,'rgba(5,4,3,0)');cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;cx.beginPath();cx.arc(p.x,p.y,1.5,0,Math.PI*2);cx.fillStyle='rgba(255,226,184,.7)';cx.fill();for(let j=i+1;j<pts.length;j++){let d=Math.hypot(p.x-pts[j].x,p.y-pts[j].y);if(d<120){cx.beginPath();cx.strokeStyle=`rgba(217,145,72,${.25*(1-d/120)})`;cx.moveTo(p.x,p.y);cx.lineTo(pts[j].x,pts[j].y);cx.stroke();}}});requestAnimationFrame(anim);}anim();
+// 1. ECHTER 1-KLICK APP-INSTALLER (PWA BLOB MANIFEST)
+let deferredPrompt=null;
+const man={name:"KELLERKERN™ Global Luxury",short_name:"KELLERKERN",start_url:location.href,display:"standalone",background_color:"#040302",theme_color:"#d99148",icons:[{src:"https://icons8.com",sizes:"512x512",type:"image/png"}]};
+document.getElementById('pwaManifest').href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/json'}));
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+function installApp(){
+  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;}
+  else{openInfo('app');}
+}
 
-let PARTNERS=JSON.parse(localStorage.getItem('kk_p'))||[
-  {c:"KI",t:"Systeme.io All-in-One",d:"Funnels, E-Mail-Marketing & Kurse vollautomatisch.",u:"https://systeme.io"},
-  {c:"KI",t:"Make.com Autopilot",d:"Verbindet YouTube, TikTok, Instagram & CRM.",u:"https://make.com"},
-  {c:"Business",t:"GoHighLevel CRM",d:"Komplette Agentur- & Vertriebs-Automatisierung.",u:"https://gohighlevel.com"},
-  {c:"Business",t:"NordVPN Security",d:"Maximaler Datenschutz & weltweite Verschlüsselung.",u:"https://nordvpn.com"},
+// 2. 3D GOLD-UNIVERSUM & TILT-ENGINE
+const cv=document.getElementById('universe'),cx=cv.getContext('2d');let pts=[];
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}window.onresize=rsz;rsz();
+for(let i=0;i<55;i++)pts.push({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,s:Math.random()*1.8+.8});
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  pts.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;
+    cx.beginPath();cx.arc(p.x,p.y,p.s,0,Math.PI*2);cx.fillStyle='rgba(255,229,190,.75)';cx.fill();
+    for(let j=i+1;j<pts.length;j++){let d=Math.hypot(p.x-pts[j].x,p.y-pts[j].y);if(d<125){cx.beginPath();cx.strokeStyle=`rgba(217,145,72,${.24*(1-d/125)})`;cx.moveTo(p.x,p.y);cx.lineTo(pts[j].x,pts[j].y);cx.stroke();}}
+  });
+  requestAnimationFrame(loop);
+}loop();
+
+// 3. 24/7 ENDLOS-KINO & REELS STREAM
+let REELS=JSON.parse(localStorage.getItem('kk_reels'))||[
+  {t:"🎬 4K Sci-Fi & VFX Trailer",id:"R6MlUcmOul8"},
+  {t:"⚡ 3D Animation & Sound Reel",id:"WhWc3b3KhnY"},
+  {t:"👑 Epic Cinema Showcase",id:"eRsGyueVLvQ"}
+];
+let rIdx=0;
+function renderReels(){
+  document.getElementById('reelStrip').innerHTML=REELS.map((r,i)=>`<button class="r-pill ${i===rIdx?'active':''}" onclick="playReel(${i})">${r.t}</button>`).join('');
+}
+function playReel(i){
+  rIdx=i%REELS.length;renderReels();
+  const id=REELS[rIdx].id;
+  document.getElementById('streamFrame').src=`https://youtube.com{id}?autoplay=1&mute=1&loop=1&playlist=${id}&rel=0`;
+}
+function nextReel(){playReel(rIdx+1);}
+setInterval(nextReel,45000);
+
+// 4. AFFILIATE-PARTNER & MASSEN-IMPORT (BIS 252+ PARTNER)
+let PARTNERS=JSON.parse(localStorage.getItem('kk_partners'))||[
+  {c:"KI",t:"Systeme.io All-in-One",d:"Funnels, E-Mail-Autopilot & Kurse vollautomatisch.",u:"https://systeme.io"},
+  {c:"KI",t:"Make.com 24/7 Reels Autopilot",d:"Verbindet Instagram, TikTok, YouTube & Facebook vollautomatisch.",u:"https://make.com"},
+  {c:"Business",t:"GoHighLevel Enterprise CRM",d:"Komplette Agentur- & Vertriebs-Automatisierung.",u:"https://gohighlevel.com"},
+  {c:"Business",t:"NordVPN Cyber-Shield",d:"Maximaler Datenschutz & weltweite Verschlüsselung.",u:"https://nordvpn.com"},
   {c:"Finanzen",t:"Trade Republic",d:"ETFs, Aktien & Zinsen smart automatisieren.",u:"https://traderepublic.com"},
-  {c:"Finanzen",t:"CHECK24 Vergleich",d:"Strom, Konten, Kredite & Versicherungen sparen.",u:"https://check24.de"},
+  {c:"Finanzen",t:"CHECK24 Vergleich",d:"Konten, Kredite, Strom & Versicherungen sparen.",u:"https://check24.de"},
   {c:"Finanzen",t:"ING Girokonto & Depot",d:"Moderne Direktbank für Alltag & Vermögensaufbau.",u:"https://ing.de"},
-  {c:"Shopping",t:"Amazon Bestpreis",d:"Millionen Markenprodukte schnell geliefert.",u:"https://amazon.de"},
-  {c:"Shopping",t:"Apple Store",d:"iPhone, Mac & Pro-Hardware für Kreative.",u:"https://apple.com"},
-  {c:"Shopping",t:"MediaMarkt Technik",d:"Elektronik, TV & Smart-Home Angebote.",u:"https://mediamarkt.de"}
+  {c:"Finanzen",t:"N26 Smart Banking",d:"Mobiles Konto mit Echtzeit-Übersicht.",u:"https://n26.com"},
+  {c:"Shopping",t:"Amazon Bestpreis",d:"Millionen Markenprodukte sofort geliefert.",u:"https://amazon.de"},
+  {c:"Shopping",t:"Apple Store Pro",d:"iPhone, Mac & Studio-Hardware für Kreative.",u:"https://apple.com"},
+  {c:"Shopping",t:"MediaMarkt Technik",d:"Elektronik, 4K-TV & Smart-Home Angebote.",u:"https://mediamarkt.de"},
+  {c:"Shopping",t:"Booking.com Luxury",d:"Exklusive Hotels & Resorts weltweit buchen.",u:"https://booking.com"}
 ];
 
-function speak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';speechSynthesis.speak(u);}
-function startMic(id){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Sprachsteuerung wird von diesem Browser nicht unterstützt.");return;}const r=new SR();r.lang='de-DE';r.onresult=e=>{document.getElementById(id).value=e.results[0][0].transcript;id==='q'?runFind(true):ask();};r.start();}
-
-let cur='all';
-function filt(c){cur=c;render();}
-function render(){
+let curCat='all';
+function filterCat(c){curCat=c;renderPartners();}
+function renderPartners(){
   const q=document.getElementById('q').value.toLowerCase();
-  const list=PARTNERS.filter(p=>(cur==='all'||p.c===cur)&&(p.t.toLowerCase().includes(q)||p.d.toLowerCase().includes(q)||p.c.toLowerCase().includes(q)));
-  document.getElementById('plist').innerHTML=list.map(p=>`<div class="pitem"><div><small>${p.c.toUpperCase()}</small><h4>${p.t}</h4><p>${p.d}</p></div><a href="${p.u}" target="_blank" rel="noopener" class="go">LÖSUNG ÖFFNEN →</a></div>`).join('');
+  const list=PARTNERS.filter(p=>(curCat==='all'||p.c===curCat)&&(p.t.toLowerCase().includes(q)||p.d.toLowerCase().includes(q)||p.c.toLowerCase().includes(q)));
+  document.getElementById('plist').innerHTML=list.map(p=>`<div class="p-card"><div><small>${p.c.toUpperCase()}</small><h4>${p.t}</h4><p>${p.d}</p></div><a href="${p.u}" target="_blank" rel="noopener" class="launch-btn">LÖSUNG STARTEN →</a></div>`).join('');
   return list;
 }
+
+// 5. SPRACHSTEUERUNG & SPRECHENDE KI
+function speak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';speechSynthesis.speak(u);}
+function startMic(id){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Bitte nutze Safari oder Chrome für die Sprachsteuerung.");return;}const r=new SR();r.lang='de-DE';r.onresult=e=>{document.getElementById(id).value=e.results[0][0].transcript;id==='q'?runFind(true):askAI();};r.start();}
 function runFind(voice){
-  const q=document.getElementById('q').value.trim(),res=render(),mb=document.getElementById('matchBox');
+  const q=document.getElementById('q').value.trim(),res=renderPartners(),mb=document.getElementById('matchBox');
   if(!q){mb.style.display='none';return;}
   if(res.length){
     mb.style.display='block';
-    mb.innerHTML=`<small style="color:var(--gold);font-weight:800;">✨ AI-MATCHING ERGEBNIS</small><h3 style="margin:4px 0;">${res[0].t}</h3><p style="font-size:12px;color:var(--muted);margin-bottom:10px;">${res[0].d}</p><a href="${res[0].u}" target="_blank" rel="noopener" class="go">JETZT STARTEN →</a>`;
-    if(voice)speak(`Ich habe ${res[0].t} für dich gefunden. ${res[0].d}`);
+    mb.innerHTML=`<small style="color:var(--gold);font-weight:900;">✨ AI-MATCHING ERGEBNIS</small><h3 style="margin:4px 0;">${res[0].t}</h3><p style="font-size:12px;color:var(--muted);margin-bottom:10px;">${res[0].d}</p><a href="${res[0].u}" target="_blank" rel="noopener" class="launch-btn">JETZT ÖFFNEN →</a>`;
+    if(voice)speak(`Beste Lösung gefunden: ${res[0].t}. ${res[0].d}`);
   }else{mb.style.display='none';}
 }
-function togChat(){const c=document.getElementById('chat');c.style.display=c.style.display==='block'?'none':'block';if(c.style.display==='block')speak("Willkommen bei Kellerkern. Wie kann ich dir helfen?");}
-function ask(){
+function toggleChat(){const c=document.getElementById('chat');c.style.display=c.style.display==='block'?'none':'block';if(c.style.display==='block')speak("Willkommen bei Kellerkern. Wie darf ich dir helfen?");}
+function askAI(){
   const i=document.getElementById('cinp'),t=i.value.trim();if(!t)return;
-  const m=document.getElementById('msgs');m.innerHTML+=`<div class="mu">${t}</div>`;i.value='';
-  document.getElementById('q').value=t;const res=render();
-  const ans=res.length?`Beste Lösung: ${res[0].t} – ${res[0].d}`:"Ich habe deine Anfrage in unsere Lösungs-Zentrale übernommen. Schau dir die passenden Partner direkt auf der Seite an.";
-  m.innerHTML+=`<div class="mb">${ans}</div>`;m.scrollTop=m.scrollHeight;speak(ans);
+  const m=document.getElementById('msgs');m.innerHTML+=`<div class="m-me">${t}</div>`;i.value='';
+  document.getElementById('q').value=t;const res=renderPartners();
+  const ans=res.length?`Ich empfehle dir ${res[0].t}: ${res[0].d}`:"Ich habe deine Anfrage in unsere Lösungs-Zentrale geladen.";
+  m.innerHTML+=`<div class="m-ai">${ans}</div>`;m.scrollTop=m.scrollHeight;speak(ans);
 }
-function openM(k){
+
+// 6. COMMAND CENTER (ADMIN PIN: 2026) & MASSEN-IMPORT
+function openInfo(k){
   const d={
-    app:{t:"📱 KELLERKERN App installieren",b:"Tippe unten im Browser auf das <strong>Teilen-Symbol</strong> und wähle <strong>„Zum Home-Bildschirm“</strong>."},
-    imp:{t:"Impressum (§ 5 DDG)",b:"<strong>KELLERKERN</strong><br>Inhaber: [Dein Name]<br>Anschrift: [Deine Straße, PLZ Ort]<br>E-Mail: Kellerkern.mail@gmail.com"},
-    dsgvo:{t:"Datenschutz",b:"Diese Seite verwendet Partnerlinks. Kontakt: Kellerkern.mail@gmail.com"}
+    app:{t:"📲 KELLERKERN™ App installieren",b:"<strong>Android / PC:</strong> Tippe oben rechts im Browser auf <em>App installieren</em>.<br><br><strong>iPhone (Safari/Chrome):</strong> Tippe unten/oben auf das <strong>Teilen-Symbol (⬆️)</strong> und wähle <strong>„Zum Home-Bildschirm“</strong>."},
+    imp:{t:"Impressum (§ 5 DDG)",b:"<strong>KELLERKERN™</strong><br>Inhaber: [Dein Name]<br>Anschrift: [Deine Straße, PLZ Ort]<br>E-Mail: Kellerkern.mail@gmail.com"},
+    dsgvo:{t:"Datenschutz",b:"Diese Seite nutzt geprüfte Partnerlinks. Kontakt: Kellerkern.mail@gmail.com"}
   }[k];
   document.getElementById('mt').innerText=d.t;document.getElementById('mb').innerHTML=d.b;document.getElementById('modal').style.display='flex';
 }
-function openAdm(){
-  if(prompt("Admin-PIN:")!=="2026")return;
-  document.getElementById('mt').innerText="🔒 Neuer Partner hinzufügen";
-  document.getElementById('mb').innerHTML=`<input id="pt" placeholder="Name (z.B. N26)"><input id="pc" placeholder="Kategorie (KI, Business, Finanzen, Shopping)"><input id="pd" placeholder="Beschreibung"><input id="pu" placeholder="Dein Affiliate-Link (https://...)"><button class="fbtn" style="width:100%;" onclick="addP()">SPEICHERN</button>`;
+function openAdmin(){
+  if(prompt("COMMAND CENTER PIN:")!=="2026")return;
+  document.getElementById('mt').innerText="🔒 KELLERKERN™ Command Center";
+  document.getElementById('mb').innerHTML=`
+    <strong>1. Neues 24/7 Reel / Video hinzufügen (YouTube Video-ID):</strong>
+    <input id="rt" placeholder="Titel (z.B. Neues TikTok/YT Reel)"><input id="rid" placeholder="YouTube Video-ID (z.B. R6MlUcmOul8)"><button class="find-btn" style="width:100%;margin-bottom:16px;" onclick="addReel()">REEL IN 24/7-STREAM LADEN</button>
+    <strong>2. Massen-Import für deine 252+ Affiliate-Partner:</strong>
+    <p style="font-size:11px;color:var(--muted);">Format pro Zeile: <code>Kategorie | Name | Beschreibung | Dein-Affiliate-Link</code></p>
+    <textarea id="bulk" rows="5" placeholder="Finanzen | Scalable Capital | ETF Depot | https://dein-link.de&#10;KI | Jasper AI | KI Texte | https://dein-link.de"></textarea>
+    <button class="find-btn" style="width:100%;" onclick="importBulk()">ALLE PARTNER FREISCHALTEN</button>`;
   document.getElementById('modal').style.display='flex';
 }
-function addP(){
-  PARTNERS.unshift({t:document.getElementById('pt').value,c:document.getElementById('pc').value||'Business',d:document.getElementById('pd').value,u:document.getElementById('pu').value||'#'});
-  localStorage.setItem('kk_p',JSON.stringify(PARTNERS));render();document.getElementById('modal').style.display='none';
+function addReel(){
+  const t=document.getElementById('rt').value,id=document.getElementById('rid').value.trim();if(!id)return;
+  REELS.unshift({t:t||"🎬 KELLERKERN Reel",id});localStorage.setItem('kk_reels',JSON.stringify(REELS));playReel(0);document.getElementById('modal').style.display='none';
 }
-render();
+function importBulk(){
+  const lines=document.getElementById('bulk').value.split('\n');let added=0;
+  lines.forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length>=4){PARTNERS.unshift({c:p[0],t:p[1],d:p[2],u:p[3]});added++;}});
+  localStorage.setItem('kk_partners',JSON.stringify(PARTNERS));renderPartners();alert(added+" Partner erfolgreich freigeschaltet!");document.getElementById('modal').style.display='none';
+}
+playReel(0);renderPartners();
 </script>
 </body>
 </html>
