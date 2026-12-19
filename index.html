@@ -709,3 +709,28 @@
   function resetDefaultPartners() {
     localStorage.removeItem("kk_partners_v2");
     updateCategoryCounts();
+    renderAdminDashboard();
+  }
+
+  function openLegalModal(type) {
+    document.getElementById("kk-legal-modal").classList.add("open");
+    const title = document.getElementById("kk-legal-title");
+    const body = document.getElementById("kk-legal-content");
+    if (type === "impressum") {
+      title.textContent = "Impressum • KELLERKERN™";
+      body.innerHTML = "<p><strong>KELLERKERN™ — Weltmarke &amp; Lösungs-Zentrale</strong><br>Kontakt: Kellerkern.mail@gmail.com<br><br>Hinweis: Ausgewählte Systemlösungen werden über geprüfte Partner-Infrastrukturen bereitgestellt (Affiliate-Links).</p>";
+    } else {
+      title.textContent = "Datenschutz • KELLERKERN™";
+      body.innerHTML = "<p><strong>Datenschutzerklärung</strong><br>KELLERKERN™ arbeitet ohne externe Tracking-Widgets. Einstellungen und Partner-Listen werden lokal im Browser gespeichert. Kontakt: Kellerkern.mail@gmail.com</p>";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initCosmos();
+    initLanguages();
+    updateCategoryCounts();
+    switchCinemaChannel(0);
+  });
+</script>
+</body>
+</html>
