@@ -5,70 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>KELLERKERN™ — Weltmarke &amp; Lösungs-Zentrale</title>
   <style>
-    :root {
-      --bg-deep: #070709;
-      --card-bg: rgba(18, 17, 20, 0.92);
-      --gold-light: #f6d58e;
-      --gold-main: #d89b3c;
-      --text-main: #f7f5f0;
-      --text-muted: #98959e;
-      --border-gold: rgba(216, 155, 60, 0.38);
-    }
+    :root { --bg-deep: #070709; --card-bg: rgba(18, 17, 20, 0.92); --gold-light: #f6d58e; --gold-main: #d89b3c; --text-main: #f7f5f0; --text-muted: #98959e; --border-gold: rgba(216, 155, 60, 0.38); }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      width: 100%; min-height: 100vh; background-color: var(--bg-deep); color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overflow-x: hidden; position: relative;
-    }
+    html, body { width: 100%; min-height: 100vh; background: var(--bg-deep); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; position: relative; }
     #cosmos-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-    .kk-topbar {
-      position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: flex-start;
-      padding: 16px 18px 8px; max-width: 680px; margin: 0 auto;
-    }
+    .kk-topbar { position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: flex-start; padding: 16px 18px 8px; max-width: 680px; margin: 0 auto; }
     .kk-badges-left { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-    .kk-badge-official {
-      background: rgba(16, 15, 18, 0.94); border: 1px solid var(--border-gold); color: var(--gold-light);
-      font-size: 10px; font-weight: 700; letter-spacing: 1.5px; padding: 6px 13px; border-radius: 999px;
-    }
-    .kk-badge-studio {
-      background: linear-gradient(135deg, #f3cd7a, #cc8a2e); border: none; color: #120d05;
-      font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; padding: 7px 14px; border-radius: 999px; cursor: pointer;
-    }
+    .kk-badge-official { background: rgba(16, 15, 18, 0.94); border: 1px solid var(--border-gold); color: var(--gold-light); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; padding: 6px 13px; border-radius: 999px; }
+    .kk-badge-studio { background: linear-gradient(135deg, #f3cd7a, #cc8a2e); border: none; color: #120d05; font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
     .kk-lang-right { display: flex; align-items: center; gap: 10px; position: relative; }
-    .kk-circle-badge {
-      width: 44px; height: 44px; border-radius: 50%; background: rgba(20, 19, 23, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.14); display: flex; flex-direction: column;
-      align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; line-height: 1.15; cursor: pointer;
-    }
-    .kk-lang-menu {
-      display: none; position: absolute; right: 0; top: 52px; width: 210px; max-height: 290px; overflow-y: auto;
-      background: #0e0e12; border: 1px solid var(--border-gold); border-radius: 16px; padding: 6px; z-index: 100;
-    }
+    .kk-circle-badge { width: 44px; height: 44px; border-radius: 50%; background: rgba(20, 19, 23, 0.94); border: 1px solid rgba(255, 255, 255, 0.14); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; line-height: 1.15; cursor: pointer; }
+    .kk-lang-menu { display: none; position: absolute; right: 0; top: 52px; width: 210px; max-height: 290px; overflow-y: auto; background: #0e0e12; border: 1px solid var(--border-gold); border-radius: 16px; padding: 6px; z-index: 100; }
     .kk-lang-menu.open { display: block; }
-    .kk-lang-item {
-      width: 100%; background: transparent; border: none; color: var(--text-main); text-align: left;
-      padding: 9px 12px; font-size: 13px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 8px;
-    }
+    .kk-lang-item { width: 100%; background: transparent; border: none; color: var(--text-main); text-align: left; padding: 9px 12px; font-size: 13px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
     .kk-lang-item:hover { background: rgba(216, 155, 60, 0.22); color: var(--gold-light); }
     .kk-main { position: relative; z-index: 10; max-width: 680px; margin: 0 auto; padding: 8px 18px 90px; text-align: center; }
     .kk-hero { display: flex; flex-direction: column; align-items: center; }
     .kk-hexagon-wrap { margin: 8px 0 16px; animation: kkFloat 4.5s ease-in-out infinite; }
-    @keyframes kkFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
-    .kk-hexagon {
-      width: 82px; height: 92px; background: linear-gradient(160deg, #1b191e, #0d0c10);
-      clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
-      display: flex; align-items: center; justify-content: center; position: relative;
-    }
-    .kk-hexagon::before {
-      content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, #fce2a6, #d49438, #8c5814);
-      clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%, 50% 0%, 50% 4.5%, 8.5% 27.5%, 8.5% 72.5%, 50% 95.5%, 91.5% 72.5%, 91.5% 27.5%, 50% 4.5%);
-    }
+    @keyframes kkFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .kk-hexagon { width: 82px; height: 92px; background: linear-gradient(160deg, #1b191e, #0d0c10); clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%); display: flex; align-items: center; justify-content: center; position: relative; }
+    .kk-hexagon::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, #fce2a6, #d49438, #8c5814); clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%, 50% 0%, 50% 4.5%, 8.5% 27.5%, 8.5% 72.5%, 50% 95.5%, 91.5% 72.5%, 91.5% 27.5%, 50% 4.5%); }
     .kk-hexagon span { font-size: 27px; font-weight: 800; color: var(--gold-light); letter-spacing: 1px; }
-    .kk-title {
-      font-size: clamp(28px, 6.5vw, 38px); font-weight: 800; letter-spacing: 4.5px;
-      background: linear-gradient(180deg, #fff5dc 10%, #e5b35c 95%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
-    }
+    .kk-title { font-size: clamp(28px, 6.5vw, 38px); font-weight: 800; letter-spacing: 4.5px; background: linear-gradient(180deg, #fff5dc 10%, #e5b35c 95%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
     .kk-subtitle { font-size: 11.5px; font-weight: 600; letter-spacing: 2.8px; color: #a39fa8; text-transform: uppercase; margin-bottom: 22px; }
     .kk-socials { display: flex; gap: 14px; margin-bottom: 24px; }
     .kk-social-btn { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
@@ -76,50 +34,29 @@
     .kk-social-btn.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
     .kk-social-btn.tt { background: #141417; border: 1px solid rgba(255, 255, 255, 0.14); }
     .kk-social-btn.fb { background: #1877F2; }
-    .kk-social-btn svg { width: 22px; height: 22px; fill: #ffffff; }
-    .kk-search-box {
-      width: 100%; display: flex; align-items: center; background: rgba(18, 17, 21, 0.96);
-      border: 1px solid rgba(216, 155, 60, 0.45); border-radius: 999px; padding: 6px 6px 6px 18px; margin-bottom: 24px; gap: 6px;
-    }
+    .kk-social-btn svg { width: 22px; height: 22px; fill: #fff; }
+    .kk-search-box { width: 100%; display: flex; align-items: center; background: rgba(18, 17, 21, 0.96); border: 1px solid rgba(216, 155, 60, 0.45); border-radius: 999px; padding: 6px 6px 6px 18px; margin-bottom: 24px; gap: 6px; }
     .kk-search-box input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #fff; font-size: 13.5px; }
     .kk-mic-btn { background: transparent; border: none; color: var(--gold-light); width: 32px; height: 32px; cursor: pointer; font-size: 15px; }
-    .kk-finder-btn {
-      background: linear-gradient(135deg, #f3cd7a, #cc8a2e); color: #120d05; border: none; border-radius: 999px;
-      padding: 11px 16px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
-    }
+    .kk-finder-btn { background: linear-gradient(135deg, #f3cd7a, #cc8a2e); color: #120d05; border: none; border-radius: 999px; padding: 11px 16px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .kk-categories-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; width: 100%; text-align: left; }
-    .kk-cat-card {
-      background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 20px;
-      padding: 16px 15px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
-    }
+    .kk-cat-card { background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 20px; padding: 16px 15px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
     .kk-cat-card.active { border-color: var(--gold-main); }
     .kk-cat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .kk-cat-icon { font-size: 21px; }
-    .kk-cat-badge {
-      background: rgba(216, 155, 60, 0.16); border: 1px solid rgba(216, 155, 60, 0.35);
-      color: var(--gold-light); font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    }
+    .kk-cat-badge { background: rgba(216, 155, 60, 0.16); border: 1px solid rgba(216, 155, 60, 0.35); color: var(--gold-light); font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
     .kk-cat-name { font-size: 14.5px; font-weight: 800; color: #fff; margin-bottom: 5px; }
     .kk-cat-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.38; }
-    .kk-results-section {
-      margin-top: 18px; text-align: left; background: rgba(14, 13, 17, 0.96);
-      border: 1px solid var(--border-gold); border-radius: 20px; padding: 16px;
-    }
+    .kk-results-section { margin-top: 18px; text-align: left; background: rgba(14, 13, 17, 0.96); border: 1px solid var(--border-gold); border-radius: 20px; padding: 16px; }
     .kk-results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .kk-results-header h2 { font-size: 15px; color: var(--gold-light); }
     .kk-close-results { background: rgba(255,255,255,0.08); border: 1px solid var(--border-gold); color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 11.5px; cursor: pointer; }
     .kk-partner-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-    .kk-partner-card {
-      background: rgba(22, 21, 26, 0.98); border: 1px solid rgba(216, 155, 60, 0.28); border-radius: 16px;
-      padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    }
+    .kk-partner-card { background: rgba(22, 21, 26, 0.98); border: 1px solid rgba(216, 155, 60, 0.28); border-radius: 16px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
     .kk-partner-tag { font-size: 10px; font-weight: 700; color: var(--gold-main); text-transform: uppercase; }
     .kk-partner-card h3 { font-size: 15px; color: #fff; margin: 4px 0; }
     .kk-partner-card p { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
-    .kk-partner-link {
-      display: inline-block; text-align: center; background: linear-gradient(135deg, #f3cd7a, #cc8a2e);
-      color: #120d05; text-decoration: none; font-weight: 800; font-size: 12px; padding: 9px 14px; border-radius: 10px;
-    }
+    .kk-partner-link { display: inline-block; text-align: center; background: linear-gradient(135deg, #f3cd7a, #cc8a2e); color: #120d05; text-decoration: none; font-weight: 800; font-size: 12px; padding: 9px 14px; border-radius: 10px; }
     .kk-cinema-section { margin-top: 20px; background: var(--card-bg); border: 1px solid var(--border-gold); border-radius: 20px; padding: 16px; text-align: left; }
     .kk-cinema-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
     .kk-cinema-title { font-size: 12px; font-weight: 800; color: var(--gold-light); }
@@ -132,6 +69,9 @@
     .kk-footer-links { margin-top: 8px; display: flex; justify-content: center; gap: 10px; }
     .kk-footer-links button { background: none; border: none; color: var(--text-muted); font-size: 12px; cursor: pointer; }
     .kk-ai-fab { position: fixed; right: 16px; bottom: 16px; z-index: 40; background: #121115; border: 1px solid var(--gold-main); color: var(--gold-light); font-weight: 700; font-size: 12.5px; padding: 11px 16px; border-radius: 999px; cursor: pointer; }
+    .kk-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(4,4,6,0.9); z-index: 100; align-items: center; justify-content: center; padding: 14px; }
+    .kk-modal-backdrop.open { display: flex; }
+    .kk-modal-box { width: 100%; max-width: 540px; background: #111014; border: 1px solid var(--gold-main); border-radius: 20px; overflow: hidden; }
 <body>
   <canvas id="cosmos-canvas"></canvas>
 
@@ -159,7 +99,7 @@
         <div class="kk-hexagon"><span>KK</span></div>
       </div>
       <h1 class="kk-title">KELLERKERN</h1>
-      <p class="kk-subtitle" data-i18n="subtitle">WELTMARKE &amp; LÖSUNGS-ZENTRALE</p>
+      <p class="kk-subtitle" id="kk-subtitle">WELTMARKE &amp; LÖSUNGS-ZENTRALE</p>
 
       <div class="kk-socials">
         <a href="https://youtube.com" target="_blank" rel="noopener" class="kk-social-btn yt" title="YouTube">
@@ -179,7 +119,7 @@
       <div class="kk-search-box">
         <input type="text" id="kk-search-input" placeholder="Wonach suchst du weltweit?" oninput="handleSearchInput()" />
         <button class="kk-mic-btn" onclick="openAiConcierge(true)" title="Sprachsuche">🎙️</button>
-        <button class="kk-finder-btn" onclick="triggerSolutionFinder()" data-i18n="finderBtn">LÖSUNG FINDER</button>
+        <button class="kk-finder-btn" id="kk-finder-btn" onclick="triggerSolutionFinder()">LÖSUNG FINDER</button>
       </div>
     </section>
 
@@ -349,7 +289,7 @@
 
   function getPartners() {
     try {
-      const saved = localStorage.getItem("kk_partners_v5");
+      const saved = localStorage.getItem("kk_partners_v6");
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -359,7 +299,7 @@
   }
 
   function savePartners(list) {
-    localStorage.setItem("kk_partners_v5", JSON.stringify(list));
+    localStorage.setItem("kk_partners_v6", JSON.stringify(list));
     updateCategoryCounts();
   }
 
@@ -418,17 +358,6 @@
     { title: "Premiere 03 • Wealth & Enterprise Future", id: "ScMzIvxBSi4" }
   );
   let currentCinemaIdx = 0;
-
-  function applyLanguage(code) {
-    const lang = KK_LANGUAGES.find(l => l.code === code) || KK_LANGUAGES.at(0);
-    document.getElementById("current-flag-badge").innerHTML = `<span style="font-size:14px;">${lang.flag}</span><span>${lang.code}</span>`;
-    const subEl = document.querySelector(".kk-subtitle");
-    if (subEl) subEl.textContent = lang.subtitle;
-    document.getElementById("kk-search-input").placeholder = lang.placeholder;
-    const finEl = document.querySelector(".kk-finder-btn");
-    if (finEl) finEl.textContent = lang.finder;
-    document.getElementById("kk-lang-menu").classList.remove("open");
-  }
 
   function buildYoutubeUrl(id) {
     return "https://youtube.com" + "/embed/" + id + "?autoplay=1&mute=1&loop=1&playlist=" + id + "&rel=0&modestbranding=1";
@@ -641,7 +570,7 @@
   }
 
   function resetDefaultPartners() {
-    localStorage.removeItem("kk_partners_v5");
+    localStorage.removeItem("kk_partners_v6");
     updateCategoryCounts();
     renderAdminDashboard();
   }
@@ -649,22 +578,3 @@
   function openLegalModal(type) {
     document.getElementById("kk-legal-modal").classList.add("open");
     const title = document.getElementById("kk-legal-title");
-    const body = document.getElementById("kk-legal-content");
-    if (type === "impressum") {
-      title.textContent = "Impressum • KELLERKERN™";
-      body.textContent = "KELLERKERN™ — Weltmarke & Lösungs-Zentrale | Kontakt: Kellerkern.mail@gmail.com | Hinweis: Ausgewählte Systemlösungen werden über geprüfte Partner-Infrastrukturen bereitgestellt.";
-    } else {
-      title.textContent = "Datenschutz • KELLERKERN™";
-      body.textContent = "Datenschutzerklärung: KELLERKERN™ arbeitet ohne externe Tracking-Widgets. Einstellungen und Partner-Listen werden lokal im Browser gespeichert. Kontakt: Kellerkern.mail@gmail.com";
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    initCosmos();
-    initLanguages();
-    updateCategoryCounts();
-    switchCinemaChannel(0);
-  });
-</script>
-</body>
-</html>
