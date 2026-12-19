@@ -1,28 +1,162 @@
 <!DOCTYPE html>
-<html lang="de" dir="ltr">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>KELLERKERN — Offizielle Weltmarken-Plattform</title>
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KELLERKERN">
+<title>KELLERKERN® — Cinema Studio, AI Systems &amp; Enterprise Architecture</title>
+<style>
+  :root { --bg:#040303; --panel:rgba(18,14,11,.94); --gold:#d99148; --gold2:#ffe0b5; --border:rgba(217,145,72,.3); --text:#fbf8f3; --muted:#a3978a; --green:#2ecc71; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  body { background:radial-gradient(ellipse at 50% 0%,rgba(217,145,72,.22),transparent 55%),var(--bg); color:var(--text); min-height:100vh; line-height:1.6; }
+  .wrap { max-width:1180px; margin:0 auto; padding:16px 16px 80px; }
+  .nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; border-radius:16px; background:var(--panel); border:1px solid var(--border); margin-bottom:28px; font-size:11px; }
+  .status { display:flex; align-items:center; gap:8px; font-weight:900; color:var(--gold2); letter-spacing:1px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); }
+  .nav-btns { display:flex; gap:8px; flex-wrap:wrap; }
+  .nbtn { background:rgba(255,255,255,.05); border:1px solid var(--border); color:var(--gold2); padding:6px 12px; border-radius:20px; font-size:11px; font-weight:800; text-decoration:none; cursor:pointer; }
+  .hero { text-align:center; max-width:820px; margin:0 auto 32px; }
+  .logo { width:86px; height:86px; margin:0 auto 16px; border-radius:22px; background:linear-gradient(145deg,#261b12,#080604); border:2px solid var(--gold); box-shadow:0 0 40px rgba(217,145,72,.35); display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:900; color:var(--gold2); letter-spacing:2px; }
+  h1 { font-size:clamp(32px,6vw,56px); font-weight:900; letter-spacing:7px; background:linear-gradient(to right,#fff,var(--gold2),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:10px; }
+  .hero p { color:var(--muted); font-size:15px; }
+  .box { background:var(--panel); border:1px solid var(--border); border-radius:22px; padding:20px; margin-bottom:28px; }
+  .box-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px; font-size:11px; font-weight:900; color:var(--gold2); letter-spacing:1.2px; }
+  .vid { position:relative; width:100%; padding-bottom:56.25%; border-radius:16px; overflow:hidden; border:1px solid var(--border); background:#000; margin-bottom:14px; }
+  .vid iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .reels { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; }
+  .rbtn { background:rgba(255,255,255,.04); border:1px solid var(--border); color:var(--text); padding:12px; border-radius:12px; text-align:left; cursor:pointer; font-size:13px; }
+  .rbtn.active, .rbtn:hover { background:rgba(217,145,72,.2); border-color:var(--gold2); }
+  .rbtn small { display:block; color:var(--gold); font-size:10px; font-weight:800; }
+  .search { display:flex; gap:8px; margin-bottom:16px; }
+  .search input { flex:1; background:rgba(0,0,0,.7); border:1px solid var(--border); border-radius:12px; padding:12px 16px; color:#fff; font-size:15px; outline:none; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .tab { background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:8px 14px; border-radius:25px; font-size:12px; font-weight:800; cursor:pointer; }
+  .tab.active { background:var(--gold); color:#000; border-color:var(--gold); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px; margin-bottom:36px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; }
+  .card small { color:var(--gold); font-size:10px; font-weight:800; letter-spacing:1px; }
+  .card h3 { font-size:18px; color:#fff; margin:6px 0 8px; }
+  .card p { font-size:13px; color:var(--muted); margin-bottom:16px; }
+  .cta { display:inline-block; background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#080604; text-decoration:none; padding:9px 16px; border-radius:10px; font-size:12px; font-weight:900; }
+  .modal { display:none; position:fixed; inset:0; z-index:99; background:rgba(0,0,0,.9); align-items:center; justify-content:center; padding:16px; }
+  .mbox { background:#140f0b; border:1.5px solid var(--gold); border-radius:20px; padding:24px; max-width:600px; width:100%; max-height:88vh; overflow-y:auto; }
+  .mbox input, .mbox textarea { width:100%; background:#000; border:1px solid var(--border); border-radius:10px; padding:10px; color:#fff; margin:6px 0 12px; }
+  footer { text-align:center; color:var(--muted); font-size:12px; border-top:1px solid var(--border); padding-top:22px; margin-top:40px; }
+  footer button { background:none; border:none; color:var(--gold2); text-decoration:underline; cursor:pointer; margin:0 8px; font-size:12px; }
+</style>
 </head>
-<body oncontextmenu="return false">
-<header class="top">
-  <div class="t-left"><span class="badge">KELLERKERN OFFICIAL</span><button class="studio-btn" onclick="openStudio()" id="btnStudio">🎬 KELLERKERN STUDIO</button></div>
-  <div class="t-right"><span class="lang-cur" id="curLang">🇩🇪 DE</span><button class="globe-btn" onclick="toggleLang()">🌍▾</button><div class="lang-menu" id="langMenu"></div></div>
-</header>
-<main class="wrap">
-  <div id="emblemBox"></div>
-  <h1>KELLERKERN</h1>
-  <p class="sub" id="subTxt">Weltmarke für KI, Vermögen, Luxus &amp; globale Lösungen</p>
-  <div class="socials" id="socBox"></div>
-  <div class="search-box"><input id="qInput" type="text" placeholder="Wonach suchst du weltweit?" onkeydown="if(event.key==='Enter')runFinder()"><button onclick="runFinder()" id="btnFind">LÖSUNG FINDER</button></div>
-  <section class="grid" id="catGrid"></section>
-  <footer class="foot"><div>© 2026 KELLERKERN · <span id="affNote">Offizielle Partner- &amp; Lösungsplattform (* Affiliate-Links)</span></div><div><a onclick="openLegal('imp')" id="lnkImp">Impressum</a> · <a onclick="openLegal('dsg')" id="lnkDsg">Datenschutz</a> · <a href="mailto:Kellerkern.mail@gmail.com">Kellerkern.mail@gmail.com</a></div></footer>
-</main>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box"><div class="m-head"><div class="m-title" id="mTitle"></div><button class="close-btn" onclick="closeModal()" id="btnClose">Schließen ✕</button></div><div class="m-filter" id="mFilterWrap"><input id="mFilter" type="text" placeholder="Marke suchen..." oninput="filterCat()"></div><div class="m-body" id="mBody"></div></div></div>
-<script src="langs.js"></script>
-<script src="brands.js"></script>
-<script src="app.js"></script>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <div class="status"><span class="dot"></span> KELLERKERN® ELITE OS</div>
+    <div class="nav-btns">
+      <a href="#cinema" class="nbtn">🎬 KINO</a>
+      <a href="#systeme" class="nbtn">⚡ SYSTEME</a>
+      <button class="nbtn" onclick="openModal('app')">📱 APP</button>
+      <button class="nbtn" onclick="openBroadcast()">🔒 REEL ÜBERALL</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="logo">KK</div>
+    <h1>KELLERKERN</h1>
+    <p>Kino-Trailer, KI-Video-Produktionen &amp; vollautomatische Unternehmens-Architektur für Konzerne, Webdesigner und Entscheider.</p>
+  </div>
+
+  <div class="box" id="cinema">
+    <div class="box-head"><span>🎬 KELLERKERN® IMAX CINEMA PREMIERE</span><span>4K • WIDESCREEN</span></div>
+    <div class="vid"><iframe id="yt" src="https://youtube.com" allowfullscreen></iframe></div>
+    <div class="reels">
+      <button class="rbtn active" onclick="setVid('R6MlUcmOul8',this)"><small>PREMIERE 01</small><strong>Sci-Fi &amp; VFX Cinema Master</strong></button>
+      <button class="rbtn" onclick="setVid('WhWc3b3KhnY',this)"><small>PREMIERE 02</small><strong>3D Animation &amp; Sound Showcase</strong></button>
+      <button class="rbtn" onclick="setVid('eRsGyueVLvQ',this)"><small>PREMIERE 03</small><strong>Epic Adventure Production</strong></button>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-head"><span>📑 KELLERKERN® ANALYSEN &amp; VERGLEICHE</span><span>REDAKTION</span></div>
+    <div class="reels">
+      <button class="rbtn" onclick="openModal('art1')"><small>HOSTING &amp; CLOUD</small><strong>Enterprise Managed Hosting im Test →</strong></button>
+      <button class="rbtn" onclick="openModal('art2')"><small>KI &amp; AUTOMATION</small><strong>Vertrieb &amp; CRM auf Autopilot →</strong></button>
+      <button class="rbtn" onclick="openModal('art3')"><small>KINO &amp; VIDEO</small><strong>KI-Filmproduktion auf Kinoniveau →</strong></button>
+    </div>
+  </div>
+
+  <div id="systeme">
+    <div class="search"><input type="text" id="q" placeholder="KELLERKERN System suchen..." onkeyup="render()"></div>
+    <div class="tabs">
+      <button class="tab active" onclick="setCat('all',this)">Alle Systeme</button>
+      <button class="tab" onclick="setCat('Cinema & Studio',this)">🎬 Cinema &amp; Studio</button>
+      <button class="tab" onclick="setCat('KI & Automation',this)">⚡ KI &amp; Automation</button>
+      <button class="tab" onclick="setCat('Web-Architektur',this)">🎨 Web-Architektur</button>
+      <button class="tab" onclick="setCat('Kapital & Vorteile',this)">💎 Kapital &amp; Vorteile</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <footer>
+    <p>© 2026 KELLERKERN® • Kontakt: Kellerkern.mail@gmail.com</p>
+    <p style="margin:6px 0;">* Hinweis: Ausgewählte KELLERKERN-Systemlösungen werden über geprüfte Partner-Infrastrukturen bereitgestellt (Affiliate-Links).</p>
+    <p><button onclick="openModal('imp')">Impressum</button> • <button onclick="openModal('dsgvo')">Datenschutz</button></p>
+  </footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 id="mTitle" style="color:var(--gold2);"></h3>
+      <button class="nbtn" onclick="document.getElementById('modal').style.display='none'">✕</button>
+    </div>
+    <div id="mBody" style="font-size:14px;color:var(--text);"></div>
+  </div>
+</div>
+
+<script>
+  const MODALS = {
+    app: { t: "📱 KELLERKERN® iPhone App installieren", b: "<p>Tippe unten in Safari/Chrome auf das <strong>Teilen-Symbol</strong> (Viereck mit Pfeil) und wähle <strong>„Zum Home-Bildschirm“</strong>. Sofort erscheint KELLERKERN als eigene App auf deinem iPhone.</p>" },
+    art1: { t: "Enterprise Managed Cloud Hosting im Test", b: "<p>Schnelle Ladezeiten unter 500ms, isolierte Server-Container und tägliche Backups sind für Agenturen und Webdesigner entscheidend. Hochspezialisierte Cloud-Hoster bieten genau diese Enterprise-Architektur.</p>" },
+    art2: { t: "Vertrieb & CRM vollautomatisch skalieren", b: "<p>Moderne All-in-One CRM- und Funnel-Systeme verbinden Landingpages, E-Mail-Marketing und KI-Terminbuchung in einer einzigen Plattform.</p>" },
+    art3: { t: "KI-Filmproduktion & Voice-Synthese", b: "<p>Durch 21:9 Keyframes, moderne Video-KI und mehrsprachige Studio-Stimmen entstehen heute hochprofessionelle Trailer für YouTube, TikTok und Instagram.</p>" },
+    imp: { t: "Impressum (§ 5 DDG)", b: "<p><strong>KELLERKERN Redaktion</strong><br>Inhaber: [Dein Name]<br>Anschrift: [Deine Straße, PLZ Ort]<br>E-Mail: Kellerkern.mail@gmail.com</p>" },
+    dsgvo: { t: "Datenschutzerklärung", b: "<p>Diese Webseite nutzt Affiliate-Partnerlinks. Beim Klick auf einen Partnerlink wird zur Zuordnung der Vermittlung ein Cookie beim Anbieter gesetzt. Kontakt: Kellerkern.mail@gmail.com</p>" }
+  };
+
+  const DATA = [
+    { cat:"Cinema & Studio", title:"KELLERKERN Blockbuster Trailer Studio", desc:"Epische Kino-Trailer, 8K-Visuals & Sounddesign für YouTube, TikTok und Konzerne.", url:"#cinema" },
+    { cat:"Cinema & Studio", title:"KELLERKERN AI Avatar & Presenter Studio", desc:"Fotorealistische KI-Moderatoren und mehrsprachige Video-Produktionen.", url:"#cinema" },
+    { cat:"Cinema & Studio", title:"KELLERKERN Studio Voice & Dubbing AI", desc:"Markante Kino-Trailer-Stimmen und Synchronisation in über 40 Sprachen.", url:"#cinema" },
+    { cat:"KI & Automation", title:"KELLERKERN All-in-One Business OS", desc:"Komplettes Betriebssystem für Funnels, E-Mail-Marketing und Kurse.", url:"https://systeme.io" },
+    { cat:"KI & Automation", title:"KELLERKERN Enterprise CRM & KI-Pipeline", desc:"Vollautomatische Vertriebs-Pipelines, Termine und KI-Follow-ups.", url:"#cinema" },
+    { cat:"KI & Automation", title:"KELLERKERN Workflow & 4-Channel Autopilot", desc:"Verbindet deine Webseite automatisch mit YouTube, TikTok, Instagram & Facebook.", url:"https://make.com" },
+    { cat:"Web-Architektur", title:"KELLERKERN Ultra-Speed Cloud Hosting", desc:"High-Speed Managed Hosting mit globalem CDN und maximaler Sicherheit.", url:"#cinema" },
+    { cat:"Web-Architektur", title:"KELLERKERN Visual Web-Builder Pro", desc:"Pixelgenaues Webdesign-System für Agenturen und Profi-Webdesigner.", url:"#cinema" },
+    { cat:"Kapital & Vorteile", title:"KELLERKERN Digital Asset & Wealth Suite", desc:"Zugang zu globalen Digitalmärkten, ETFs und automatisierten Sparstrategien.", url:"#cinema" },
+    { cat:"Kapital & Vorteile", title:"KELLERKERN Energie-, Finanz- & Streaming-Deals", desc:"Sofortige Tarif-Optimierung für Strom, Konten, Versicherungen & Live-Sport.", url:"#cinema" }
+  ];
+
+  let curCat = 'all';
+  function openModal(k) { document.getElementById('mTitle').innerText = MODALS[k].t; document.getElementById('mBody').innerHTML = MODALS[k].b; document.getElementById('modal').style.display = 'flex'; }
+  function openBroadcast() {
+    if (prompt("Admin-PIN:") !== "2026") return;
+    document.getElementById('mTitle').innerText = "🔒 REEL ÜBERALL BROADCAST";
+    document.getElementById('mBody').innerHTML = `<label>Make.com Webhook-URL</label><input id="wh" placeholder="https://make.com..."><label>Video-MP4 Link</label><input id="vu" placeholder="https://..."><label>Titel & Hashtags</label><textarea id="vc" rows="2"></textarea><button class="cta" style="width:100%;border:none;cursor:pointer;" onclick="sendHook()">🚀 AUF TIKTOK, INSTA, YT & FB SENDEN</button><p id="st" style="margin-top:10px;color:var(--green);"></p>`;
+    document.getElementById('modal').style.display = 'flex';
+  }
+  async function sendHook() {
+    const h = document.getElementById('wh').value; if(!h) return;
+    await fetch(h,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({video:document.getElementById('vu').value,text:document.getElementById('vc').value})});
+    document.getElementById('st').innerText = "✓ Gesendet!";
+  }
+  function setVid(id, b) { document.querySelectorAll('.rbtn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.getElementById('yt').src="https://youtube.com"+id+"?autoplay=1&rel=0"; }
+  function setCat(c, b) { curCat=c; document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); b.classList.add('active'); render(); }
+  function render() {
+    const q = document.getElementById('q').value.toLowerCase();
+    document.getElementById('grid').innerHTML = DATA.filter(x=>(curCat==='all'||x.cat===curCat)&&(x.title.toLowerCase().includes(q)||x.desc.toLowerCase().includes(q)))
+      .map(x=>`<div class="card"><div><small>${x.cat.toUpperCase()}</small><h3>${x.title}</h3><p>${x.desc}</p></div><div><a href="${x.url}" target="_blank" class="cta">JETZT STARTEN →</a></div></div>`).join('');
+  }
+  render();
+</script>
 </body>
 </html>
