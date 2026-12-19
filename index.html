@@ -653,3 +653,22 @@
   function openLegalModal(type) {
     document.getElementById("kk-legal-modal").classList.add("open");
     const title = document.getElementById("kk-legal-title");
+    const body = document.getElementById("kk-legal-content");
+    if (type === "impressum") {
+      title.textContent = "Impressum • KELLERKERN™";
+      body.textContent = "KELLERKERN™ — Weltmarke & Lösungs-Zentrale | Kontakt: Kellerkern.mail@gmail.com | Hinweis: Ausgewählte Systemlösungen werden über geprüfte Partner-Infrastrukturen bereitgestellt.";
+    } else {
+      title.textContent = "Datenschutz • KELLERKERN™";
+      body.textContent = "Datenschutzerklärung: KELLERKERN™ arbeitet ohne externe Tracking-Widgets. Einstellungen und Partner-Listen werden lokal im Browser gespeichert. Kontakt: Kellerkern.mail@gmail.com";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initCosmos();
+    initLanguages();
+    updateCategoryCounts();
+    switchCinemaChannel(0);
+  });
+</script>
+</body>
+</html>
