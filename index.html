@@ -3,70 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="KELLERKERN">
-<title>KELLERKERN® — Cinema Studio, AI Systems &amp; Enterprise Architecture</title>
+<title>KELLERKERN™ — Living 3D AI Cinema &amp; Enterprise Architecture</title>
 <style>
-  :root { --bg:#040303; --panel:rgba(18,14,11,.94); --gold:#d99148; --gold2:#ffe0b5; --border:rgba(217,145,72,.3); --text:#fbf8f3; --muted:#a3978a; --green:#2ecc71; }
-  * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-  body { background:radial-gradient(ellipse at 50% 0%,rgba(217,145,72,.22),transparent 55%),var(--bg); color:var(--text); min-height:100vh; line-height:1.6; }
-  .wrap { max-width:1180px; margin:0 auto; padding:16px 16px 80px; }
-  .nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; border-radius:16px; background:var(--panel); border:1px solid var(--border); margin-bottom:28px; font-size:11px; }
-  .status { display:flex; align-items:center; gap:8px; font-weight:900; color:var(--gold2); letter-spacing:1px; }
-  .dot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); }
-  .nav-btns { display:flex; gap:8px; flex-wrap:wrap; }
-  .nbtn { background:rgba(255,255,255,.05); border:1px solid var(--border); color:var(--gold2); padding:6px 12px; border-radius:20px; font-size:11px; font-weight:800; text-decoration:none; cursor:pointer; }
-  .hero { text-align:center; max-width:820px; margin:0 auto 32px; }
-  .logo { width:86px; height:86px; margin:0 auto 16px; border-radius:22px; background:linear-gradient(145deg,#261b12,#080604); border:2px solid var(--gold); box-shadow:0 0 40px rgba(217,145,72,.35); display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:900; color:var(--gold2); letter-spacing:2px; }
-  h1 { font-size:clamp(32px,6vw,56px); font-weight:900; letter-spacing:7px; background:linear-gradient(to right,#fff,var(--gold2),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:10px; }
-  .hero p { color:var(--muted); font-size:15px; }
-  .box { background:var(--panel); border:1px solid var(--border); border-radius:22px; padding:20px; margin-bottom:28px; }
-  .box-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px; font-size:11px; font-weight:900; color:var(--gold2); letter-spacing:1.2px; }
-  .vid { position:relative; width:100%; padding-bottom:56.25%; border-radius:16px; overflow:hidden; border:1px solid var(--border); background:#000; margin-bottom:14px; }
-  .vid iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-  .reels { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; }
-  .rbtn { background:rgba(255,255,255,.04); border:1px solid var(--border); color:var(--text); padding:12px; border-radius:12px; text-align:left; cursor:pointer; font-size:13px; }
-  .rbtn.active, .rbtn:hover { background:rgba(217,145,72,.2); border-color:var(--gold2); }
-  .rbtn small { display:block; color:var(--gold); font-size:10px; font-weight:800; }
-  .search { display:flex; gap:8px; margin-bottom:16px; }
-  .search input { flex:1; background:rgba(0,0,0,.7); border:1px solid var(--border); border-radius:12px; padding:12px 16px; color:#fff; font-size:15px; outline:none; }
-  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
-  .tab { background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:8px 14px; border-radius:25px; font-size:12px; font-weight:800; cursor:pointer; }
-  .tab.active { background:var(--gold); color:#000; border-color:var(--gold); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px; margin-bottom:36px; }
-  .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; }
-  .card small { color:var(--gold); font-size:10px; font-weight:800; letter-spacing:1px; }
-  .card h3 { font-size:18px; color:#fff; margin:6px 0 8px; }
-  .card p { font-size:13px; color:var(--muted); margin-bottom:16px; }
-  .cta { display:inline-block; background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#080604; text-decoration:none; padding:9px 16px; border-radius:10px; font-size:12px; font-weight:900; }
-  .modal { display:none; position:fixed; inset:0; z-index:99; background:rgba(0,0,0,.9); align-items:center; justify-content:center; padding:16px; }
-  .mbox { background:#140f0b; border:1.5px solid var(--gold); border-radius:20px; padding:24px; max-width:600px; width:100%; max-height:88vh; overflow-y:auto; }
-  .mbox input, .mbox textarea { width:100%; background:#000; border:1px solid var(--border); border-radius:10px; padding:10px; color:#fff; margin:6px 0 12px; }
-  footer { text-align:center; color:var(--muted); font-size:12px; border-top:1px solid var(--border); padding-top:22px; margin-top:40px; }
-  footer button { background:none; border:none; color:var(--gold2); text-decoration:underline; cursor:pointer; margin:0 8px; font-size:12px; }
+  :root{--bg:#030202;--panel:rgba(18,14,11,.85);--hover:rgba(30,22,16,.96);--gold:#d99148;--gold2:#ffe2b8;--glow:rgba(217,145,72,.4);--border:rgba(217,145,72,.32);--text:#fbf8f3;--muted:#a69a8d;--green:#2ecc71;}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;}
+  input,textarea{-webkit-user-select:text;user-select:text;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;overflow-x:hidden;}
+  #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+  .wrap{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:16px 16px 110px;}
+  .nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-radius:18px;background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--border);margin-bottom:30px;}
+  .status{display:flex;align-items:center;gap:9px;font-weight:900;font-size:12px;color:var(--gold2);letter-spacing:1.2px;}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.8);}}
+  .nav-btns{display:flex;gap:8px;flex-wrap:wrap;}
+  .nbtn{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--gold2);padding:7px 13px;border-radius:22px;font-size:11px;font-weight:800;text-decoration:none;cursor:pointer;transition:.2s;}
+  .nbtn:hover{background:rgba(217,145,72,.25);border-color:var(--gold2);}
+  .hero{text-align:center;max-width:860px;margin:0 auto 36px;}
+  .badge{display:inline-block;padding:6px 16px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--gold2);background:rgba(217,145,72,.16);border:1px solid var(--border);margin-bottom:18px;}
+  .logo{width:96px;height:96px;margin:0 auto 18px;border-radius:26px;background:linear-gradient(145deg,#2e2015,#060403);border:2px solid var(--gold);box-shadow:0 0 50px var(--glow);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:var(--gold2);letter-spacing:2px;animation:float3d 5s ease-in-out infinite;}
+  @keyframes float3d{0%,100%{transform:translateY(0) rotateX(0) rotateY(0);}50%{transform:translateY(-8px) rotateX(6deg) rotateY(8deg);}}
+  h1{font-size:clamp(34px,6.5vw,64px);font-weight:900;letter-spacing:8px;background:linear-gradient(to right,#fff,var(--gold2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px;}
+  .hero p{color:var(--muted);font-size:16px;max-width:680px;margin:0 auto 24px;}
+  .acts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+  .cta-m{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#080604;padding:13px 24px;border-radius:12px;font-size:13px;font-weight:900;text-decoration:none;border:none;cursor:pointer;box-shadow:0 6px 25px var(--glow);}
+  .cta-s{background:rgba(255,255,255,.06);color:var(--gold2);border:1px solid var(--border);padding:13px 22px;border-radius:12px;font-size:13px;font-weight:800;text-decoration:none;cursor:pointer;}
+  .tilt{transition:transform .15s ease-out,border-color .25s;position:relative;overflow:hidden;}
+  .tilt::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,226,184,.16),transparent 60%);opacity:0;transition:.3s;pointer-events:none;}
+  .tilt:hover::after{opacity:1;}
+  .socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:30px;}
+  .slink{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:13px;color:var(--text);text-decoration:none;font-size:13px;font-weight:800;}
+  .slink:hover{border-color:var(--gold2);background:var(--hover);}
+  .box{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:22px;margin-bottom:28px;}
+  .bhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;font-size:11px;font-weight:900;color:var(--gold2);letter-spacing:1.3px;}
+  .vid{position:relative;width:100%;padding-bottom:56.25%;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#000;margin-bottom:16px;}
+  .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;}
+  .rbtn{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);padding:14px;border-radius:14px;text-align:left;cursor:pointer;font-size:13px;}
+  .rbtn.active,.rbtn:hover{background:rgba(217,145,72,.24);border-color:var(--gold2);}
+  .rbtn small{display:block;color:var(--gold);font-size:10px;font-weight:800;margin-bottom:3px;}
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:18px;}
+  .copt{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:15px;cursor:pointer;}
+  .copt.sel{background:rgba(217,145,72,.24);border-color:var(--gold2);box-shadow:0 0 20px rgba(217,145,72,.25);}
+  .copt strong{display:block;font-size:14px;color:#fff;margin-bottom:4px;}
+  .copt span{font-size:12px;color:var(--gold2);font-weight:800;}
+  .cbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:16px;border-radius:14px;background:rgba(0,0,0,.65);border:1px solid var(--border);}
+  .ctot{font-size:24px;font-weight:900;color:var(--gold2);}
+  .search{display:flex;gap:8px;margin-bottom:16px;}
+  .search input{flex:1;background:rgba(0,0,0,.8);border:1px solid var(--border);border-radius:14px;padding:14px 18px;color:#fff;font-size:15px;outline:none;}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+  .tab{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:9px 16px;border-radius:25px;font-size:12px;font-weight:800;cursor:pointer;}
+  .tab.active{background:var(--gold);color:#000;border-color:var(--gold);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-bottom:40px;}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;}
+  .card:hover{border-color:var(--gold2);background:var(--hover);}
+  .card small{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1px;}
+  .card h3{font-size:19px;color:#fff;margin:8px 0 10px;}
+  .card p{font-size:13px;color:var(--muted);margin-bottom:18px;}
+  .cta{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#080604;text-decoration:none;padding:10px 18px;border-radius:10px;font-size:12px;font-weight:900;border:none;cursor:pointer;}
+  .orb{position:fixed;bottom:20px;right:20px;z-index:950;background:linear-gradient(135deg,#2b1d12,#090705);border:2px solid var(--gold);border-radius:50px;padding:12px 18px;display:flex;align-items:center;gap:10px;color:var(--gold2);font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 0 30px var(--glow);}
+  .ring{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff,var(--gold));box-shadow:0 0 12px var(--gold2);}
+  .chat{display:none;position:fixed;bottom:82px;right:20px;z-index:960;width:min(360px,calc(100vw - 32px));background:rgba(16,12,9,.97);border:1.5px solid var(--gold);border-radius:22px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.9);}
+  .chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:8px;}
+  .cmsgs{max-height:210px;overflow-y:auto;font-size:13px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px;}
+  .mbot{background:rgba(217,145,72,.14);border:1px solid var(--border);padding:10px 12px;border-radius:14px 14px 14px 4px;}
+  .musr{background:rgba(255,255,255,.08);padding:9px 12px;border-radius:14px 14px 4px 14px;color:var(--gold2);align-self:flex-end;}
+  .qchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+  .chip{background:rgba(217,145,72,.18);border:1px solid var(--border);color:var(--gold2);padding:5px 10px;border-radius:14px;font-size:11px;font-weight:700;cursor:pointer;}
+  .cinp{display:flex;gap:6px;}
+  .cinp input{flex:1;background:#000;border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:#fff;font-size:13px;outline:none;}
+  .modal{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:16px;}
+  .mbox{background:#140f0b;border:1.5px solid var(--gold);border-radius:22px;padding:26px;max-width:600px;width:100%;max-height:88vh;overflow-y:auto;}
+  .mbox label{display:block;font-size:12px;color:var(--gold2);font-weight:700;margin-top:8px;}
+  .mbox input,.mbox textarea{width:100%;background:#000;border:1px solid var(--border);border-radius:10px;padding:11px;color:#fff;margin:6px 0 12px;font-size:14px;}
+  footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--border);padding-top:26px;margin-top:44px;}
+  footer a,footer button{background:none;border:none;color:var(--gold2);text-decoration:underline;cursor:pointer;margin:0 8px;font-size:12px;}
 </style>
 </head>
-<body>
+<body oncontextmenu="return false;" ondragstart="return false;">
+<canvas id="bg"></canvas>
+
 <div class="wrap">
   <div class="nav">
-    <div class="status"><span class="dot"></span> KELLERKERN® ELITE OS</div>
+    <div class="status"><span class="dot"></span> KELLERKERN™ 3D SHIELD OS</div>
     <div class="nav-btns">
       <a href="#cinema" class="nbtn">🎬 KINO</a>
+      <a href="#konfig" class="nbtn">💎 ANGEBOT</a>
       <a href="#systeme" class="nbtn">⚡ SYSTEME</a>
       <button class="nbtn" onclick="openModal('app')">📱 APP</button>
-      <button class="nbtn" onclick="openBroadcast()">🔒 REEL ÜBERALL</button>
+      <button class="nbtn" onclick="openAdmin()">🔒 ADMIN</button>
     </div>
   </div>
 
   <div class="hero">
+    <div class="badge">ENCRYPTED 3D STUDIO &amp; AI ENTERPRISE ARCHITECTURE</div>
     <div class="logo">KK</div>
     <h1>KELLERKERN</h1>
-    <p>Kino-Trailer, KI-Video-Produktionen &amp; vollautomatische Unternehmens-Architektur für Konzerne, Webdesigner und Entscheider.</p>
+    <p>Lebendige 3D-Kino-Trailer, KI-Video-Produktionen &amp; vollautomatische Umsatz-Systeme für Konzerne, Webdesigner und Entscheider.</p>
+    <div class="acts">
+      <button class="cta-m" onclick="toggleAI(true)">🤖 MIT KELLERKERN KI SPRECHEN</button>
+      <a href="#konfig" class="cta-s">💎 PROJEKT &amp; PREIS BERECHNEN</a>
+    </div>
   </div>
 
-  <div class="box" id="cinema">
-    <div class="box-head"><span>🎬 KELLERKERN® IMAX CINEMA PREMIERE</span><span>4K • WIDESCREEN</span></div>
+  <div class="socials">
+    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="slink tilt">🎵 TikTok</a>
+    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="slink tilt">▶️ YouTube</a>
+    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="slink tilt">📸 Instagram</a>
+    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="slink tilt">🌐 Facebook</a>
+  </div>
+
+  <div class="box tilt" id="cinema">
+    <div class="bhead"><span>🎬 KELLERKERN™ 3D IMAX CINEMA PREMIERE</span><span>4K • DOLBY VISION</span></div>
     <div class="vid"><iframe id="yt" src="https://youtube.com" allowfullscreen></iframe></div>
     <div class="reels">
       <button class="rbtn active" onclick="setVid('R6MlUcmOul8',this)"><small>PREMIERE 01</small><strong>Sci-Fi &amp; VFX Cinema Master</strong></button>
@@ -75,8 +128,22 @@
     </div>
   </div>
 
-  <div class="box">
-    <div class="box-head"><span>📑 KELLERKERN® ANALYSEN &amp; VERGLEICHE</span><span>REDAKTION</span></div>
+  <div class="box tilt" id="konfig">
+    <div class="bhead"><span>💎 KELLERKERN™ INTERAKTIVER PROJEKT-KONFIGURATOR</span><span>LIVE-PREIS</span></div>
+    <div class="cgrid">
+      <div class="copt sel" data-p="1490" data-n="4K Kino-Trailer & VFX" onclick="togOpt(this)"><strong>🎬 4K Kino-Trailer &amp; VFX</strong><span>1.490 €</span></div>
+      <div class="copt" data-p="1990" data-n="KI-Vertrieb & CRM Autopilot" onclick="togOpt(this)"><strong>⚡ KI-Vertrieb &amp; CRM Autopilot</strong><span>1.990 €</span></div>
+      <div class="copt" data-p="2490" data-n="3D Web-Architektur & Funnel" onclick="togOpt(this)"><strong>🎨 3D Web-Architektur &amp; Funnel</strong><span>2.490 €</span></div>
+      <div class="copt" data-p="890" data-n="4-Kanal Social Autopilot" onclick="togOpt(this)"><strong>🚀 4-Kanal Social Autopilot</strong><span>890 €</span></div>
+    </div>
+    <div class="cbar">
+      <div><div style="font-size:11px;color:var(--muted);font-weight:800;">GESCHÄTZTER PROJEKTWERT</div><div class="ctot" id="tot">1.490 €</div></div>
+      <button class="cta-m" onclick="openInq()">UNVERBINDLICHES ANGEBOT ANFORDERN →</button>
+    </div>
+  </div>
+
+  <div class="box tilt">
+    <div class="bhead"><span>📑 KELLERKERN™ ANALYSEN &amp; VERGLEICHE</span><span>REDAKTION</span></div>
     <div class="reels">
       <button class="rbtn" onclick="openModal('art1')"><small>HOSTING &amp; CLOUD</small><strong>Enterprise Managed Hosting im Test →</strong></button>
       <button class="rbtn" onclick="openModal('art2')"><small>KI &amp; AUTOMATION</small><strong>Vertrieb &amp; CRM auf Autopilot →</strong></button>
@@ -97,66 +164,60 @@
   </div>
 
   <footer>
-    <p>© 2026 KELLERKERN® • Kontakt: Kellerkern.mail@gmail.com</p>
+    <p>© 2026 KELLERKERN™ • Protected Architecture • Kontakt: Kellerkern.mail@gmail.com</p>
     <p style="margin:6px 0;">* Hinweis: Ausgewählte KELLERKERN-Systemlösungen werden über geprüfte Partner-Infrastrukturen bereitgestellt (Affiliate-Links).</p>
-    <p><button onclick="openModal('imp')">Impressum</button> • <button onclick="openModal('dsgvo')">Datenschutz</button></p>
+    <p><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a> • <button onclick="openModal('imp')">Impressum</button> • <button onclick="openModal('dsgvo')">Datenschutz</button></p>
   </footer>
+</div>
+
+<div class="orb" onclick="toggleAI()"><span class="ring"></span><span>KELLERKERN AI LIVE</span></div>
+
+<div class="chat" id="aiChat">
+  <div class="chead">
+    <strong style="color:var(--gold2);font-size:13px;">🤖 KELLERKERN™ AI Concierge</strong>
+    <div style="display:flex;gap:8px;"><button class="nbtn" id="vBtn" onclick="togVoice()">🔊</button><button class="nbtn" onclick="toggleAI(false)">✕</button></div>
+  </div>
+  <div class="cmsgs" id="cmsgs"><div class="mbot">Willkommen bei KELLERKERN™. Wie darf ich dein Projekt heute skalieren?</div></div>
+  <div class="qchips">
+    <button class="chip" onclick="askAI('Kino-Trailer')">🎬 Kino-Trailer</button>
+    <button class="chip" onclick="askAI('Preise')">💎 Preise</button>
+    <button class="chip" onclick="askAI('KI-Systeme')">⚡ KI-Systeme</button>
+  </div>
+  <div class="cinp"><input type="text" id="aiInp" placeholder="Frage an KELLERKERN AI..." onkeydown="if(event.key==='Enter')sendAI()"><button class="cta" onclick="sendAI()">➤</button></div>
 </div>
 
 <div class="modal" id="modal">
   <div class="mbox">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3 id="mTitle" style="color:var(--gold2);"></h3>
-      <button class="nbtn" onclick="document.getElementById('modal').style.display='none'">✕</button>
-    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h3 id="mTitle" style="color:var(--gold2);"></h3><button class="nbtn" onclick="document.getElementById('modal').style.display='none'">✕</button></div>
     <div id="mBody" style="font-size:14px;color:var(--text);"></div>
   </div>
 </div>
 
 <script>
-  const MODALS = {
-    app: { t: "📱 KELLERKERN® iPhone App installieren", b: "<p>Tippe unten in Safari/Chrome auf das <strong>Teilen-Symbol</strong> (Viereck mit Pfeil) und wähle <strong>„Zum Home-Bildschirm“</strong>. Sofort erscheint KELLERKERN als eigene App auf deinem iPhone.</p>" },
-    art1: { t: "Enterprise Managed Cloud Hosting im Test", b: "<p>Schnelle Ladezeiten unter 500ms, isolierte Server-Container und tägliche Backups sind für Agenturen und Webdesigner entscheidend. Hochspezialisierte Cloud-Hoster bieten genau diese Enterprise-Architektur.</p>" },
-    art2: { t: "Vertrieb & CRM vollautomatisch skalieren", b: "<p>Moderne All-in-One CRM- und Funnel-Systeme verbinden Landingpages, E-Mail-Marketing und KI-Terminbuchung in einer einzigen Plattform.</p>" },
-    art3: { t: "KI-Filmproduktion & Voice-Synthese", b: "<p>Durch 21:9 Keyframes, moderne Video-KI und mehrsprachige Studio-Stimmen entstehen heute hochprofessionelle Trailer für YouTube, TikTok und Instagram.</p>" },
-    imp: { t: "Impressum (§ 5 DDG)", b: "<p><strong>KELLERKERN Redaktion</strong><br>Inhaber: [Dein Name]<br>Anschrift: [Deine Straße, PLZ Ort]<br>E-Mail: Kellerkern.mail@gmail.com</p>" },
-    dsgvo: { t: "Datenschutzerklärung", b: "<p>Diese Webseite nutzt Affiliate-Partnerlinks. Beim Klick auf einen Partnerlink wird zur Zuordnung der Vermittlung ein Cookie beim Anbieter gesetzt. Kontakt: Kellerkern.mail@gmail.com</p>" }
-  };
-
-  const DATA = [
-    { cat:"Cinema & Studio", title:"KELLERKERN Blockbuster Trailer Studio", desc:"Epische Kino-Trailer, 8K-Visuals & Sounddesign für YouTube, TikTok und Konzerne.", url:"#cinema" },
-    { cat:"Cinema & Studio", title:"KELLERKERN AI Avatar & Presenter Studio", desc:"Fotorealistische KI-Moderatoren und mehrsprachige Video-Produktionen.", url:"#cinema" },
-    { cat:"Cinema & Studio", title:"KELLERKERN Studio Voice & Dubbing AI", desc:"Markante Kino-Trailer-Stimmen und Synchronisation in über 40 Sprachen.", url:"#cinema" },
-    { cat:"KI & Automation", title:"KELLERKERN All-in-One Business OS", desc:"Komplettes Betriebssystem für Funnels, E-Mail-Marketing und Kurse.", url:"https://systeme.io" },
-    { cat:"KI & Automation", title:"KELLERKERN Enterprise CRM & KI-Pipeline", desc:"Vollautomatische Vertriebs-Pipelines, Termine und KI-Follow-ups.", url:"#cinema" },
-    { cat:"KI & Automation", title:"KELLERKERN Workflow & 4-Channel Autopilot", desc:"Verbindet deine Webseite automatisch mit YouTube, TikTok, Instagram & Facebook.", url:"https://make.com" },
-    { cat:"Web-Architektur", title:"KELLERKERN Ultra-Speed Cloud Hosting", desc:"High-Speed Managed Hosting mit globalem CDN und maximaler Sicherheit.", url:"#cinema" },
-    { cat:"Web-Architektur", title:"KELLERKERN Visual Web-Builder Pro", desc:"Pixelgenaues Webdesign-System für Agenturen und Profi-Webdesigner.", url:"#cinema" },
-    { cat:"Kapital & Vorteile", title:"KELLERKERN Digital Asset & Wealth Suite", desc:"Zugang zu globalen Digitalmärkten, ETFs und automatisierten Sparstrategien.", url:"#cinema" },
-    { cat:"Kapital & Vorteile", title:"KELLERKERN Energie-, Finanz- & Streaming-Deals", desc:"Sofortige Tarif-Optimierung für Strom, Konten, Versicherungen & Live-Sport.", url:"#cinema" }
-  ];
-
-  let curCat = 'all';
-  function openModal(k) { document.getElementById('mTitle').innerText = MODALS[k].t; document.getElementById('mBody').innerHTML = MODALS[k].b; document.getElementById('modal').style.display = 'flex'; }
-  function openBroadcast() {
-    if (prompt("Admin-PIN:") !== "2026") return;
-    document.getElementById('mTitle').innerText = "🔒 REEL ÜBERALL BROADCAST";
-    document.getElementById('mBody').innerHTML = `<label>Make.com Webhook-URL</label><input id="wh" placeholder="https://make.com..."><label>Video-MP4 Link</label><input id="vu" placeholder="https://..."><label>Titel & Hashtags</label><textarea id="vc" rows="2"></textarea><button class="cta" style="width:100%;border:none;cursor:pointer;" onclick="sendHook()">🚀 AUF TIKTOK, INSTA, YT & FB SENDEN</button><p id="st" style="margin-top:10px;color:var(--green);"></p>`;
-    document.getElementById('modal').style.display = 'flex';
+document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C'].includes(e.key))||(e.ctrlKey&&['u','U','s','S'].includes(e.key))){e.preventDefault();}});
+const HASH="5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5";
+async function sha256(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");}
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let pts=[],ms={x:null,y:null};
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}window.onresize=rsz;rsz();
+window.onmousemove=e=>{ms.x=e.x;ms.y=e.y;};
+window.ontouchmove=e=>{if(e.touches&&e.touches[0]){ms.x=e.touches[0].clientX;ms.y=e.touches[0].clientY;}};
+for(let i=0;i<55;i++)pts.push({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,s:Math.random()*2+1});
+function anim(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  const g=cx.createRadialGradient(cv.width*.5,0,20,cv.width*.5,0,cv.height*.85);
+  g.addColorStop(0,'rgba(217,145,72,.22)');g.addColorStop(1,'rgba(3,2,2,0)');cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height);
+  for(let i=0;i<pts.length;i++){
+    let p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;
+    cx.beginPath();cx.arc(p.x,p.y,p.s,0,Math.PI*2);cx.fillStyle='rgba(255,226,184,.75)';cx.fill();
+    for(let j=i+1;j<pts.length;j++){let p2=pts[j],d=Math.hypot(p.x-p2.x,p.y-p2.y);if(d<130){cx.beginPath();cx.strokeStyle=`rgba(217,145,72,${.28*(1-d/130)})`;cx.lineWidth=.8;cx.moveTo(p.x,p.y);cx.lineTo(p2.x,p2.y);cx.stroke();}}
+    if(ms.x&&ms.y){let md=Math.hypot(p.x-ms.x,p.y-ms.y);if(md<160){cx.beginPath();cx.strokeStyle=`rgba(255,226,184,${.45*(1-md/160)})`;cx.moveTo(p.x,p.y);cx.lineTo(ms.x,ms.y);cx.stroke();}}
   }
-  async function sendHook() {
-    const h = document.getElementById('wh').value; if(!h) return;
-    await fetch(h,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({video:document.getElementById('vu').value,text:document.getElementById('vc').value})});
-    document.getElementById('st').innerText = "✓ Gesendet!";
-  }
-  function setVid(id, b) { document.querySelectorAll('.rbtn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.getElementById('yt').src="https://youtube.com"+id+"?autoplay=1&rel=0"; }
-  function setCat(c, b) { curCat=c; document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); b.classList.add('active'); render(); }
-  function render() {
-    const q = document.getElementById('q').value.toLowerCase();
-    document.getElementById('grid').innerHTML = DATA.filter(x=>(curCat==='all'||x.cat===curCat)&&(x.title.toLowerCase().includes(q)||x.desc.toLowerCase().includes(q)))
-      .map(x=>`<div class="card"><div><small>${x.cat.toUpperCase()}</small><h3>${x.title}</h3><p>${x.desc}</p></div><div><a href="${x.url}" target="_blank" class="cta">JETZT STARTEN →</a></div></div>`).join('');
-  }
-  render();
-</script>
-</body>
-</html>
+  requestAnimationFrame(anim);
+}anim();
+function tilt(){document.querySelectorAll('.tilt').forEach(el=>{el.onmousemove=e=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;el.style.setProperty('--mx',(x/r.width*100)+'%');el.style.setProperty('--my',(y/r.height*100)+'%');el.style.transform=`perspective(900px) rotateX(${((y/r.height)-.5)*-7}deg) rotateY(${((x/r.width)-.5)*7}deg)`;};el.onmouseleave=()=>{el.style.transform='perspective(900px) rotateX(0) rotateY(0)';};});}
+let vOn=true;
+function togVoice(){vOn=!vOn;document.getElementById('vBtn').innerText=vOn?'🔊':'🔇';}
+function speak(t){if(!vOn||!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';speechSynthesis.speak(u);}
+function toggleAI(f){const b=document.getElementById('aiChat'),s=typeof f==='boolean'?f:b.style.display!=='block';b.style.display=s?'block':'none';if(s)speak("Willkommen bei KELLERKERN. Wie darf ich dein Projekt skalieren?");}
+function askAI(q){document.getElementById('aiInp').value=q;sendAI();}
+function sendAI(){
