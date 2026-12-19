@@ -63,7 +63,8 @@
 <div class="wrap">
   <div class="hero">
     <div class="emblem">KK</div>
-    <h1>KELLERKERN</h1>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:4px;"><button id="langBtn" onclick="cycleLang()" style="background:rgba(217,145,72,.16);border:1px solid var(--border);color:var(--gold2);padding:6px 13px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;">🌍 🇩🇪 DE</button></div>
+  <h1>KELLERKERN</h1>
     <div class="sub">ARCHITEKTUR FÜR VOLLAUTOMATISCHES WACHSTUM</div>
 
     <div class="socials">
@@ -197,6 +198,32 @@ function importBulk(){
   localStorage.setItem('kk_p21',JSON.stringify(PARTNERS));renderCats();renderPartners();alert(added+" Partner freigeschaltet!");document.getElementById('modal').style.display='none';
 }
 playReel(0);renderCats();renderPartners();
+async function askAI(){
+  const i=document.getElementById('cinp'),t=i.value.trim();if(!t)return;
+  const m=document.getElementById('msgs');m.innerHTML+='<div class="m-me">'+t+'</div>';i.value='';
+  document.getElementById('q').value=t;renderPartners();
+  const id='ai_'+Date.now();m.innerHTML+='<div class="m-ai" id="'+id+'">Denke nach...</div>';m.scrollTop=m.scrollHeight;
+  try{
+    const sys="Du bist KELLERKERN AI, ein weltklasse KI-Concierge. Antworte kurz und hilfreich auf Deutsch. Wenn passend, empfehle Systeme wie Systeme.io, FunnelCockpit, GoHighLevel, KlickTipp, Skool oder Coachy.";
+    const r=await fetch("https://pollinations.ai"+encodeURIComponent(sys+"\nNutzer: "+t));
+    const ans=await r.text();
+    document.getElementById(id).innerText=ans;speak(ans);
+  }catch(e){document.getElementById(id).innerText="Verbindung kurz unterbrochen.";}
+  m.scrollTop=m.scrollHeight;
+}
+const LANGS=[
+  {c:'de',l:'🌍 🇩🇪 DE',sub:'ARCHITEKTUR FÜR VOLLAUTOMATISCHES WACHSTUM',ph:'Sprich oder suche nach KI, Funnels, Investment...',btn:'LÖSUNG FINDER'},
+  {c:'en',l:'🌍 🇺🇸 EN',sub:'ARCHITECTURE FOR FULLY AUTOMATED GROWTH',ph:'Speak or search for AI, Funnels, Investment...',btn:'SOLUTION FINDER'},
+  {c:'tr',l:'🌍 🇹🇷 TR',sub:'TAM OTOMATİK BÜYÜME MİMARİSİ',ph:'Yapay Zeka, Funnel veya Yatırım ara...',btn:'ÇÖZÜM BULUCU'},
+  {c:'fr',l:'🌍 🇫🇷 FR',sub:'ARCHITECTURE POUR UNE CROISSANCE AUTOMATISÉE',ph:'Parlez ou recherchez IA, Funnels, Investissement...',btn:'TROUVER'},
+  {c:'es',l:'🌍 🇪🇸 ES',sub:'ARQUITECTURA PARA EL CRECIMIENTO AUTOMÁTICO',ph:'Habla o busca IA, Embudos, Inversión...',btn:'BUSCADOR IA'},
+  {c:'ar',l:'🌍 🇸🇦 AR',sub:'هندسة النمو الآلي الكامل',ph:'تحدث أو ابحث عن الذكاء الاصطناعي...',btn:'مكتشف الحلول'}
+];
+let lIdx=Math.max(0,LANGS.findIndex(x=>(navigator.language||'de').toLowerCase().startsWith(x.c)));
+function applyLang(){const L=LANGS[lIdx];document.getElementById('langBtn').innerText=L.l;document.querySelector('.sub').innerText=L.sub;document.getElementById('q').placeholder=L.ph;document.querySelector('.find-btn').innerText=L.btn;}
+function cycleLang(){lIdx=(lIdx+1)%LANGS.length;applyLang();}
+applyLang();
+
 </script>
 </body>
 </html>
