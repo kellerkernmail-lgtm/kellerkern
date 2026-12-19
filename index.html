@@ -989,6 +989,13 @@
     newSend.addEventListener("click", smartAiReply);
     aiInput.addEventListener("keydown", e => { if (e.key === "Enter") smartAiReply(); });
   })();
+  const sBox = document.getElementById("kk-search-input");
+  sBox.style.fontSize = "16px";
+  sBox.addEventListener("focus", () => {
+    setTimeout(() => {
+      document.querySelector(".kk-search-box").scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 150);
+  });
 
 </script>
 </body>
