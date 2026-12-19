@@ -235,3 +235,10 @@ function addReel(){
 }
 function importBulk(){
   const lines=document.getElementById('bulk').value.split('\n');let added=0;
+  lines.forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length>=4){PARTNERS.unshift({c:p[0],t:p[1],d:p[2],u:p[3]});added++;}});
+  localStorage.setItem('kk_p21',JSON.stringify(PARTNERS));renderCats();renderPartners();alert(added+" Partner freigeschaltet!");document.getElementById('modal').style.display='none';
+}
+playReel(0);renderCats();renderPartners();
+</script>
+</body>
+</html>
