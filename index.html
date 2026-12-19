@@ -354,7 +354,80 @@
     const q = document.getElementById("kk-search-input").value.trim().toLowerCase();
     document.querySelectorAll(".kk-cat-card").forEach(c => c.classList.remove("active"));
     activeCategory = "";
-  const KK_CINEMA_VIDEOS = new Array(
+    if (!q) { document.getElementById("kk-results-section").style.display = "none"; return; }
+    const filtered = getPartners().filter(p =>
+      p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)
+    );
+    renderPartners(filtered, 'Lösung Finder: "' + q + '"');
+  }
+
+  function triggerSolutionFinder() {
+    const q = document.getElementById("kk-search-input").value.trim();
+    if (!q) { renderPartners(getPartners(), "Alle KELLERKERN™ Partner-Systeme"); } else { handleSearchInput(); }
+  }
+
+  function resetResults() {
+    activeCategory = "";
+    document.querySelectorAll(".kk-cat-card").forEach(c => c.classList.remove("active"));
+    document.getElementById("kk-search-input").value = "";
+    document.getElementById("kk-results-section").style.display = "none";
+  }
+
+  function initLanguages() {
+    const menu = document.getElementById("kk-lang-menu");
+    menu.innerHTML = "";
+    KK_LANGUAGES.forEach(lang => {
+      const btn = document.createElement("button");
+      btn.className = "kk-lang-item";
+      btn.innerHTML = `<span>${lang.flag}</span><span>${lang.name} (${lang.code})</span>`;
+      btn.onclick = () => applyLanguage(lang.code);
+      menu.appendChild(btn);
+    });
+    const browserLang = (navigator.language || "de").slice(0, 2).toUpperCase();
+    applyLanguage(KK_LANGUAGES.find(l => l.code === browserLang) ? browserLang : "DE");
+  }
+
+  function toggleLangMenu() { document.getElementById("kk-lang-menu").classList.toggle("open"); }
+
+  function applyLanguage(code) {
+    const lang = KK_LANGUAGES.find(l => l.code === code) || KK_LANGUAGES.at(0);
+    document.getElementById("current-flag-badge").innerHTML = `<span style="font-size:14px;">${lang.flag}</span><span>${lang.code}</span>`;
+    document.getElementById("kk-subtitle").textContent = lang.subtitle;
+    document.getElementById("kk-search-input").placeholder = lang.placeholder;
+    document.getElementById("kk-finder-btn").textContent = lang.finder;
+    document.getElementById("kk-lang-menu").classList.remove("open");
+  }
+
+  function initCosmos() {
+    const canvas = document.getElementById("cosmos-canvas");
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0;
+    let stars = new Array();
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      stars = Array.from({ length: 110 }, () => ({
+        x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.5 + 0.3,
+        a: Math.random(), s: (Math.random() - 0.5) * 0.015, gold: Math.random() > 0.55
+      }));
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (const st of stars) {
+        st.a += st.s;
+        if (st.a <= 0.1 || st.a >= 1) st.s *= -1;
+        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fillStyle = st.gold ? `rgba(246, 213, 142, ${st.a})` : `rgba(255, 255, 255, ${st.a * 0.85})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+    const KK_CINEMA_VIDEOS = new Array(
     { title: "Premiere 01 • 4K Sci-Fi & VFX Trailer", id: "LXb3EKWsInQ" },
     { title: "Premiere 02 • 3D Animation & Sound Showcase", id: "aqz-KE-bpKQ" },
     { title: "Premiere 03 • Wealth & Enterprise Future", id: "ScMzIvxBSi4" }
