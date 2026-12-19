@@ -64,7 +64,8 @@
   <div class="hero">
     <div class="emblem">KK</div>
       <div style="display:flex;justify-content:flex-end;margin-bottom:4px;"><button id="langBtn" onclick="cycleLang()" style="background:rgba(217,145,72,.16);border:1px solid var(--border);color:var(--gold2);padding:6px 13px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;">🌍 🇩🇪 DE</button></div>
-  <h1>KELLERKERN</h1>
+ <div style="display:flex;justify-content:center;margin-bottom:12px;"><select id="langSel" onchange="setLang(this.value)" style="background:rgba(217,145,72,.2);border:1.5px solid var(--gold);color:var(--gold2);padding:9px 18px;border-radius:24px;font-size:14px;font-weight:900;cursor:pointer;outline:none;"><option value="0">🌍 🇩🇪 DEUTSCHLAND ▾</option><option value="1">🌍 🇺🇸 ENGLISH ▾</option><option value="2">🌍 🇹🇷 TÜRKÇE ▾</option><option value="3">🌍 🇫🇷 FRANÇAIS ▾</option><option value="4">🌍 🇪🇸 ESPAÑOL ▾</option><option value="5">🌍 🇸🇦 ARABIC ▾</option></select></div>
+ <h1>KELLERKERN</h1>
     <div class="sub">ARCHITEKTUR FÜR VOLLAUTOMATISCHES WACHSTUM</div>
 
     <div class="socials">
@@ -223,6 +224,25 @@ let lIdx=Math.max(0,LANGS.findIndex(x=>(navigator.language||'de').toLowerCase().
 function applyLang(){const L=LANGS[lIdx];document.getElementById('langBtn').innerText=L.l;document.querySelector('.sub').innerText=L.sub;document.getElementById('q').placeholder=L.ph;document.querySelector('.find-btn').innerText=L.btn;}
 function cycleLang(){lIdx=(lIdx+1)%LANGS.length;applyLang();}
 applyLang();
+function playReel(i){rIdx=i%REELS.length;renderReels();const id=REELS[rIdx].id;document.getElementById('streamFrame').src="https://youtube.com"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&rel=0";}
+playReel(0);
+function setLang(v){lIdx=parseInt(v);const L=LANGS[lIdx];document.querySelector('.sub').innerText=L.sub;document.getElementById('q').placeholder=L.ph;document.querySelector('.find-btn').innerText=L.btn;}
+async function askAI(){
+  const i=document.getElementById('cinp'),t=i.value.trim();if(!t)return;
+  const m=document.getElementById('msgs');m.innerHTML+='<div class="m-me">'+t+'</div>';i.value='';
+  document.getElementById('q').value=t;const res=renderPartners();
+  let ans="";
+  if(res.length){ans="Für deine Anfrage empfehle ich dir "+res[0].t+": "+res[0].d;}
+  else{
+    try{
+      const qClean=t.replace(/^(was ist|wer ist|wie heißt die hauptstadt von|erkläre)\s+/i,"").replace(/\?/g,"").trim();
+      const w=await fetch("https://wikipedia.org"+encodeURIComponent(qClean));
+      const j=await w.json();
+      ans=j.extract?j.extract.split('. ').slice(0,2).join('. ')+'.':"Willkommen bei KELLERKERN™! Nutze unseren Lösungs-Finder für Systeme.io, FunnelCockpit, GoHighLevel, KlickTipp, Skool oder Coachy.";
+    }catch(e){ans="Willkommen bei KELLERKERN™! Frag mich nach KI-Systemen, Funnels oder deinen Partnern.";}
+  }
+  m.innerHTML+='<div class="m-ai">'+ans+'</div>';m.scrollTop=m.scrollHeight;speak(ans);
+}
 
 </script>
 </body>
