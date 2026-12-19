@@ -1,311 +1,711 @@
+<!-- ==================== BLOCK 1 VON 4 ==================== -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="KELLERKERN">
-<title>KELLERKERN™ — Weltmarke & Lösungs-Zentrale</title>
-<style>
-  :root{--bg:#060504;--card:#110e0b;--card2:#1a1510;--gold:#d99148;--gold2:#ffe5be;--border:rgba(217,145,72,.32);--text:#fcf9f4;--muted:#9e9285;}
-  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;}
-  body{background:radial-gradient(circle at 50% 0%,#1d1309 0%,#060504 55%,#030202 100%);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.45;}
-  #universe{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
-  .wrap{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:16px 16px 110px;}
-  .top-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;}
-  .top-badges{display:flex;flex-direction:column;gap:7px;align-items:flex-start;}
-  .t-pill{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:1.2px;padding:6px 12px;border-radius:20px;text-decoration:none;cursor:pointer;}
-  .t-pill.studio{background:linear-gradient(135deg,#b87430,#7a4918);color:#fff;border:none;}
-  .lang-box{background:rgba(18,14,10,.92);border:1px solid var(--border);color:#fff;padding:7px 11px;border-radius:14px;font-size:12px;font-weight:800;cursor:pointer;outline:none;}
-  .hero{text-align:center;margin-bottom:22px;}
-  .kk-hex{width:76px;height:84px;margin:0 auto 14px;background:linear-gradient(145deg,#d99148,#6b4119);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);padding:2.5px;display:flex;align-items:center;justify-content:center;animation:lev 5s ease-in-out infinite;}
-  .kk-hex-in{width:100%;height:100%;background:linear-gradient(160deg,#1c140d,#080604);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--gold2);}
-  @keyframes lev{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
-  h1{font-size:clamp(28px,6vw,44px);font-weight:900;letter-spacing:7px;background:linear-gradient(180deg,#fff 0%,var(--gold2) 60%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px;}
-  .sub{font-size:10px;letter-spacing:2.8px;color:var(--muted);font-weight:700;margin-bottom:18px;}
-  .socials{display:flex;justify-content:center;gap:14px;margin-bottom:20px;}
-  .soc-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.2s;box-shadow:0 8px 20px rgba(0,0,0,.6);}
-  .soc-icon:hover{transform:translateY(-3px) scale(1.06);}
-  .yt{background:#ff0000;} .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%);} .tt{background:#111;border:1px solid rgba(255,255,255,.18);} .fb{background:#1877f2;}
-  .ai-bar{display:flex;align-items:center;gap:6px;background:rgba(14,11,8,.95);border:1.5px solid var(--border);border-radius:34px;padding:5px 5px 5px 16px;margin-bottom:16px;}
-  .ai-bar input{flex:1;background:none;border:none;color:#fff;font-size:13px;outline:none;min-width:0;}
-  .mic-btn{background:rgba(217,145,72,.15);border:1px solid var(--border);color:var(--gold2);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:14px;flex-shrink:0;}
-  .find-btn{background:linear-gradient(135deg,#e09a52,#b56d28);color:#080502;border:none;padding:11px 16px;border-radius:26px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap;}
-  .match-card{display:none;background:rgba(217,145,72,.15);border:1.5px solid var(--gold);border-radius:18px;padding:16px;text-align:left;margin-bottom:18px;}
-  .cat-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px;}
-  .tile{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px;cursor:pointer;transition:.2s;text-align:left;}
-  .tile:hover,.tile.active{border-color:var(--gold2);background:var(--card2);}
-  .tile-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
-  .tile-badge{background:rgba(217,145,72,.15);border:1px solid var(--border);color:var(--gold2);font-size:10px;font-weight:800;padding:3px 9px;border-radius:12px;}
-  .tile h3{font-size:14px;color:#fff;margin-bottom:4px;}
-  .tile p{font-size:11px;color:var(--muted);}
-  .cinema-deck{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:15px;margin-bottom:22px;}
-  .deck-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
-  .frame-wrap{position:relative;padding-bottom:56.25%;border-radius:12px;overflow:hidden;background:#000;}
-  .frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
-  .reel-strip{display:flex;gap:8px;overflow-x:auto;padding-top:10px;}
-  .r-pill{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;}
-  .r-pill.active{background:rgba(217,145,72,.28);border-color:var(--gold2);color:var(--gold2);}
-  .partner-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:32px;}
-  .p-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;}
-  .p-card small{color:var(--gold);font-size:10px;font-weight:900;}
-  .p-card h4{font-size:15px;margin:4px 0 6px;color:#fff;}
-  .p-card p{font-size:12px;color:var(--muted);margin-bottom:12px;}
-  .launch-btn{display:block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#080502;text-decoration:none;padding:9px 14px;border-radius:11px;font-size:11px;font-weight:900;text-align:center;}
-  .ai-orb{position:fixed;bottom:18px;right:18px;z-index:90;background:linear-gradient(145deg,#2e1f13,#090705);border:2px solid var(--gold);border-radius:50px;padding:12px 18px;color:var(--gold2);font-size:12px;font-weight:900;cursor:pointer;}
-  .ai-drawer{display:none;position:fixed;top:14px;left:14px;right:14px;max-width:440px;margin:0 auto;z-index:999;background:rgba(14,11,8,.98);border:1.5px solid var(--gold);border-radius:22px;padding:16px;}
-  .msg-box{max-height:175px;overflow-y:auto;font-size:13px;margin:10px 0;display:flex;flex-direction:column;gap:8px;}
-  .m-ai{background:rgba(217,145,72,.15);padding:9px 12px;border-radius:12px;}
-  .m-me{background:rgba(255,255,255,.08);padding:8px 12px;border-radius:12px;align-self:flex-end;color:var(--gold2);}
-  .modal{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:16px;}
-  .m-panel{background:#120e0a;border:1.5px solid var(--gold);border-radius:22px;padding:22px;max-width:520px;width:100%;max-height:86vh;overflow-y:auto;}
-  .m-panel input,.m-panel textarea{width:100%;background:#050403;border:1px solid var(--border);border-radius:11px;padding:10px;color:#fff;margin:6px 0 12px;font-size:13px;}
-  footer{text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--border);padding-top:18px;}
-  footer button{background:none;border:none;color:var(--gold2);text-decoration:underline;cursor:pointer;margin:0 6px;font-size:11px;}
-</style>
-</head>
-<body oncontextmenu="return false;">
-<canvas id="universe"></canvas>
-
-<div class="wrap">
-  <div class="top-row">
-    <div class="top-badges">
-      <span class="t-pill">KELLERKERN OFFICIAL</span>
-      <button class="t-pill studio" onclick="document.getElementById('cinema').scrollIntoView({behavior:'smooth'})">🎬 KELLERKERN STUDIO</button>
-    </div>
-    <select id="langSel" class="lang-box" onchange="setLang(this.value)">
-      <option value="de">🌍 🇩🇪 DE ▾</option>
-      <option value="en">🌍 🇺🇸 EN ▾</option>
-      <option value="tr">🌍 🇹🇷 TR ▾</option>
-      <option value="fr">🌍 🇫🇷 FR ▾</option>
-      <option value="es">🌍 🇪🇸 ES ▾</option>
-      <option value="it">🌍 🇮🇹 IT ▾</option>
-      <option value="pt">🌍 🇵🇹 PT ▾</option>
-      <option value="nl">🌍 🇳🇱 NL ▾</option>
-      <option value="pl">🌍 🇵🇱 PL ▾</option>
-      <option value="ru">🌍 🇷🇺 RU ▾</option>
-      <option value="uk">🌍 🇺🇦 UK ▾</option>
-      <option value="ar">🌍 🇸🇦 AR ▾</option>
-      <option value="zh">🌍 🇨🇳 ZH ▾</option>
-      <option value="ja">🌍 🇯🇵 JA ▾</option>
-      <option value="ko">🌍 🇰🇷 KO ▾</option>
-      <option value="hi">🌍 🇮🇳 HI ▾</option>
-      <option value="sv">🌍 🇸🇪 SV ▾</option>
-      <option value="el">🌍 🇬🇷 EL ▾</option>
-      <option value="ro">🌍 🇷🇴 RO ▾</option>
-      <option value="hr">🌍 🇭🇷 HR ▾</option>
-    </select>
-  </div>
-
-  <div class="hero">
-    <div class="kk-hex"><div class="kk-hex-in">KK</div></div>
-    <h1>KELLERKERN</h1>
-    <div class="sub" id="subTxt">WELTMARKE &amp; LÖSUNGS-ZENTRALE</div>
-
-    <div class="socials">
-      <a href="https://youtube.com" target="_blank" rel="noopener" class="soc-icon yt" aria-label="YouTube"><svg width="24" height="24" fill="#fff" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
-      <a href="https://instagram.com" target="_blank" rel="noopener" class="soc-icon ig" aria-label="Instagram"><svg width="24" height="24" fill="#fff" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg></a>
-      <a href="https://tiktok.com" target="_blank" rel="noopener" class="soc-icon tt" aria-label="TikTok"><svg width="22" height="22" fill="#fff" viewBox="0 0 24 24"><path d="M19.6 6.7A4.8 4.8 0 0 1 15 2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.3V8.8a8.2 8.2 0 0 0 4.6 1.4V6.7z"/></svg></a>
-      <a href="https://facebook.com" target="_blank" rel="noopener" class="soc-icon fb" aria-label="Facebook"><svg width="24" height="24" fill="#fff" viewBox="0 0 24 24"><path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.4c0 .7.6 1.3 1.3 1.3h11.5v-9.3H9.7v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1v3.3h-1.9c-1.5 0-1.8.7-1.8 1.8v2.3h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3c0-.7-.6-1.3-1.3-1.3z"/></svg></a>
-    </div>
-
-    <div class="ai-bar">
-      <input id="q" placeholder="Wonach suchst du weltweit?" onkeyup="runFind()">
-      <button class="mic-btn" onclick="startMic('q')" title="Sprachsteuerung">🎙️</button>
-      <button class="find-btn" id="findBtn" onclick="runFind(true)">LÖSUNG FINDER</button>
-    </div>
-    <div class="match-card" id="matchBox"></div>
-  </div>
-
-  <div class="cat-tiles" id="catTiles"></div>
-  <div class="partner-grid" id="plist"></div>
-
-  <div class="cinema-deck" id="cinema">
-    <div class="deck-head">
-      <strong style="font-size:11px;color:var(--gold2);letter-spacing:1.4px;">🎬 KELLERKERN™ STUDIO &amp; 24/7 REELS</strong>
-      <button class="t-pill" onclick="nextReel()">⏭️ NÄCHSTES</button>
-    </div>
-    <div class="frame-wrap"><iframe id="streamFrame" src="about:blank" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
-    <div class="reel-strip" id="reelStrip"></div>
-  </div>
-
-  <footer>
-    <p>© 2026 KELLERKERN™ • Weltmarke &amp; Lösungs-Zentrale • Kontakt: Kellerkern.mail@gmail.com</p>
-    <p style="margin:6px 0;">* Hinweis: Ausgewählte Partnerlinks können eine Provision vergüten.</p>
-    <p><button onclick="openInfo('app')">📲 App auf Startbildschirm</button> • <button onclick="openAdmin()">🔒 Command Center</button> • <button onclick="openInfo('imp')">Impressum</button> • <button onclick="openInfo('dsgvo')">Datenschutz</button></p>
-  </footer>
-</div>
-
-<button class="ai-orb" onclick="toggleChat()">🎙️ KELLERKERN AI</button>
-<div class="ai-drawer" id="chat">
-  <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:var(--gold2);font-size:13px;">🤖 KELLERKERN™ Lösungs-Concierge</strong><button onclick="toggleChat()" style="background:none;border:none;color:#fff;cursor:pointer;">✕</button></div>
-  <div class="msg-box" id="msgs"><div class="m-ai">Willkommen bei KELLERKERN™. Was ist dein wichtigstes Ziel: KI &amp; Automation, Business &amp; Wachstum, Finanzen oder Online-Kurse?</div></div>
-  <div style="display:flex;gap:6px;"><input id="cinp" style="flex:1;background:#000;border:1px solid var(--border);border-radius:12px;padding:9px;color:#fff;" placeholder="Frag oder antworte..." onkeydown="if(event.key==='Enter')askAI()"><button class="mic-btn" onclick="startMic('cinp')">🎙️</button><button class="find-btn" onclick="askAI()">➤</button></div>
-</div>
-
-<div class="modal" id="modal"><div class="m-panel"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><h3 id="mt" style="color:var(--gold2);"></h3><button onclick="document.getElementById('modal').style.display='none'" style="background:none;border:none;color:#fff;cursor:pointer;">✕</button></div><div id="mb" style="font-size:13px;"></div></div></div>
-<script>
-const cv=document.getElementById('universe'),cx=cv.getContext('2d');let stars=[];
-function rsz(){cv.width=innerWidth;cv.height=innerHeight;}window.onresize=rsz;rsz();
-for(let i=0;i<130;i++)stars.push({x:(Math.random()-.5)*cv.width*2,y:(Math.random()-.5)*cv.height*2,z:Math.random()*cv.width,g:Math.random()>.35});
-function loop(){
-  cx.clearRect(0,0,cv.width,cv.height);
-  const w=cv.width/2,h=cv.height/2;
-  stars.forEach(s=>{
-    s.z-=1.1;if(s.z<=1){s.x=(Math.random()-.5)*cv.width*2;s.y=(Math.random()-.5)*cv.height*2;s.z=cv.width;}
-    const sx=(s.x/s.z)*w+w,sy=(s.y/s.z)*h+h,r=Math.max(.4,(1-s.z/cv.width)*2.5);
-    if(sx>0&&sx<cv.width&&sy>0&&sy<cv.height){
-      cx.beginPath();cx.arc(sx,sy,r,0,Math.PI*2);
-      cx.fillStyle=s.g?"rgba(255,225,180,"+(1-s.z/cv.width)+")":"rgba(255,255,255,"+((1-s.z/cv.width)*.7)+")";
-      cx.fill();
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KELLERKERN™ — Weltmarke & Lösungs-Zentrale</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #070709;
+      --card-bg: rgba(18, 17, 20, 0.92);
+      --gold-light: #f6d58e;
+      --gold-main: #d89b3c;
+      --text-main: #f7f5f0;
+      --text-muted: #98959e;
+      --border-gold: rgba(216, 155, 60, 0.38);
     }
-  });
-  requestAnimationFrame(loop);
-}loop();
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+    #cosmos-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
-const KK_LANG={
-  de:{s:"WELTMARKE & LÖSUNGS-ZENTRALE",p:"Wonach suchst du weltweit?",b:"LÖSUNG FINDER",v:"de-DE"},
-  en:{s:"GLOBAL BRAND & SOLUTION HUB",p:"What are you looking for worldwide?",b:"SOLUTION FINDER",v:"en-US"},
-  tr:{s:"DÜNYA MARKASI & ÇÖZÜM MERKEZİ",p:"Dünya çapında ne arıyorsunuz?",b:"ÇÖZÜM BULUCU",v:"tr-TR"},
-  fr:{s:"MARQUE MONDIALE & CENTRE DE SOLUTIONS",p:"Que recherchez-vous dans le monde ?",b:"TROUVER",v:"fr-FR"},
-  es:{s:"MARCA MUNDIAL Y CENTRO DE SOLUCIONES",p:"¿Qué buscas en todo el mundo?",b:"BUSCADOR IA",v:"es-ES"},
-  it:{s:"MARCHIO GLOBALE E CENTRO SOLUZIONI",p:"Cosa cerchi in tutto il mondo?",b:"TROVA",v:"it-IT"},
-  pt:{s:"MARCA GLOBAL E CENTRAL DE SOLUÇÕES",p:"O que você procura no mundo todo?",b:"BUSCAR",v:"pt-PT"},
-  nl:{s:"WERELDMERK & OPLOSSINGSCENTRUM",p:"Waar zoek je wereldwijd naar?",b:"ZOEKER",v:"nl-NL"},
-  pl:{s:"MARKA GLOBALNA I CENTRUM ROZWIĄZAŃ",p:"Czego szukasz na całym świecie?",b:"SZUKAJ",v:"pl-PL"},
-  ru:{s:"МИРОВОЙ БРЕНД И ЦЕНТР РЕШЕНИЙ",p:"Что вы ищете по всему миру?",b:"НАЙТИ",v:"ru-RU"},
-  uk:{s:"СВІТОВИЙ БРЕНД ТА ЦЕНТР РІШЕНЬ",p:"Що ви шукаєте по всьому світу?",b:"ЗНАЙТИ",v:"uk-UA"},
-  ar:{s:"علامة تجارية عالمية ومركز حلول",p:"عم تبحث حول العالم؟",b:"مكتشف الحلول",v:"ar-SA"},
-  zh:{s:"全球品牌与解决方案中心",p:"您在全球寻找什么？",b:"查找方案",v:"zh-CN"},
-  ja:{s:"グローバルブランド＆ソリューションハブ",p:"世界中で何をお探しですか？",b:"検索",v:"ja-JP"},
-  ko:{s:"글로벌 브랜드 및 솔루션 허브",p:"전 세계에서 무엇을 찾고 계신가요?",b:"솔루션 찾기",v:"ko-KR"},
-  hi:{s:"वैश्विक ब्रांड और समाधान केंद्र",p:"आप दुनिया भर में क्या खोज रहे हैं?",b:"खोजें",v:"hi-IN"},
-  sv:{s:"VÄRLDSVARUMÄRKE & LÖSNINGSCENTER",p:"Vad letar du efter världen över?",b:"HITTA",v:"sv-SE"},
-  el:{s:"ΠΑΓΚΟΣΜΙΟ BRAND & ΚΕΝΤΡΟ ΛΥΣΕΩΝ",p:"Τι αναζητάτε παγκοσμίως;",b:"ΕΥΡΕΣΗ",v:"el-GR"},
-  ro:{s:"BRAND GLOBAL & CENTRU DE SOLUȚII",p:"Ce cauți în întreaga lume?",b:"CAUTĂ",v:"ro-RO"},
-  hr:{s:"SVJETSKI BREND I CENTAR RJEŠENJA",p:"Što tražite diljem svijeta?",b:"PRONAĐI",v:"hr-HR"}
-};
-let curLang=(navigator.language||'de').slice(0,2).toLowerCase();
-if(!KK_LANG[curLang])curLang='de';
-function setLang(l){
-  curLang=KK_LANG[l]?l:'de';
-  document.getElementById('langSel').value=curLang;
-  document.getElementById('subTxt').innerText=KK_LANG[curLang].s;
-  document.getElementById('q').placeholder=KK_LANG[curLang].p;
-  document.getElementById('findBtn').innerText=KK_LANG[curLang].b;
-}
+    /* TOP BAR */
+    .kk-topbar {
+      position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 16px 18px 8px; max-width: 680px; margin: 0 auto;
+    }
+    .kk-badges-left { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .kk-badge-official {
+      background: rgba(16, 15, 18, 0.94); border: 1px solid var(--border-gold); color: var(--gold-light);
+      font-size: 10px; font-weight: 700; letter-spacing: 1.5px; padding: 6px 13px; border-radius: 999px;
+    }
+    .kk-badge-studio {
+      background: linear-gradient(135deg, #f3cd7a, #cc8a2e); border: none; color: #120d05;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; padding: 7px 14px; border-radius: 999px;
+      cursor: pointer; box-shadow: 0 4px 16px rgba(216, 155, 60, 0.3); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .kk-lang-right { display: flex; align-items: center; gap: 10px; position: relative; }
+    .kk-circle-badge {
+      width: 44px; height: 44px; border-radius: 50%; background: rgba(20, 19, 23, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; line-height: 1.15; cursor: pointer;
+    }
+    .kk-circle-badge span.flag { font-size: 14px; }
+    .kk-lang-menu {
+      display: none; position: absolute; right: 0; top: 52px; width: 210px; max-height: 300px; overflow-y: auto;
+      background: rgba(14, 14, 18, 0.98); border: 1px solid var(--border-gold); border-radius: 16px;
+      padding: 6px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.9); z-index: 100;
+    }
+    .kk-lang-menu.open { display: block; }
+    .kk-lang-item {
+      width: 100%; background: transparent; border: none; color: var(--text-main); text-align: left;
+      padding: 9px 12px; font-size: 13px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    }
+    .kk-lang-item:hover { background: rgba(216, 155, 60, 0.2); color: var(--gold-light); }
 
-const TILES=[
-  {id:"all",icon:"🌐",name:"Alle Systeme",sub:"Gesamte Lösungs-Zentrale im Überblick"},
-  {id:"KI & Automation",icon:"⚡",name:"KI & Automation",sub:"KellerKern KI-Agenten, Workflows & Systeme"},
-  {id:"Business & Wachstum",icon:"👑",name:"Business & Wachstum",sub:"KellerKern Wachstum, Skalierung & Funnels"},
-  {id:"Kurse & Community",icon:"🎓",name:"Kurse & Community",sub:"Mitgliederbereiche & digitale Akademien"}
-];
-let PARTNERS=JSON.parse(localStorage.getItem('kk_p21'))||[
-  {c:"Business & Wachstum",t:"Systeme.io",d:"Kostenloses All-in-One Business-System für Funnels & E-Mail.",u:"https://systeme.io"},
-  {c:"Business & Wachstum",t:"FunnelCockpit",d:"KI-PageBuilder, CRM und E-Mail-Marketing in einem System.",u:"https://funnelcockpit.com"},
-  {c:"KI & Automation",t:"GoHighLevel",d:"Zentrales Agentur- & Kunden-Betriebssystem mit Automation.",u:"https://gohighlevel.com"},
-  {c:"KI & Automation",t:"KlickTipp",d:"Vollautomatisiertes E-Mail- & SMS-Marketing.",u:"https://klicktipp.com"},
-  {c:"Kurse & Community",t:"Skool",d:"All-in-One Community-, Kurs- & Mitglieder-Plattform.",u:"https://skool.com"},
-  {c:"Kurse & Community",t:"Coachy",d:"DSGVO-konforme Kurs- & Mitglieder-Plattform.",u:"https://coachy.net"}
-];
-let curCat='all';
-function renderTiles(){
-  document.getElementById('catTiles').innerHTML=TILES.map(t=>{
-    const cnt=t.id==='all'?PARTNERS.length:PARTNERS.filter(p=>p.c===t.id).length;
-    return '<div class="tile '+(curCat===t.id?'active':'')+'" onclick="setCat(\''+t.id+'\')"><div class="tile-top"><span style="font-size:20px;">'+t.icon+'</span><span class="tile-badge">'+cnt+' Top</span></div><h3>'+t.name+'</h3><p>'+t.sub+'</p></div>';
-  }).join('');
-}
-function setCat(c){curCat=c;renderTiles();renderPartners();}
-function renderPartners(){
-  const q=document.getElementById('q').value.toLowerCase();
-  const list=PARTNERS.filter(p=>(curCat==='all'||p.c===curCat)&&(p.t.toLowerCase().includes(q)||p.d.toLowerCase().includes(q)||p.c.toLowerCase().includes(q)));
-  document.getElementById('plist').innerHTML=list.map(p=>'<div class="p-card"><div><small>'+p.c.toUpperCase()+'</small><h4>'+p.t+'</h4><p>'+p.d+'</p></div><a href="'+p.u+'" target="_blank" rel="noopener" class="launch-btn">SYSTEM STARTEN →</a></div>').join('');
-  return list;
-}
-let REELS=JSON.parse(localStorage.getItem('kk_reels'))||[
-  {t:"🎬 4K Sci-Fi & VFX Trailer",id:"R6MlUcmOul8"},
-  {t:"⚡ 3D Animation & Sound Reel",id:"WhWc3b3KhnY"},
-  {t:"👑 Epic Cinema Showcase",id:"eRsGyueVLvQ"}
-];
-let rIdx=0;
-function renderReels(){
-  document.getElementById('reelStrip').innerHTML=REELS.map((r,i)=>'<button class="r-pill '+(i===rIdx?'active':'')+'" onclick="playReel('+i+')">'+r.t+'</button>').join('');
-}
-function playReel(i){
-  rIdx=i%REELS.length;renderReels();
-  const id=REELS[rIdx].id;
-  document.getElementById('streamFrame').src="https://youtube.com"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&rel=0";
-}
-function nextReel(){playReel(rIdx+1);}
-setInterval(nextReel,45000);
+    /* MAIN & HERO */
+    .kk-main { position: relative; z-index: 10; max-width: 680px; margin: 0 auto; padding: 8px 18px 90px; text-align: center; }
+    .kk-hero { display: flex; flex-direction: column; align-items: center; }
+    .kk-hexagon-wrap { margin: 8px 0 16px; animation: kkFloat 4.5s ease-in-out infinite; }
+    @keyframes kkFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    .kk-hexagon {
+      width: 82px; height: 92px; background: linear-gradient(160deg, #1b191e, #0d0c10);
+      clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .kk-hexagon::before {
+      content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, #fce2a6, #d49438, #8c5814);
+      clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%, 50% 0%, 50% 4.5%, 8.5% 27.5%, 8.5% 72.5%, 50% 95.5%, 91.5% 72.5%, 91.5% 27.5%, 50% 4.5%);
+    }
+    .kk-hexagon span { font-size: 27px; font-weight: 800; color: var(--gold-light); letter-spacing: 1px; }
+    .kk-title {
+      font-size: clamp(28px, 6.5vw, 38px); font-weight: 800; letter-spacing: 4.5px;
+      background: linear-gradient(180deg, #fff5dc 10%, #e5b35c 95%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
+    }
+    .kk-subtitle { font-size: 11.5px; font-weight: 600; letter-spacing: 2.8px; color: #a39fa8; text-transform: uppercase; margin-bottom: 22px; }
 
-function speak(t){
-  if(!('speechSynthesis'in window))return;
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(t);
-  u.lang=KK_LANG[curLang]?KK_LANG[curLang].v:'de-DE';
-  speechSynthesis.speak(u);
-}
-function startMic(id){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){alert("Bitte nutze Safari oder Chrome für die Sprachsteuerung.");return;}
-  const r=new SR();r.lang=KK_LANG[curLang]?KK_LANG[curLang].v:'de-DE';
-  r.onresult=e=>{document.getElementById(id).value=e.results[0][0].transcript;id==='q'?runFind(true):askAI();};
-  r.start();
-}
-function runFind(voice){
-  const q=document.getElementById('q').value.trim(),res=renderPartners(),mb=document.getElementById('matchBox');
-  if(!q){mb.style.display='none';return;}
-  if(res.length){
-    mb.style.display='block';
-    mb.innerHTML='<small style="color:var(--gold);font-weight:900;">✨ KELLERKERN AI-MATCHING</small><h3 style="margin:4px 0;">'+res[0].t+'</h3><p style="font-size:12px;color:var(--muted);margin-bottom:10px;">'+res[0].d+'</p><a href="'+res[0].u+'" target="_blank" rel="noopener" class="launch-btn">SYSTEM STARTEN →</a>';
-    if(voice)speak("Beste Lösung gefunden: "+res[0].t+". "+res[0].d);
-  }else{mb.style.display='none';}
-}
-function toggleChat(){
-  const c=document.getElementById('chat');c.style.display=c.style.display==='block'?'none':'block';
-  if(c.style.display==='block')speak("Willkommen bei Kellerkern. Was ist dein wichtigstes Ziel: KI und Automation, Business und Wachstum, oder eigene Online-Kurse?");
-}
-let aiStep=0;
-function askAI(){
-  const i=document.getElementById('cinp'),t=i.value.trim();if(!t)return;
-  const m=document.getElementById('msgs');m.innerHTML+='<div class="m-me">'+t+'</div>';i.value='';
-  document.getElementById('q').value=t;const res=renderPartners();
-  let ans="";
-  const tl=t.toLowerCase();
-  if(tl.includes("kunde")||tl.includes("verkauf")||tl.includes("funnel")||tl.includes("business")){
-    ans="Verstanden! Möchtest du lieber ein kostenloses All-in-One System wie Systeme.io oder eine komplette Funnel- und CRM-Suite wie FunnelCockpit? Sag mir kurz, ob du schon eine Webseite hast.";
-  }else if(tl.includes("automat")||tl.includes("mail")||tl.includes("ki")){
-    ans="Für maximale Automation empfehle ich dir GoHighLevel oder KlickTipp. Willst du zuerst deine E-Mail-Prozesse oder deine komplette Kunden-Automation einrichten?";
-  }else if(tl.includes("kurs")||tl.includes("community")||tl.includes("mitglied")){
-    ans="Dafür sind Skool und Coachy ideal. Planst du eher eine aktive Community mit Austausch oder einen geschützten Videokurs?";
-  }else if(res.length){
-    ans="Ich habe "+res[0].t+" für dich gefunden: "+res[0].d+" Willst du das System direkt starten oder soll ich dir noch eine Alternative vorschlagen?";
-  }else if(aiStep===0){
-    aiStep=1;ans="Spannend! Damit ich dir exakt die passende Lösung heraussuche: Geht es dir aktuell eher um Neukunden, Voll-Automation oder den Aufbau einer eigenen Community?";
-  }else{
-    aiStep=0;ans="Alles klar! Ich habe unsere Top-Systeme oben für dich gefiltert. Tippe einfach auf eine der Kacheln oder nenne mir deine Branche.";
+    /* SOCIAL ICONS */
+    .kk-socials { display: flex; gap: 14px; margin-bottom: 24px; }
+    .kk-social-btn {
+      width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .kk-social-btn.yt { background: #FF0000; }
+    .kk-social-btn.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+    .kk-social-btn.tt { background: #141417; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .kk-social-btn.fb { background: #1877F2; }
+    .kk-social-btn svg { width: 22px; height: 22px; fill: #ffffff; }
+    .kk-social-btn:hover { transform: translateY(-2px) scale(1.05); }
+
+    /* SUCHLEISTE */
+    .kk-search-box {
+      width: 100%; display: flex; align-items: center; background: rgba(18, 17, 21, 0.96);
+      border: 1px solid rgba(216, 155, 60, 0.45); border-radius: 999px; padding: 6px 6px 6px 18px; margin-bottom: 24px; gap: 6px;
+    }
+    .kk-search-box input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #fff; font-size: 13.5px; }
+    .kk-search-box input::placeholder { color: #8f8c96; }
+    .kk-mic-btn { background: transparent; border: none; color: var(--gold-light); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 15px; flex-shrink: 0; }
+    .kk-finder-btn {
+      background: linear-gradient(135deg, #f3cd7a, #cc8a2e); color: #120d05; border: none; border-radius: 999px;
+      padding: 11px 16px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.6px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* 8 KACHELN (2ER GRID) */
+    .kk-categories-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; width: 100%; text-align: left; }
+    .kk-cat-card {
+      background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 20px;
+      padding: 16px 15px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .kk-cat-card:hover, .kk-cat-card.active { transform: translateY(-2px); border-color: var(--gold-main); }
+    .kk-cat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .kk-cat-icon { font-size: 21px; }
+    .kk-cat-badge {
+      background: rgba(216, 155, 60, 0.16); border: 1px solid rgba(216, 155, 60, 0.35);
+      color: var(--gold-light); font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    }
+    .kk-cat-name { font-size: 14.5px; font-weight: 800; color: #ffffff; line-height: 1.25; margin-bottom: 5px; }
+    .kk-cat-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.38; }
+
+    /* PARTNER ERGEBNISSE */
+    .kk-results-section {
+      margin-top: 18px; text-align: left; background: rgba(14, 13, 17, 0.96);
+      border: 1px solid var(--border-gold); border-radius: 20px; padding: 16px;
+    }
+    .kk-results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+    .kk-results-header h2 { font-size: 15px; color: var(--gold-light); }
+    .kk-close-results {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-gold); color: #fff;
+      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; cursor: pointer;
+    }
+    .kk-partner-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .kk-partner-card {
+      background: rgba(22, 21, 26, 0.98); border: 1px solid rgba(216, 155, 60, 0.28); border-radius: 16px;
+      padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .kk-partner-tag { font-size: 10px; font-weight: 700; color: var(--gold-main); text-transform: uppercase; letter-spacing: 0.8px; }
+    .kk-partner-card h3 { font-size: 15px; color: #fff; margin: 4px 0; }
+    .kk-partner-card p { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
+    .kk-partner-link {
+      display: inline-block; text-align: center; background: linear-gradient(135deg, #f3cd7a, #cc8a2e);
+      color: #120d05; text-decoration: none; font-weight: 800; font-size: 12px; padding: 9px 14px; border-radius: 10px;
+    }
+
+    /* 24/7 KINO BOX */
+    .kk-cinema-section {
+      margin-top: 20px; background: var(--card-bg); border: 1px solid var(--border-gold);
+      border-radius: 20px; padding: 16px; text-align: left;
+    }
+    .kk-cinema-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .kk-cinema-title { font-size: 12px; font-weight: 800; letter-spacing: 1px; color: var(--gold-light); }
+    .kk-next-reel-btn {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-gold); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    }
+<!-- ==================== BLOCK 2 VON 4 ==================== -->
+<body>
+  <canvas id="cosmos-canvas"></canvas>
+
+  <!-- TOP BAR -->
+  <header class="kk-topbar">
+    <div class="kk-badges-left">
+      <div class="kk-badge-official">KELLERKERN OFFICIAL</div>
+      <button class="kk-badge-studio" onclick="openCinemaModal()">🎬 KELLERKERN STUDIO</button>
+    </div>
+
+    <div class="kk-lang-right">
+      <div class="kk-circle-badge" id="current-flag-badge">
+        <span class="flag">🇩🇪</span>
+        <span>DE</span>
+      </div>
+      <div class="kk-circle-badge" onclick="toggleLangMenu()" aria-label="Sprache wählen">
+        <span class="flag">🌍</span>
+        <span>▾</span>
+      </div>
+      <div class="kk-lang-menu" id="kk-lang-menu"></div>
+    </div>
+  </header>
+
+  <!-- HERO ZENTRUM -->
+  <main class="kk-main">
+    <section class="kk-hero">
+      <div class="kk-hexagon-wrap">
+        <div class="kk-hexagon">
+          <span>KK</span>
+        </div>
+      </div>
+
+      <h1 class="kk-title">KELLERKERN</h1>
+      <p class="kk-subtitle" data-i18n="subtitle">WELTMARKE &amp; LÖSUNGS-ZENTRALE</p>
+
+      <!-- 4 ORIGINALE BUNTE SOCIAL ICONS -->
+      <div class="kk-socials">
+        <a href="https://youtube.com" target="_blank" rel="noopener" class="kk-social-btn yt" title="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="kk-social-btn ig" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8 0 3.2 0 3.6-.1 4.8-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8 0-3.2 0-3.6.1-4.8.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7 .1 2.7.3.3 2.7.1 7 0 8.3 0 8.7 0 12s0 3.7.1 5c.2 4.3 2.6 6.7 6.9 6.9 1.3.1 1.7.1 5 .1s3.7 0 5-.1c4.3-.2 6.7-2.6 6.9-6.9.1-1.3.1-1.7.1-5s0-3.7-.1-5c-.2-4.3-2.6-6.7-6.9-6.9C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>
+        </a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener" class="kk-social-btn tt" title="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M19.6 6.5a4.8 4.8 0 0 1-3.8-4.3V1.5h-3.5v13.7a2.9 2.9 0 0 1-2.9 2.8 2.9 2.9 0 0 1-2.9-2.9 2.9 2.9 0 0 1 2.9-2.9c.3 0 .6 0 .9.1V8.7a6.4 6.4 0 0 0-.9-.1A6.4 6.4 0 0 0 3 15a6.4 6.4 0 0 0 6.4 6.4 6.4 6.4 0 0 0 6.4-6.4V8.4a8.2 8.2 0 0 0 4.8 1.5V6.5h-1z"/></svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" class="kk-social-btn fb" title="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12z"/></svg>
+        </a>
+      </div>
+
+      <!-- SUCHLEISTE & LÖSUNG FINDER -->
+      <div class="kk-search-box">
+        <input type="text" id="kk-search-input" placeholder="Wonach suchst du weltweit?" oninput="handleSearchInput()" />
+        <button class="kk-mic-btn" onclick="openAiConcierge(true)" title="Sprachsuche & KI-Berater">🎙️</button>
+        <button class="kk-finder-btn" onclick="triggerSolutionFinder()" data-i18n="finderBtn">LÖSUNG FINDER</button>
+      </div>
+    </section>
+
+    <!-- 8 ÜBERSICHTLICHE 2ER-KACHELN GANZ OBEN -->
+    <section class="kk-categories-grid" id="kk-categories-grid">
+      <div class="kk-cat-card" data-cat="KI & Automation" onclick="selectCategory('KI & Automation', this)">
+        <div class="kk-cat-top">
+          <span class="kk-cat-icon">⚡</span>
+          <span class="kk-cat-badge" id="badge-cat-1">0 Top</span>
+        </div>
+        <div class="kk-cat-name">KI &amp; Automation</div>
+        <div class="kk-cat-desc">Funnels, KI-Agenten, Avatare &amp; CRM</div>
+      </div>
+
+      <div class="kk-cat-card" data-cat="Business & Skalierung" onclick="selectCategory('Business & Skalierung', this)">
+        <div class="kk-cat-top">
+          <span class="kk-cat-icon">👑</span>
+          <span class="kk-cat-badge" id="badge-cat-2">0 Top</span>
+        </div>
+        <div class="kk-cat-name">Business &amp; Skalierung</div>
+        <div class="kk-cat-desc">Plattformen, Web-Systeme &amp; Wachstum</div>
+      </div>
+
+      <div class="kk-cat-card" data-cat="Marketing & Reichweite" onclick="selectCategory('Marketing & Reichweite', this)">
+        <div class="kk-cat-top">
+          <span class="kk-cat-icon">📣</span>
+          <span class="kk-cat-badge" id="badge-cat-3">0 Top</span>
+        </div>
+        <div class="kk-cat-name">Marketing &amp; Reichweite</div>
+        <div class="kk-cat-desc">E-Mail, YouTube, Instagram &amp; Traffic</div>
+      </div>
+
+      <div class="kk-cat-card" data-cat="Finanzen & Vermögen" onclick="selectCategory('Finanzen & Vermögen', this)">
+        <div class="kk-cat-top">
+          <span class="kk-cat-icon">💳</span>
+          <span class="kk-cat-badge" id="badge-cat-4">0 Top</span>
+        </div>
+        <div class="kk-cat-name">Finanzen &amp; Vermögen</div>
+        <div class="kk-cat-desc">Geldwertschutz, AssetKI &amp; Zukunft</div>
+      </div>
+
+      <div class="kk-cat-card" data-cat="Recht & Recruiting" onclick="selectCategory('Recht & Recruiting', this)">
+        <div class="kk-cat-top">
+          <span class="kk-cat-icon">⚖️</span>
+          <span class="kk-cat-badge" id="badge-cat-5">0 Top</span>
+        </div>
+        <div class="kk-cat-name">Recht &amp; Recruiting</div>
+        <div class="kk-cat-desc">Verträge, AGB &amp; Mitarbeiter-Gewinnung</div>
+      </div>
+
+      <div class="kk-cat-card" data-cat="Kurse & Elite-Clubs" onclick="selectCategory('Kurse & Elite-Clubs', this)">
+        <div class="kk-cat-top">
+          <span class="kk-cat-icon">🛍️</span>
+          <span class="kk-cat-badge" id="badge-cat-6">0 Top</span>
+        </div>
+        <div class="kk-cat-name">Kurse &amp; Elite-Clubs</div>
+        <div class="kk-cat-desc">Mitgliederbereiche, Mentoring &amp; Netzwerke</div>
+      </div>
+
+      <div class="kk-cat-card" data-cat="Web, Cloud & Hosting" onclick="selectCategory('Web, Cloud & Hosting', this)">
+        <div class="kk-cat-top">
+          <span class="kk-cat-icon">🌐</span>
+          <span class="kk-cat-badge" id="badge-cat-7">0 Top</span>
+        </div>
+        <div class="kk-cat-name">Web, Cloud &amp; Hosting</div>
+        <div class="kk-cat-desc">Server, Domains, Sicherheit &amp; Tools</div>
+      </div>
+
+      <div class="kk-cat-card" data-cat="Deals, Energie & Alltag" onclick="selectCategory('Deals, Energie & Alltag', this)">
+        <div class="kk-cat-top">
+          <span class="kk-cat-icon">💎</span>
+          <span class="kk-cat-badge" id="badge-cat-8">0 Top</span>
+        </div>
+        <div class="kk-cat-name">Deals, Energie &amp; Alltag</div>
+        <div class="kk-cat-desc">Vergleiche, Shopping, Tarife &amp; Vorteile</div>
+      </div>
+    </section>
+
+    <!-- AUFKLAPPBARE PARTNER-FIRMEN (DIREKT UNTER DEN 8 KACHELN) -->
+    <section class="kk-results-section" id="kk-results-section" style="display:none;">
+      <div class="kk-results-header">
+        <h2 id="kk-results-title">Ausgewählte Partner-Systeme</h2>
+        <button class="kk-close-results" onclick="resetResults()">✕ Schließen</button>
+      </div>
+      <div class="kk-partner-grid" id="kk-partner-grid"></div>
+    </section>
+
+    <!-- 24/7 ENDLOS-KINO & REELS (UNTER DEN KACHELN & PARTNER-FIRMEN) -->
+    <section class="kk-cinema-section" id="kk-inline-cinema-section">
+      <div class="kk-cinema-top">
+        <span class="kk-cinema-title">🎬 KELLERKERN™ 24/7 ENDLOS-KINO &amp; REELS</span>
+        <button class="kk-next-reel-btn" onclick="nextInlineReel()">⏭️ NÄCHSTES REEL</button>
+      </div>
+      <div class="kk-video-frame" id="kk-inline-video-container"></div>
+      <div class="kk-cinema-btns">
+        <button onclick="switchCinemaChannel(0)">🎬 4K Sci-Fi &amp; VFX Trailer</button>
+        <button onclick="switchCinemaChannel(1)">⚡ 3D Animation &amp; Sound</button>
+        <button onclick="switchCinemaChannel(2)">💎 Wealth &amp; Future</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="kk-footer">
+    <div>KELLERKERN™ • Kontakt: Kellerkern.mail@gmail.com</div>
+    <div class="kk-footer-links">
+      <button onclick="openLegalModal('impressum')">Impressum</button>
+      <span>•</span>
+      <button onclick="openLegalModal('datenschutz')">Datenschutz</button>
+      <span>•</span>
+      <button onclick="openAdminGate()">Command Center</button>
+    </div>
+  </footer>
+
+  <!-- FLOATING AI BUTTON -->
+  <button class="kk-ai-fab" onclick="openAiConcierge(false)">🎙️ KELLERKERN AI</button>
+
+  <!-- MODAL 1: STUDIO GROSSANSICHT -->
+  <div class="kk-modal-backdrop" id="kk-cinema-modal">
+    <div class="kk-modal-box">
+      <div class="kk-modal-top">
+        <span>🎬 KELLERKERN™ 24/7 STUDIO PREMIERE</span>
+        <button onclick="closeModal('kk-cinema-modal')">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;padding:10px 14px;flex-wrap:wrap;">
+        <button style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(216,155,60,0.36);color:#fff;font-size:11px;padding:8px;border-radius:10px;cursor:pointer;" onclick="switchCinemaChannel(0)">Premiere 01</button>
+        <button style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(216,155,60,0.36);color:#fff;font-size:11px;padding:8px;border-radius:10px;cursor:pointer;" onclick="switchCinemaChannel(1)">Premiere 02</button>
+<!-- ==================== BLOCK 3 VON 4 ==================== -->
+<script>
+  const KK_DEFAULT_PARTNERS = [
+    { cat: "KI & Automation", name: "Systeme.io", desc: "All-in-One Funnel-, E-Mail-Marketing- & Kurs-Plattform auf Autopilot.", url: "https://systeme.io" },
+    { cat: "KI & Automation", name: "FunnelCockpit", desc: "High-Speed Conversion-Funnel, Webinare & Splittest-System.", url: "https://funnelcockpit.com" },
+    { cat: "KI & Automation", name: "GoHighLevel", desc: "Vollautomatisches KI-CRM, Terminbuchung & Multi-Channel-Vertrieb.", url: "https://gohighlevel.com" },
+    { cat: "KI & Automation", name: "KI-Avatar Akademie", desc: "Eigene digitale KI-Avatare & automatisierte Video-Präsentatoren erstellen.", url: "https://google.com" },
+    { cat: "KI & Automation", name: "KI-Content Generator", desc: "Hochkonvertierende Texte, Skripte & Social-Media-Kampagnen per KI.", url: "https://google.com" },
+
+    { cat: "Business & Skalierung", name: "WordPress", desc: "Professionelles CMS & skalierbare Web-Architektur für Unternehmen.", url: "https://wordpress.org" },
+    { cat: "Business & Skalierung", name: "Skool", desc: "Eigene bezahlte Communities, Kurse & Mitgliederbereiche aufbauen.", url: "https://skool.com" },
+    { cat: "Business & Skalierung", name: "Vifugo", desc: "Automatisierte Video-Funnels & interaktive Verkaufs-Präsentationen.", url: "https://vifugo.com" },
+    { cat: "Business & Skalierung", name: "Coaching24", desc: "Exklusive Mentoring-Programme & Business-Masterminds.", url: "https://google.com" },
+
+    { cat: "Marketing & Reichweite", name: "AWeber", desc: "Zuverlässige E-Mail-Automation & Newsletter-Sequenzen.", url: "https://aweber.com" },
+    { cat: "Marketing & Reichweite", name: "KlickTipp", desc: "Tag-basiertes E-Mail-Marketing & intelligente Kundenreisen.", url: "https://klicktipp.com" },
+    { cat: "Marketing & Reichweite", name: "IG Automation", desc: "Automatisierte Instagram-DM-Funnels & Lead-Generierung.", url: "https://google.com" },
+    { cat: "Marketing & Reichweite", name: "YouTube Wachstums-System", desc: "Strategische Kanal-Skalierung, Reichweite & Monetarisierung.", url: "https://google.com" },
+    { cat: "Marketing & Reichweite", name: "Traffic & Partner-Club", desc: "Planbare Besucherströme & lukrative Partner-Netzwerke.", url: "https://google.com" },
+
+    { cat: "Finanzen & Vermögen", name: "Geldwert-Protektor", desc: "Strategischer Kaufkraftschutz & Absicherung gegen Inflation.", url: "https://google.com" },
+    { cat: "Finanzen & Vermögen", name: "AssetKI Advisor", desc: "KI-gestützte Vermögensanalyse, Portfolio-Optimierung & Markt-Signale.", url: "https://google.com" },
+    { cat: "Finanzen & Vermögen", name: "Sven Gabor Janszky", desc: "Zukunftsforschung, Trend-Prognosen & strategische Unternehmensführung.", url: "https://2bahead.com" },
+
+    { cat: "Recht & Recruiting", name: "EasyContracts", desc: "Rechtssichere Verträge, AGB & Vorlagen für digitale Unternehmer.", url: "https://easycontracts.de" },
+    { cat: "Recht & Recruiting", name: "Social Recruiting Pro", desc: "Automatisierte Mitarbeiter- & Kundengewinnung über Social Media.", url: "https://google.com" },
+
+    { cat: "Kurse & Elite-Clubs", name: "Coachy", desc: "Eigene Mitgliederbereiche & digitale Produkte im eigenen Branding.", url: "https://coachy.net" },
+    { cat: "Kurse & Elite-Clubs", name: "No Limit Club", desc: "Elite-Netzwerk für Unternehmer, Investoren & High-Performer.", url: "https://google.com" }
+  ];
+
+  const KK_LANGUAGES = [
+    { code: "DE", flag: "🇩🇪", name: "Deutsch", subtitle: "WELTMARKE & LÖSUNGS-ZENTRALE", placeholder: "Wonach suchst du weltweit?", finder: "LÖSUNG FINDER" },
+    { code: "EN", flag: "🇬🇧", name: "English", subtitle: "GLOBAL BRAND & SOLUTION HUB", placeholder: "What are you looking for worldwide?", finder: "SOLUTION FINDER" },
+    { code: "ES", flag: "🇪🇸", name: "Español", subtitle: "MARCA GLOBAL Y CENTRO DE SOLUCIONES", placeholder: "¿Qué buscas en todo el mundo?", finder: "BUSCADOR" },
+    { code: "FR", flag: "🇫🇷", name: "Français", subtitle: "MARQUE MONDIALE & CENTRE DE SOLUTIONS", placeholder: "Que recherchez-vous dans le monde ?", finder: "TROUVER" },
+    { code: "IT", flag: "🇮🇹", name: "Italiano", subtitle: "MARCHIO GLOBALE E CENTRO SOLUZIONI", placeholder: "Cosa stai cercando nel mondo?", finder: "TROVA SOLUZIONI" },
+    { code: "PT", flag: "🇵🇹", name: "Português", subtitle: "MARCA GLOBAL E CENTRAL DE SOLUÇÕES", placeholder: "O que você procura no mundo?", finder: "ENCONTRAR" },
+    { code: "NL", flag: "🇳🇱", name: "Nederlands", subtitle: "WERELDMERK & OPLOSSINGSCENTRUM", placeholder: "Waar zoek je wereldwijd naar?", finder: "OPLOSSING VINDER" },
+    { code: "PL", flag: "🇵🇱", name: "Polski", subtitle: "MARKA GLOBALNA I CENTRUM ROZWIĄZAŃ", placeholder: "Czego szukasz na świecie?", finder: "ZNAJDŹ" },
+    { code: "TR", flag: "🇹🇷", name: "Türkçe", subtitle: "DÜNYA MARKASI VE ÇÖZÜM MERKEZİ", placeholder: "Dünya çapında ne arıyorsunuz?", finder: "ÇÖZÜM BUL" },
+    { code: "RU", flag: "🇷🇺", name: "Русский", subtitle: "МИРОВОЙ БРЕНД И ЦЕНТР РЕШЕНИЙ", placeholder: "Что вы ищете по всему миру?", finder: "НАЙТИ РЕШЕНИЕ" },
+    { code: "AR", flag: "🇦🇪", name: "العربية", subtitle: "علامة عالمية ومركز الحلول", placeholder: "عما تبحث حول العالم؟", finder: "مكتشف الحلول" },
+    { code: "ZH", flag: "🇨🇳", name: "中文", subtitle: "全球品牌与解决方案中心", placeholder: "您在全球寻找什么？", finder: "解决方案" },
+    { code: "JA", flag: "🇯🇵", name: "日本語", subtitle: "グローバルブランド＆ソリューション", placeholder: "世界中で何をお探しですか？", finder: "ソリューション検索" },
+    { code: "KO", flag: "🇰🇷", name: "한국어", subtitle: "글로벌 브랜드 및 솔루션 센터", placeholder: "전 세계에서 무엇을 찾고 계신가요?", finder: "솔루션 찾기" },
+    { code: "HI", flag: "🇮🇳", name: "हिन्दी", subtitle: "वैश्विक ब्रांड और समाधान केंद्र", placeholder: "आप दुनिया भर में क्या खोज रहे हैं?", finder: "समाधान खोजें" },
+    { code: "SV", flag: "🇸🇪", name: "Svenska", subtitle: "VÄRLDSVARUMÄRKE & LÖSNINGSCENTER", placeholder: "Vad letar du efter i världen?", finder: "HITTA LÖSNING" },
+    { code: "NO", flag: "🇳🇴", name: "Norsk", subtitle: "VERDENSMERKE & LØSNINGSSENTER", placeholder: "Hva leter du etter i verden?", finder: "FINN LØSNING" },
+    { code: "DA", flag: "🇩🇰", name: "Dansk", subtitle: "VERDENSMÆRKE & LØSNINGSCENTER", placeholder: "Hvad leder du efter i verden?", finder: "FIND LØSNING" },
+    { code: "EL", flag: "🇬🇷", name: "Ελληνικά", subtitle: "ΠΑΓΚΟΣΜΙΟ BRAND & ΚΕΝΤΡΟ ΛΥΣΕΩΝ", placeholder: "Τι αναζητάτε παγκοσμίως;", finder: "ΕΥΡΕΣΗ ΛΥΣΗΣ" },
+    { code: "RO", flag: "🇷🇴", name: "Română", subtitle: "BRAND GLOBAL & CENTRU DE SOLUȚII", placeholder: "Ce cauți în întreaga lume?", finder: "GĂSEȘTE SOLUȚIA" },
+    { code: "UK", flag: "🇺🇦", name: "Українська", subtitle: "СВІТОВИЙ БРЕНД ТА ЦЕНТР РІШЕНЬ", placeholder: "Що ви шукаєте у світі?", finder: "ЗНАЙТИ РІШЕННЯ" }
+  ];
+
+  let activeCategory = "";
+
+  function getPartners() {
+    try {
+      const saved = localStorage.getItem("kk_partners_v2");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    return KK_DEFAULT_PARTNERS;
   }
-  m.innerHTML+='<div class="m-ai">'+ans+'</div>';m.scrollTop=m.scrollHeight;speak(ans);
-}
-function openInfo(k){
-  const d={app:{t:"📲 App speichern",b:"Tippe auf <strong>Teilen (⬆️)</strong> -> <strong>Zum Home-Bildschirm</strong>."},imp:{t:"Impressum",b:"KELLERKERN™ • Kontakt: Kellerkern.mail@gmail.com"},dsgvo:{t:"Datenschutz",b:"Partnerlinks-Hinweis • Kontakt: Kellerkern.mail@gmail.com"}}[k];
-  document.getElementById('mt').innerText=d.t;document.getElementById('mb').innerHTML=d.b;document.getElementById('modal').style.display='flex';
-}
-function openAdmin(){
-  if(prompt("COMMAND CENTER PIN:")!=="2026")return;
-  document.getElementById('mt').innerText="🔒 KELLERKERN™ Command Center";
-  document.getElementById('mb').innerHTML='<strong>Massen-Import (bis 252+ Partner):</strong><p style="font-size:11px;color:var(--muted);">Format pro Zeile: Kategorie | Name | Beschreibung | Dein-Affiliate-Link</p><textarea id="bulk" rows="6" placeholder="KI & Automation | Name | Beschreibung | https://dein-link.de"></textarea><button class="find-btn" style="width:100%;" onclick="importBulk()">ALLE FREISCHALTEN</button>';
-  document.getElementById('modal').style.display='flex';
-}
-function importBulk(){
-  const lines=document.getElementById('bulk').value.split('\n');let added=0;
-  lines.forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length>=4){PARTNERS.unshift({c:p[0],t:p[1],d:p[2],u:p[3]});added++;}});
-  localStorage.setItem('kk_p21',JSON.stringify(PARTNERS));renderTiles();renderPartners();alert(added+" Partner freigeschaltet!");document.getElementById('modal').style.display='none';
-}
-setLang(curLang);playReel(0);renderTiles();renderPartners();
-</script>
-</body>
-</html>
+
+  function savePartners(list) {
+    localStorage.setItem("kk_partners_v2", JSON.stringify(list));
+    updateCategoryCounts();
+  }
+
+  function updateCategoryCounts() {
+    const all = getPartners();
+    const cats = [
+      "KI & Automation",
+      "Business & Skalierung",
+      "Marketing & Reichweite",
+      "Finanzen & Vermögen",
+      "Recht & Recruiting",
+      "Kurse & Elite-Clubs",
+      "Web, Cloud & Hosting",
+      "Deals, Energie & Alltag"
+    ];
+    cats.forEach((c, idx) => {
+      const count = all.filter(p => p.cat.toLowerCase() === c.toLowerCase()).length;
+      const el = document.getElementById("badge-cat-" + (idx + 1));
+      if (el) el.textContent = count > 0 ? (count + " Top") : "252+ bereit";
+    });
+  }
+
+  function renderPartners(list, titleText) {
+    const section = document.getElementById("kk-results-section");
+    const title = document.getElementById("kk-results-title");
+    const grid = document.getElementById("kk-partner-grid");
+    title.textContent = titleText + " (" + list.length + ")";
+    grid.innerHTML = "";
+    if (list.length === 0) {
+      grid.innerHTML = '<div class="kk-partner-card"><p>In dieser Kategorie sind noch keine Einträge hinterlegt. Du kannst sie jederzeit im Command Center (PIN: 2026) importieren.</p></div>';
+    } else {
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "kk-partner-card";
+        card.innerHTML = `
+          <div>
+            <div class="kk-partner-tag">${item.cat}</div>
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+          </div>
+          <a class="kk-partner-link" href="${item.url}" target="_blank" rel="noopener">JETZT ÖFFNEN →</a>
+        `;
+        grid.appendChild(card);
+      });
+    }
+    section.style.display = "block";
+    section.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function selectCategory(catName, cardEl) {
+    document.querySelectorAll(".kk-cat-card").forEach(c => c.classList.remove("active"));
+    if (activeCategory === catName) {
+      resetResults();
+      return;
+    }
+    activeCategory = catName;
+    if (cardEl) cardEl.classList.add("active");
+    const all = getPartners();
+    const filtered = all.filter(p => p.cat.toLowerCase() === catName.toLowerCase());
+    renderPartners(filtered, catName);
+  }
+
+  function handleSearchInput() {
+    const q = document.getElementById("kk-search-input").value.trim().toLowerCase();
+<!-- ==================== BLOCK 4 VON 4 ==================== -->
+  const KK_CINEMA_VIDEOS = [
+    { title: "Premiere 01 • 4K Sci-Fi & VFX Trailer", id: "LXb3EKWsInQ" },
+    { title: "Premiere 02 • 3D Animation & Sound Showcase", id: "aqz-KE-bpKQ" },
+    { title: "Premiere 03 • Wealth & Enterprise Future", id: "ScMzIvxBSi4" }
+  ];
+  let currentCinemaIdx = 0;
+
+  function buildYoutubeUrl(id) {
+    return "https://youtube.com" + "/embed/" + id + "?autoplay=1&mute=1&loop=1&playlist=" + id + "&rel=0&modestbranding=1";
+  }
+
+  function openCinemaModal() {
+    document.getElementById("kk-cinema-modal").classList.add("open");
+    switchCinemaChannel(currentCinemaIdx);
+  }
+
+  function switchCinemaChannel(idx) {
+    currentCinemaIdx = idx % KK_CINEMA_VIDEOS.length;
+    const vid = KK_CINEMA_VIDEOS[currentCinemaIdx];
+    const iframeHtml = `<iframe src="${buildYoutubeUrl(vid.id)}" title="${vid.title}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+    const modalContainer = document.getElementById("kk-video-container");
+    if (modalContainer && document.getElementById("kk-cinema-modal").classList.contains("open")) {
+      modalContainer.innerHTML = iframeHtml;
+    }
+    const inlineContainer = document.getElementById("kk-inline-video-container");
+    if (inlineContainer) {
+      inlineContainer.innerHTML = iframeHtml;
+    }
+  }
+
+  function nextInlineReel() {
+    switchCinemaChannel(currentCinemaIdx + 1);
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+    if (id === "kk-cinema-modal") {
+      document.getElementById("kk-video-container").innerHTML = "";
+    }
+  }
+
+  /* ==================== SPRECHENDE BERATUNGS-KI ==================== */
+  let voiceEnabled = true;
+  let aiStep = 0;
+  let aiContext = { category: "" };
+
+  function speakText(text) {
+    if (!voiceEnabled || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const clean = text.replace(/<[^>]*>/g, "");
+    const utter = new SpeechSynthesisUtterance(clean);
+    utter.lang = "de-DE";
+    utter.rate = 1.03;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleVoiceOutput() {
+    voiceEnabled = !voiceEnabled;
+    document.getElementById("kk-voice-toggle").textContent = voiceEnabled ? "🔊" : "🔇";
+    if (!voiceEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  }
+
+  function appendAiMsg(text, sender) {
+    const chat = document.getElementById("kk-ai-chat");
+    const div = document.createElement("div");
+    div.className = sender === "ai" ? "kk-msg-ai" : "kk-msg-user";
+    div.innerHTML = text;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+    if (sender === "ai") speakText(text);
+  }
+
+  function openAiConcierge(autoListen) {
+    document.getElementById("kk-ai-modal").classList.add("open");
+    const chat = document.getElementById("kk-ai-chat");
+    if (chat.children.length === 0) {
+      aiStep = 1;
+      appendAiMsg("Willkommen bei <strong>KELLERKERN™ AI</strong>. Für welchen Bereich suchst du gerade die beste Lösung: <strong>KI &amp; Automation</strong>, <strong>Business &amp; Skalierung</strong>, <strong>Marketing &amp; Reichweite</strong> oder <strong>Finanzen &amp; Vermögen</strong>?", "ai");
+    }
+    if (autoListen) startVoiceRecognition();
+  }
+
+  function sendAiMessage() {
+    const input = document.getElementById("kk-ai-input");
+    const raw = input.value.trim();
+    if (!raw) return;
+    input.value = "";
+    appendAiMsg(raw, "user");
+
+    const q = raw.toLowerCase();
+    const all = getPartners();
+
+    if (q.includes("ki") || q.includes("auto") || q.includes("funnel") || q.includes("crm") || q.includes("avatar")) {
+      aiContext.category = "KI & Automation";
+    } else if (q.includes("business") || q.includes("skalier") || q.includes("wordpress") || q.includes("skool") || q.includes("coach")) {
+      aiContext.category = "Business & Skalierung";
+    } else if (q.includes("market") || q.includes("mail") || q.includes("youtube") || q.includes("insta") || q.includes("traffic")) {
+      aiContext.category = "Marketing & Reichweite";
+    } else if (q.includes("finanz") || q.includes("geld") || q.includes("schutz") || q.includes("asset") || q.includes("zukunft")) {
+      aiContext.category = "Finanzen & Vermögen";
+    } else if (q.includes("recht") || q.includes("vertrag") || q.includes("recruiting")) {
+      aiContext.category = "Recht & Recruiting";
+    } else if (q.includes("kurs") || q.includes("club") || q.includes("coachy")) {
+      aiContext.category = "Kurse & Elite-Clubs";
+    }
+
+    const directHits = all.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.desc.toLowerCase().includes(q) ||
+      (aiContext.category && p.cat === aiContext.category)
+    );
+
+    if (aiStep === 1) {
+      aiStep = 2;
+      const catLabel = aiContext.category || "dein Projekt";
+      appendAiMsg(`Verstanden! Für <strong>${catLabel}</strong> habe ich passende Top-Systeme bereit. Geht es dir eher um <strong>schnelle Automatisierung</strong> oder um <strong>langfristige Skalierung &amp; Schutz</strong>?`, "ai");
+    } else {
+      const picks = directHits.length > 0 ? directHits.slice(0, 6) : all.slice(0, 6);
+      const names = picks.map(p => `<strong>${p.name}</strong>`).join(", ");
+      appendAiMsg(`Perfekt! Ich habe dir die besten Systeme direkt unter den 8 Kacheln eingeblendet: ${names}.`, "ai");
+      renderPartners(picks, "KELLERKERN™ AI Empfehlung");
+    }
+  }
+
+  function startVoiceRecognition() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      appendAiMsg("Spracheingabe wird von diesem Browser nicht unterstützt – bitte tippe deine Frage kurz ein.", "ai");
+      return;
+    }
+    const rec = new SpeechRec();
+    rec.lang = "de-DE";
+    const btn = document.getElementById("kk-ai-mic-btn");
+    btn.style.background = "#ff3b30";
+    rec.onresult = (e) => {
+      const transcript = e.results[0][0].transcript;
+      document.getElementById("kk-ai-input").value = transcript;
+      sendAiMessage();
+    };
+    rec.onend = () => { btn.style.background = ""; };
+    rec.start();
+  }
+
+  /* ==================== COMMAND CENTER (PIN: 2026) ==================== */
+  function openAdminGate() {
+    document.getElementById("kk-admin-modal").classList.add("open");
+    document.getElementById("kk-admin-body").innerHTML = `
+      <p style="margin-bottom:8px;color:#f6d58e;font-weight:700;">Sicherheits-Authentifizierung (PIN: 2026)</p>
+      <input type="password" id="kk-admin-pin" class="kk-admin-input" placeholder="Command Center PIN eingeben..." onkeydown="if(event.key==='Enter') verifyAdminPin()" />
+      <button class="kk-admin-btn" onclick="verifyAdminPin()">ENTSPERREN</button>
+    `;
+  }
+
+  function verifyAdminPin() {
+    const pin = document.getElementById("kk-admin-pin").value.trim();
+    if (pin !== "2026") {
+      alert("Falscher PIN!");
+      return;
+    }
+    renderAdminDashboard();
+  }
+
+  function renderAdminDashboard() {
+    const current = getPartners();
+    document.getElementById("kk-admin-body").innerHTML = `
+      <p style="color:#f6d58e;font-weight:700;margin-bottom:6px;">Aktive Partner-Systeme: ${current.length} (Kapazität: 252+)</p>
+      <p style="font-size:12px;color:#98959e;margin-bottom:8px;">Massen-Importer (1 Zeile pro Partner):<br><code>Kategorie | Name | Beschreibung | Affiliate-Link</code></p>
+      <textarea id="kk-bulk-import" class="kk-admin-textarea" rows="6" placeholder="KI & Automation | Systeme.io | Meine Beschreibung | https://dein-affiliate-link.de"></textarea>
+      <div style="margin-bottom:14px;">
+        <button class="kk-admin-btn" onclick="runBulkImport()">+ PARTNER IMPORTIEREN</button>
+        <button class="kk-admin-btn" style="background:#2a2830;color:#fff;" onclick="resetDefaultPartners()">STANDARD (21) WIEDERHERSTELLEN</button>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;max-height:200px;overflow-y:auto;">
+        ${current.map((p, i) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:12px;gap:6px;">
+            <span><strong>${p.name}</strong> <span style="color:#98959e;">(${p.cat})</span></span>
+            <div>
+              <button onclick="editPartnerUrl(${i})" style="background:#2e2818;color:#f6d58e;border:1px solid #d89b3c;border-radius:6px;padding:3px 7px;cursor:pointer;margin-right:4px;">Link</button>
+              <button onclick="deletePartner(${i})" style="background:#5c1a1a;color:#fff;border:none;border-radius:6px;padding:3px 8px;cursor:pointer;">✕</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function editPartnerUrl(idx) {
+    const list = [...getPartners()];
+    const item = list[idx];
+    if (!item) return;
+    const newUrl = prompt("Affiliate-Link für " + item.name + " eingeben:", item.url);
+    if (newUrl && newUrl.trim()) {
+      list[idx].url = newUrl.trim();
+      savePartners(list);
+      renderAdminDashboard();
+    }
+  }
+
+  function runBulkImport() {
+    const raw = document.getElementById("kk-bulk-import").value.trim();
+    if (!raw) return;
+    const lines = raw.split("\n");
+    const list = [...getPartners()];
+    let added = 0;
+    lines.forEach(line => {
+      const parts = line.split("|").map(s => s.trim());
+      if (parts.length >= 4 && parts[1] && parts[3]) {
+        list.push({ cat: parts[0], name: parts[1], desc: parts[2], url: parts[3] });
+        added++;
+      }
+    });
+    savePartners(list);
+    alert(added + " Partner erfolgreich hinzugefügt! Gesamt: " + list.length);
+    renderAdminDashboard();
+  }
+
+  function deletePartner(idx) {
+    const list = [...getPartners()];
+    list.splice(idx, 1);
+    savePartners(list);
+    renderAdminDashboard();
+  }
+
+  function resetDefaultPartners() {
+    localStorage.removeItem("kk_partners_v2");
+    updateCategoryCounts();
